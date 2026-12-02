@@ -1,9 +1,9 @@
 {
   "entry": 1041614,
-  "total_points": 676.0,
-  "gws_played": 11,
-  "avg_per_gw": 61.5,
-  "next_gw": 12,
-  "next_deadline_utc": "2026-11-27T18:30:00Z",
-  "fetched_utc": "2026-11-27T15:16:34+00:00"
+  "total_points": 720.0,
+  "gws_played": 12,
+  "avg_per_gw": 60.0,
+  "next_gw": 14,
+  "next_deadline_utc": "2026-12-05T11:00:00Z",
+  "fetched_utc": "2026-12-02T10:39:36+00:00"
 }

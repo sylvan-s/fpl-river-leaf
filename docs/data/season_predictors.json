@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "prior_season": "2025-26",
- "through_gw": 11,
+ "through_gw": 12,
  "scored_gws": [
   2,
   3,
@@ -12,7 +12,8 @@
   8,
   9,
   10,
-  11
+  11,
+  12
  ],
  "source": "live API",
  "cells": {
@@ -20,11 +21,11 @@
    "xgc90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0025,
+    "margin": 0.0083,
     "mean_rmse": {
-     "raw": 0.9027,
-     "prior": 0.8059,
-     "shrunk": 0.8039
+     "raw": 0.8713,
+     "prior": 0.7841,
+     "shrunk": 0.7776
     },
     "scored_gws": [
      2,
@@ -36,18 +37,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 15
    },
    "sv90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0089,
+    "margin": 0.0102,
     "mean_rmse": {
-     "raw": 1.9578,
-     "prior": 1.84,
-     "shrunk": 1.8237
+     "raw": 1.9279,
+     "prior": 1.8153,
+     "shrunk": 1.7969
     },
     "scored_gws": [
      2,
@@ -59,18 +61,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 15
    },
    "stp": {
     "best": "raw",
     "runner_up": "shrunk",
-    "margin": 0.5617,
+    "margin": 0.5444,
     "mean_rmse": {
-     "raw": 0.1987,
-     "prior": 0.4379,
-     "shrunk": 0.3103
+     "raw": 0.1938,
+     "prior": 0.4335,
+     "shrunk": 0.2994
     },
     "scored_gws": [
      2,
@@ -82,10 +85,12 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 16,
     "k": [
+     8.0,
      8.0,
      8.0,
      8.0,
@@ -103,11 +108,11 @@
    "xg90": {
     "best": "prior",
     "runner_up": "shrunk",
-    "margin": 0.0063,
+    "margin": 0.0048,
     "mean_rmse": {
-     "raw": 0.1497,
-     "prior": 0.1195,
-     "shrunk": 0.1203
+     "raw": 0.1504,
+     "prior": 0.1225,
+     "shrunk": 0.1231
     },
     "scored_gws": [
      2,
@@ -119,18 +124,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 65
    },
    "xa90": {
-    "best": "prior",
-    "runner_up": "shrunk",
-    "margin": 0.0003,
+    "best": "shrunk",
+    "runner_up": "prior",
+    "margin": 0.0002,
     "mean_rmse": {
-     "raw": 0.1161,
-     "prior": 0.099,
-     "shrunk": 0.099
+     "raw": 0.1167,
+     "prior": 0.1008,
+     "shrunk": 0.1008
     },
     "scored_gws": [
      2,
@@ -142,18 +148,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 65
    },
    "xgc90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0048,
+    "margin": 0.0093,
     "mean_rmse": {
-     "raw": 0.9771,
-     "prior": 0.8362,
-     "shrunk": 0.8322
+     "raw": 0.9418,
+     "prior": 0.8146,
+     "shrunk": 0.8071
     },
     "scored_gws": [
      2,
@@ -165,18 +172,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 65
    },
    "cbit90": {
-    "best": "prior",
-    "runner_up": "shrunk",
-    "margin": 0.0029,
+    "best": "shrunk",
+    "runner_up": "prior",
+    "margin": 0.0047,
     "mean_rmse": {
-     "raw": 3.7775,
-     "prior": 3.3264,
-     "shrunk": 3.336
+     "raw": 3.6621,
+     "prior": 3.2765,
+     "shrunk": 3.2612
     },
     "scored_gws": [
      2,
@@ -188,18 +196,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 65
    },
    "stp": {
     "best": "shrunk",
     "runner_up": "raw",
-    "margin": 0.0171,
+    "margin": 0.0159,
     "mean_rmse": {
-     "raw": 0.4157,
-     "prior": 0.4923,
-     "shrunk": 0.4087
+     "raw": 0.4171,
+     "prior": 0.4948,
+     "shrunk": 0.4106
     },
     "scored_gws": [
      2,
@@ -211,20 +220,22 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
-    "n_players": 92,
+    "n_players": 93,
     "k": [
      8.0,
-     1.38,
-     1.45,
      1.37,
-     1.41,
+     1.47,
+     1.4,
+     1.44,
+     1.62,
+     1.59,
      1.59,
      1.56,
-     1.56,
-     1.53,
-     1.46
+     1.48,
+     1.52
     ]
    }
   },
@@ -232,11 +243,11 @@
    "xg90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0103,
+    "margin": 0.0098,
     "mean_rmse": {
-     "raw": 0.2791,
-     "prior": 0.2436,
-     "shrunk": 0.2411
+     "raw": 0.275,
+     "prior": 0.2424,
+     "shrunk": 0.24
     },
     "scored_gws": [
      2,
@@ -248,18 +259,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 75
    },
    "xa90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0075,
+    "margin": 0.0073,
     "mean_rmse": {
-     "raw": 0.1781,
-     "prior": 0.1657,
-     "shrunk": 0.1644
+     "raw": 0.1739,
+     "prior": 0.1609,
+     "shrunk": 0.1598
     },
     "scored_gws": [
      2,
@@ -271,18 +283,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 75
    },
    "cbirt90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0134,
+    "margin": 0.0092,
     "mean_rmse": {
-     "raw": 3.8044,
-     "prior": 3.6096,
-     "shrunk": 3.5619
+     "raw": 3.803,
+     "prior": 3.6042,
+     "shrunk": 3.5714
     },
     "scored_gws": [
      2,
@@ -294,18 +307,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 75
    },
    "stp": {
     "best": "shrunk",
     "runner_up": "raw",
-    "margin": 0.0011,
+    "margin": 0.0018,
     "mean_rmse": {
-     "raw": 0.4033,
-     "prior": 0.5273,
-     "shrunk": 0.4028
+     "raw": 0.4084,
+     "prior": 0.5306,
+     "shrunk": 0.4077
     },
     "scored_gws": [
      2,
@@ -317,7 +331,8 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 120,
     "k": [
@@ -330,7 +345,8 @@
      1.06,
      1.14,
      1.16,
-     1.16
+     1.16,
+     1.15
     ]
    }
   },
@@ -338,11 +354,11 @@
    "xg90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0094,
+    "margin": 0.0071,
     "mean_rmse": {
-     "raw": 0.455,
-     "prior": 0.4212,
-     "shrunk": 0.4173
+     "raw": 0.4443,
+     "prior": 0.4097,
+     "shrunk": 0.4068
     },
     "scored_gws": [
      2,
@@ -354,18 +370,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 16
    },
    "xa90": {
     "best": "prior",
     "runner_up": "shrunk",
-    "margin": 0.0116,
+    "margin": 0.0146,
     "mean_rmse": {
-     "raw": 0.1082,
-     "prior": 0.0976,
-     "shrunk": 0.0987
+     "raw": 0.1117,
+     "prior": 0.0989,
+     "shrunk": 0.1003
     },
     "scored_gws": [
      2,
@@ -377,18 +394,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 16
    },
    "cbirt90": {
     "best": "shrunk",
     "runner_up": "prior",
-    "margin": 0.0192,
+    "margin": 0.0184,
     "mean_rmse": {
-     "raw": 2.6272,
-     "prior": 2.4501,
-     "shrunk": 2.404
+     "raw": 2.635,
+     "prior": 2.4691,
+     "shrunk": 2.4246
     },
     "scored_gws": [
      2,
@@ -400,18 +418,19 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 16
    },
    "stp": {
     "best": "shrunk",
     "runner_up": "raw",
-    "margin": 0.0037,
+    "margin": 0.0055,
     "mean_rmse": {
-     "raw": 0.3774,
-     "prior": 0.4796,
-     "shrunk": 0.376
+     "raw": 0.3919,
+     "prior": 0.4866,
+     "shrunk": 0.3897
     },
     "scored_gws": [
      2,
@@ -423,7 +442,8 @@
      8,
      9,
      10,
-     11
+     11,
+     12
     ],
     "n_players": 20,
     "k": [
@@ -436,7 +456,8 @@
      1.7,
      1.65,
      1.52,
-     1.47
+     1.47,
+     1.43
     ]
    }
   }
@@ -445,5 +466,5 @@
   "rates": "build_prediction_tracker.walk_forward, per position; 60+ minute appearances scored",
   "stp": "starts per team match vs build_squad last-16 prior, k = scoring.estimate_k_start (selection's definition since 16 Sep 2026)"
  },
- "updated_utc": "2026-11-27T15:23:22Z"
+ "updated_utc": "2026-12-02T10:39:41Z"
 }
