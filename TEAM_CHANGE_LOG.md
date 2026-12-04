@@ -15,7 +15,44 @@ one-line record. What remains is what actually governs a decision today.
 
 ---
 
-## CURRENT STATE — as at Fri 27 Nov 2026 (GW12 pre-deadline)
+## CURRENT STATE — as at Fri 4 Dec 2026 (GW14 pre-deadline; last change GW13)
+
+**Next deadline:** Sat 5 Dec 2026, 11:00 UTC (GW14) · **Formation (GW13):** 4-3-3
+
+**Last change: 1 transfer + lineup + armband, Tue 1 Dec 2026 (GW13): `Mbeumo -> Wirtz`.**
+Free transfer, **0 pts cost**. Bank **£3.3m (unchanged)**. **Captain Tavernier** (was Mbeumo) ·
+**Vice Wirtz** (was De Cuyper). Sylvan's own move on the FPL site, not made in a session.
+**Back-filled 4 Dec 2026** from the public FPL API: `entry/1041614/transfers` (event 13,
+1 Dec 13:43 UTC, in Wirtz £7.7m, out Mbeumo £7.7m) and the GW13 picks (Transfers 1, cost 0,
+bank £3.3m). The 3 Dec quick run found this log a week stale, still at GW12.
+
+| Out | Sold | In | Bought |
+|---|---|---|---|
+| Mbeumo (MUN) | £7.7m (bought £8.0m, a realised £0.3m loss) | Wirtz (LIV) | £7.7m |
+
+**XI (GW13):** Raya · Calafiori, Gabriel, De Cuyper, Virgil · Tavernier (C), B.Fernandes,
+Wirtz (V) · Calvert-Lewin, Evanilson, Barry. **Bench:** Leno, Groß, Justin, Sadiki.
+GW13 score: 33 pts.
+
+**Why (Sylvan, 3 Dec):** Mbeumo is being used as an impact sub rather than a starter.
+The model's data doesn't show that yet (11 starts from 12 MUN matches, shrunk start rate
+91%), and it rates Wirtz and Mbeumo level (5.05 v 5.14 xP/GW over GW14-17), so the
+swap cost nothing.
+
+**GW14 position:** 1 free transfer. Chips: set 1 wildcard / free hit / triple captain
+available (expire GW19, 2 Jan 2027).
+
+**Planned, NOT actioned (3 Dec quick runs, VM HEAD 4d75abe, window GW14-17):**
+Sylvan also wants B.Fernandes out. Wildcard rebuild with Mbeumo and B.Fernandes excluded:
+63.0 xP/GW against about 60.0 for the current squad. 4 changes: B.Fernandes -> Haaland,
+Evanilson -> Gibbs-White, Calafiori -> Bogle, Virgil -> Kayode. Captain Tavernier for GW14
+(HUL at home), Haaland after that. Without the wildcard: Sadiki -> Gibbs-White (free,
++0.7 xP/GW), or B.Fernandes + Evanilson -> Haaland + Lewis-Potter (-4, +1.6 xP/GW).
+**Update this section if the wildcard is played.**
+
+---
+
+## CURRENT STATE — as at Fri 27 Nov 2026 (GW12 pre-deadline, superseded above)
 
 **Deadline:** Fri 27 Nov 2026, 18:30 GMT (18:30 UTC) · **Formation:** 3-4-3
 
