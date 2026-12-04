@@ -15,7 +15,54 @@ one-line record. What remains is what actually governs a decision today.
 
 ---
 
-## CURRENT STATE — as at Fri 4 Dec 2026 (GW14 pre-deadline; last change GW13)
+## CURRENT STATE — as at Fri 4 Dec 2026 (GW14 pre-deadline, WILDCARD played)
+
+**Deadline:** Sat 5 Dec 2026, 11:00 UTC · **Formation:** 3-4-3
+
+**Last change: WILDCARD (set 1) + 5 transfers + lineup + armband, Fri 4 Dec 2026 (GW14).**
+**0 pts cost.** Bank £3.3m -> **£0.3m**. **Captain Tavernier · Vice Calvert-Lewin** (was Wirtz).
+**ACTIONED LIVE, confirmed 4 Dec 2026, via Claude-in-Chrome** at Sylvan's request: 'Confirm
+Transfers' listed the 5 transfers, total cost 0 pts, Wildcard Active, and was confirmed with
+'Confirm (and play Wildcard)'. Pick Team then showed Wildcard **Active**. Lineup saved ('Team
+Saved'); XI, bench order and C/V verified after a fresh reload. Sylvan asked for the chip
+explicitly rather than 5 separate transfers.
+
+| Out | Sold | In | Bought |
+|---|---|---|---|
+| B.Fernandes (MUN) | £11.6m (bought £12.0m) | Haaland (MCI) | £15.7m |
+| Evanilson (BOU) | £6.6m (bought £6.5m) | Barnes (NEW) | £6.2m |
+| Calafiori (ARS) | £5.7m (bought £5.8m) | Hill (BOU) | £5.8m |
+| Virgil (LIV) | £6.5m | O.Dango (BRE) | £6.2m |
+| Sadiki (SUN) | £4.8m (bought £5.0m) | Mitchell (CRY) | £4.3m |
+
+Realised loss of team value: £0.6m (ledger squad value + bank £99.2m -> £98.6m).
+
+**XI:** Raya · Justin, De Cuyper, Hill · Tavernier (C), Barnes, O.Dango, Wirtz ·
+Haaland, Calvert-Lewin (V), Barry. **Bench:** Leno, Gabriel, Groß, Mitchell.
+
+**Why.** VM optimiser, 4 Dec (HEAD 7125564; shrunk estimator and start rate, start-weighted
+xP/GW, intel ON, fixtures GW14-17 weighted 40/30/20/10, max 2 attackers/club). Sylvan's
+constraints: **Mbeumo and B.Fernandes excluded** (Mbeumo used as an impact sub; FPL team news
+4 Dec: Pochettino explained why Mbeumo and Cunha haven't started the last two matches; Sylvan
+has lost faith in B.Fernandes), and **one Brentford player**. Wildcard scenario 62.4 xP/GW v
+58.7 for the GW13 squad (+3.7/GW). Next best: B.Fernandes + Evanilson -> Haaland +
+Lewis-Potter at -4 (+2.6/GW, 5-GW net +8.8); free Calafiori -> Hill (+0.5/GW). The set-1
+wildcard expires at the GW19 deadline (2 Jan 2027) and does not carry over.
+O.Dango cost 0.0 xP/GW against the unconstrained wildcard. Thiago could not be priced
+(stale GW11-13 fence row in ROLE_INTEL.md still blocks him: **review that row**).
+
+**Captain.** captaincy_odds GW14: Tavernier HUL(H) E[pts] 5.77, P(blank) 31.8%;
+Calvert-Lewin IPS(H) 5.58 and Haaland BRE(A) 5.50 tied behind. Haaland is the optimiser's
+window captain from GW15.
+
+**Risks accepted.** O.Dango start rate ~76%. Mitchell a 75% doubt (3rd sub). Tavernier,
+De Cuyper and Groß one yellow from a ban. Hill + Tavernier double up on BOU v HUL.
+
+**Chips left:** set 1 Free Hit and Triple Captain (to GW19); set 2 all four.
+
+---
+
+## CURRENT STATE — as at Fri 4 Dec 2026 (GW14 pre-deadline; last change GW13, superseded above)
 
 **Next deadline:** Sat 5 Dec 2026, 11:00 UTC (GW14) · **Formation (GW13):** 4-3-3
 

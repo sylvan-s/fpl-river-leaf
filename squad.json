@@ -1,13 +1,13 @@
 {
  "_comment": "SINGLE SOURCE OF TRUTH for live squad state. Read by squad_state.py. TEAM_CHANGE_LOG.md is the human narrative. Update BOTH after every actioned transfer. LEDGER NOTE, 7 Sep 2026 (GW4 transfer): O.Dango was recorded here at £6.5m but sold LIVE at £6.4m - a real price fall, so the £0.1m is a genuine loss of team value, not a bookkeeping error. squad_value+bank therefore moves 100.1 -> 100.0. THREE unrealised drifts remain and are deliberately NOT reconciled into this ledger (per the weekly-brief runbook: flag drift, never silently absorb it): VERIFIED AGAINST THE LIVE SITE 7 Sep 2026 - Mbeumo £8.0m->£7.9m, Thiago £8.0m->£7.9m, Shaw £4.5m->£4.4m. The live site reports Squad value £98.4m against this file's £98.7m, and those three account for the full £0.3m. DO NOT treat that £0.3m as spendable, and do not reconcile it into squad_value here - the ledger is bought_for-based by design. The live BANK matched this file exactly at £1.3m, so nothing in the GW4 transfer was mispriced. Root cause is roadmap B1 (price forecasting), gate GW3, still not built - now overdue. Previous correction 2 Sep 2026 (Sarr/João Pedro) preserved in TEAM_CHANGE_LOG.md.",
- "updated_utc": "2026-12-01T13:43:42Z",
- "as_at_note": "GW13, back-filled 4 Dec 2026 from the public FPL API (entry/1041614/transfers and GW13 picks). Sylvan's own move on the FPL site, Tue 1 Dec 2026 13:43 UTC: Mbeumo -> Wirtz, free transfer, 0 pts. Mbeumo sold £7.7m (bought £8.0m: a realised £0.3m loss of team value), Wirtz bought £7.7m; bank unchanged at £3.3m (API GW13 bank £3.3m). GW13 lineup from the API: 4-3-3, captain Tavernier, vice Wirtz, bench Leno, Groß, Justin, Sadiki. GW14 changes (if any) are private until the Sat 5 Dec 11:00 UTC deadline and are NOT reflected here.",
- "gameweek": 13,
- "formation": "4-3-3",
- "bank": 3.3,
- "squad_value": 95.9,
+ "updated_utc": "2026-12-04T19:00:00Z",
+ "as_at_note": "ACTIONED LIVE 4 Dec 2026 via Claude-in-Chrome at Sylvan's request (GW14 pre-deadline, deadline Sat 5 Dec 11:00 UTC). WILDCARD (set 1) played: 'Confirm Transfers' showed 5 transfers, total cost 0 pts, Wildcard Active; site budget £0.3m after. Out B.Fernandes £11.6m, Evanilson £6.6m, Calafiori £5.7m, Virgil £6.5m, Sadiki £4.8m (site selling prices); in Haaland £15.7m, Barnes £6.2m, Hill £5.8m, O.Dango £6.2m, Mitchell £4.3m. Lineup 3-4-3 saved ('Team Saved'), C Tavernier, V Calvert-Lewin, bench Leno, Gabriel, Groß, Mitchell - all verified after a fresh reload.",
+ "gameweek": 14,
+ "formation": "3-4-3",
+ "bank": 0.3,
+ "squad_value": 98.3,
  "captain": "Tavernier",
- "vice": "Wirtz",
+ "vice": "Calvert-Lewin",
  "squad": [
   {
    "name": "Raya",
@@ -20,15 +20,14 @@
    "selected_on": "19 clean sheets, best xGC in the league (0.74). Unchanged since 9 Aug."
   },
   {
-   "name": "Calafiori",
+   "name": "Hill",
    "pos": "DEF",
-   "team": "ARS",
+   "team": "BOU",
    "price": 5.8,
    "bought_for": 5.8,
+   "selected_on": "Wildcard GW14 (4 Dec 2026), 0 pts. VM optimiser wildcard scenario (HEAD 7125564, shrunk, start-weighted, fixtures GW14-17, Mbeumo and B.Fernandes excluded at Sylvan's request, O.Dango forced in for a Brentford slot at Sylvan's request): 62.4 xP/GW v 58.7 for the GW13 squad. Best free single move on 4 Dec (+0.54 xP/GW); BOU best DEF run GW14-17 (0.86x).",
    "role": "XI",
-   "bench_order": null,
-   "selected_on": "IN for Van de Ven, 17 Sep 2026 (GW5), 1 free transfer, 0 pts cost. VM optimiser (HEAD 0a7a709, shrunk, quarantine ON, start-weighted xP/GW): +0.95 xP/GW, 5-GW net +4.7. Start rate 83% blended (38% last season, 4 of 4 starts this season). injury_report available.",
-   "selected_on_caveat": "The case rests on the start-rate jump: 4 of 4 starts may be Saliba injury cover rather than a settled role. Third Arsenal player (Raya, Gabriel) - concentrated clean-sheet risk. Revisit when Saliba returns."
+   "bench_order": null
   },
   {
    "name": "Gabriel",
@@ -36,8 +35,8 @@
    "team": "ARS",
    "price": 8.0,
    "bought_for": 8.0,
-   "role": "XI",
-   "bench_order": null,
+   "role": "BENCH",
+   "bench_order": 1,
    "selected_on": "xGC 0.72, 18 clean sheets, 23.7 bps/90, xbonus90 0.82 (3rd-highest DEF in the pool). Unchanged since 9 Aug. Was CAPTAIN 28 Aug-3 Sep (GW2); armband moved to B.Fernandes 4 Sep 2026 (GW3, Sylvan's own call) - Arsenal host Chelsea GW3, a tougher clean-sheet fixture than the Villa one Gabriel was captained into."
   },
   {
@@ -46,19 +45,19 @@
    "team": "LEE",
    "price": 4.5,
    "bought_for": 4.5,
-   "role": "BENCH",
-   "bench_order": 2,
+   "role": "XI",
+   "bench_order": null,
    "selected_on": "First substitute. 100% starts, xP_adj 3.64 - the most valuable autosub in the squad. Unchanged since 9 Aug."
   },
   {
-   "name": "B.Fernandes",
-   "pos": "MID",
-   "team": "MUN",
-   "price": 12.0,
-   "bought_for": 12.0,
+   "name": "Haaland",
+   "pos": "FWD",
+   "team": "MCI",
+   "price": 15.7,
+   "bought_for": 15.7,
+   "selected_on": "Wildcard GW14 (4 Dec 2026), 0 pts. VM optimiser wildcard scenario (HEAD 7125564, shrunk, start-weighted, fixtures GW14-17, Mbeumo and B.Fernandes excluded at Sylvan's request, O.Dango forced in for a Brentford slot at Sylvan's request): 62.4 xP/GW v 58.7 for the GW13 squad. Top xP in the pool (6.57/GW); captain from GW15.",
    "role": "XI",
-   "bench_order": null,
-   "selected_on": "xGI/90 0.68, highest in the game. xbonus90 1.11, 2nd-highest in the pool. 100% starts. CAPTAIN, 4 Sep 2026 (GW3, moved from Gabriel) - Sylvan's own call. captaincy_odds (with intel) actually had O'Reilly ahead on E[pts]/P(haul)/P(blank), but that lead runs partly through unsourced ROLE_INTEL fence rows; B.Fernandes was the fully data-driven runner-up (E[pts] 5.99, P(haul) 15.6%, no ROLE_INTEL dependency)."
+   "bench_order": null
   },
   {
    "name": "Groß",
@@ -67,7 +66,7 @@
    "price": 6.3,
    "bought_for": 6.3,
    "role": "BENCH",
-   "bench_order": 1,
+   "bench_order": 2,
    "selected_on": "IN for E.Le Fée, Fri 27 Nov 2026 (GW12), free transfer, 0 pts. VM optimiser (HEAD eed605f, shrunk estimator and start rate, start-weighted xP/GW, intel ON, quarantine ON with 1 ticked item, fixtures GW12-15 weighted 40/30/20/10, no Haaland, max 2 attackers/club): best single move +0.39 xP/GW, 5-GW net +1.9, breakeven 0 GW. captaincy_odds GW12: Groß NEW(H) E[pts] 4.49 vs Le Fée TOT(H) 4.15.",
    "selected_on_caveat": "On 4 yellow cards at purchase: ~30% chance of a fifth in GW12, which would ban him for GW13. Margin is small (+0.39 xP/GW)."
   },
@@ -89,7 +88,7 @@
    "bought_for": 7.7,
    "role": "XI",
    "bench_order": null,
-   "selected_on": "IN for Mbeumo, Tue 1 Dec 2026 (GW13), free transfer, 0 pts - Sylvan's own move on the FPL site, back-filled 4 Dec 2026 from the FPL API transfer history. Mbeumo sold at £7.7m (bought £8.0m). Vice-captain GW13. Sylvan's view (3 Dec): Mbeumo is being used as an impact sub rather than a starter."
+   "selected_on": "IN for Mbeumo, Tue 1 Dec 2026 (GW13), free transfer, 0 pts - Sylvan's own move on the FPL site, back-filled 4 Dec 2026 from the FPL API transfer history. Mbeumo sold at £7.7m (bought £8.0m). Vice-captain GW13. Kept on the GW14 wildcard. Sylvan's view (3 Dec): Mbeumo is being used as an impact sub rather than a starter."
   },
   {
    "name": "Calvert-Lewin",
@@ -102,14 +101,14 @@
    "selected_on": "14 goals, xGI/90 0.55, delta -0.6 at £6.0m. Unchanged since 9 Aug."
   },
   {
-   "name": "Evanilson",
-   "pos": "FWD",
-   "team": "BOU",
-   "price": 6.5,
-   "bought_for": 6.5,
+   "name": "Barnes",
+   "pos": "MID",
+   "team": "NEW",
+   "price": 6.2,
+   "bought_for": 6.2,
+   "selected_on": "Wildcard GW14 (4 Dec 2026), 0 pts. VM optimiser wildcard scenario (HEAD 7125564, shrunk, start-weighted, fixtures GW14-17, Mbeumo and B.Fernandes excluded at Sylvan's request, O.Dango forced in for a Brentford slot at Sylvan's request): 62.4 xP/GW v 58.7 for the GW13 squad. GW14 E[pts] 4.75 v SUN(H).",
    "role": "XI",
-   "bench_order": null,
-   "selected_on": "Bought GW11 (8 Nov 2026) for Thiago, free. Thiago sent off GW10, suspended until 5 Dec (misses GW11-13) - sold at £7.8m (bought £8.0m) before the price fell further. Local optimiser (shrunk, fixtures GW11-14 weighted 40/30/20/10, captain term on, intel ON, quarantine NOT applied - no Trello creds locally), Thiago forced out, 1 FT: Evanilson best in budget, start-weighted xP_adj 4.19/GW (99% starts), exp xGI 2.20 over GW11-15. No rival inside £10.4m: Haaland £15.8m, Brobbey blocked by SUN 2-attacker cap, Mateta suspended to 2 Dec, Gyokeres/Solanke under the start gate. Fixtures NFO(H) FUL(a) BHA(H) HUL(H)."
+   "bench_order": null
   },
   {
    "name": "Barry",
@@ -132,24 +131,24 @@
    "selected_on": "GK cover at £4.5m, 100% starts. Effectively tied with Verbruggen (xP_adj 3.36 vs 3.47) - the ILP's bench objective doesn't distinguish tied 100%-starters, so treat this as a coin-flip, not a finding."
   },
   {
-   "name": "Virgil",
-   "pos": "DEF",
-   "team": "LIV",
-   "price": 6.5,
-   "bought_for": 6.5,
+   "name": "O.Dango",
+   "pos": "MID",
+   "team": "BRE",
+   "price": 6.2,
+   "bought_for": 6.2,
+   "selected_on": "Wildcard GW14 (4 Dec 2026), 0 pts. VM optimiser wildcard scenario (HEAD 7125564, shrunk, start-weighted, fixtures GW14-17, Mbeumo and B.Fernandes excluded at Sylvan's request, O.Dango forced in for a Brentford slot at Sylvan's request): 62.4 xP/GW v 58.7 for the GW13 squad. Sylvan wanted one Brentford player; Dango cost 0.0 xP/GW v the unconstrained wildcard. Start rate ~76% is the risk.",
    "role": "XI",
-   "bench_order": null,
-   "selected_on": "Liverpool's GW1-4 DEF x is 0.69, the best defensive fixture run in the league by a distance. 100% starts, xP_adj 4.48."
+   "bench_order": null
   },
   {
-   "name": "Sadiki",
-   "pos": "MID",
-   "team": "SUN",
-   "price": 5.0,
-   "bought_for": 5.0,
+   "name": "Mitchell",
+   "pos": "DEF",
+   "team": "CRY",
+   "price": 4.3,
+   "bought_for": 4.3,
+   "selected_on": "Wildcard GW14 (4 Dec 2026), 0 pts. VM optimiser wildcard scenario (HEAD 7125564, shrunk, start-weighted, fixtures GW14-17, Mbeumo and B.Fernandes excluded at Sylvan's request, O.Dango forced in for a Brentford slot at Sylvan's request): 62.4 xP/GW v 58.7 for the GW13 squad. Bench fodder; 75% doubt (unspecified injury) at purchase, 3rd sub.",
    "role": "BENCH",
-   "bench_order": 3,
-   "selected_on": "Bench fodder, 100% starts. Replaces Evanilson (94% starts, xP_adj 3.91) - a real downgrade in autosub value the objective doesn't price (bench value/A0.6 is not yet built), accepted here because it freed budget for the João Pedro upgrade. Corrected 28 Aug 2026: bench_order was recorded as 3 (behind Shaw) but the live site has always had him 2nd - Sadiki's 100% start rate makes that the more sensible order than Shaw's price-only bench fodder anyway, so squad.json's record was fixed to match live rather than the other way round."
+   "bench_order": 3
   },
   {
    "name": "De Cuyper",
@@ -167,7 +166,7 @@
   "set1": {
    "expires_utc": "2027-01-02T13:30:00Z",
    "expires_note": "GW19 deadline. Chips in set 1 do NOT carry over.",
-   "wildcard": "available",
+   "wildcard": "played GW14",
    "freehit": "available",
    "benchboost": "played GW8",
    "triplecaptain": "available"
