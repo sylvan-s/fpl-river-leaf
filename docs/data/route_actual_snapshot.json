@@ -12,22 +12,24 @@
     9,
     10,
     11,
-    12
+    12,
+    13,
+    14
   ],
   "positive": {
-    "appearance": 23.3333,
-    "goal_involvement": 19.1667,
-    "clean_sheets": 10.9167,
-    "defensive_contribution": 2.6667,
-    "saves": 0.3333,
-    "bonus": 6.8333
+    "appearance": 23.2857,
+    "goal_involvement": 18.1429,
+    "clean_sheets": 10.0,
+    "defensive_contribution": 2.2857,
+    "saves": 0.3571,
+    "bonus": 6.4286
   },
   "deductions": {
-    "goals_conceded": -1.0,
-    "yellow_cards": -1.9167,
-    "red_cards": -0.25,
-    "own_goals": -0.1667,
-    "penalties_missed": -0.3333
+    "goals_conceded": -0.9286,
+    "yellow_cards": -1.8571,
+    "red_cards": -0.2143,
+    "own_goals": -0.1429,
+    "penalties_missed": -0.2857
   },
-  "fetched_utc": "2026-12-02T10:39:37+00:00"
+  "fetched_utc": "2026-12-08T23:27:38+00:00"
 }
