@@ -887,7 +887,7 @@ table.
 for GW1. The objective remains **xP per 90**, so it is blind to how often a
 player starts (roadmap A0.5 — the availability haircut is ~11%).
 
-## CHIP STRATEGY — SET 1 (expires GW19 deadline, Sat 2 Jan 2027 13:30 GMT)
+## CHIP STRATEGY — SET 1 (expires GW19 deadline, Fri 1 Jan 2027 18:30 GMT)
 
 *Last reviewed: Fri 7 Aug 2026. **Review every week as part of the brief.***
 

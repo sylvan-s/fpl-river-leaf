@@ -970,6 +970,18 @@ _t2 = [{"name": "X", "exp": 5.08, "blank": 39.8}, {"name": "Y", "exp": 4.57, "bl
 m._rank_neutral(_t2)
 check("0.5 gap stays an E[pts] ranking", _t2[0]["name"] == "X" and not _t2[0]["tied"])
 
+print("\n== chip set 1 expiry ==")
+_boot0 = m._boot
+try:
+    m._boot = lambda: {"events": [{"id": 19, "deadline_time": "2027-01-01T17:00:00Z"}]}
+    check("set-1 expiry follows the live GW19 deadline",
+          m._chip_set1_deadline().isoformat() == "2027-01-01T17:00:00+00:00")
+    m._boot = lambda: {"events": []}
+    check("falls back to the constant without a GW19 event",
+          m._chip_set1_deadline() == m.CHIP_SET1_DEADLINE)
+finally:
+    m._boot = _boot0
+
 print("\n== read-only guarantee ==")
 src = open(m.__file__).read()
 check("no HTTP writes in source", not any(f"httpx.{v}(" in src for v in ("post", "put", "patch", "delete")))

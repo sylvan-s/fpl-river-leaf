@@ -41,7 +41,7 @@ Schema, first cut:
   "squad": [{"name":"Raya","pos":"GKP","team":"ARS","price":6.0,
              "bought_for":6.0,"role":"XI","bench_order":null}],
   "captain": "B.Fernandes", "vice": "Mbeumo",
-  "chips": {"set1": {"expires":"2027-01-02T13:30Z",
+  "chips": {"set1": {"expires":"2027-01-01T18:30Z",
                      "wildcard":"available","freehit":"available",
                      "benchboost":"available","triplecaptain":"available"},
             "set2": {...}}

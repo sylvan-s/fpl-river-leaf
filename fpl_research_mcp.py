@@ -80,8 +80,12 @@ STATUS = {
     "n": "ON LOAN/NOT ELIGIBLE",
 }
 
-# First chip set expires at the GW19 deadline and cannot carry over.
-CHIP_SET1_DEADLINE = _dt.datetime(2027, 1, 2, 13, 30, tzinfo=_dt.timezone.utc)
+# First chip set expires at the GW19 deadline and cannot carry over. The live
+# deadline is read from the API (_chip_set1_deadline) because TV picks move it:
+# this constant said 2 Jan 13:30 until 26 Dec 2026, 19h after the real cut-off.
+# It is only the fallback for a payload with no GW19 event.
+CHIP_SET1_LAST_GW = 19
+CHIP_SET1_DEADLINE = _dt.datetime(2027, 1, 1, 18, 30, tzinfo=_dt.timezone.utc)
 
 _cache: dict[str, tuple[float, Any]] = {}
 _TTL = 900  # 15 min - price changes land daily, not minutely
@@ -1431,6 +1435,15 @@ def squad_actual_points(entry: int = ENTRY_ID) -> str:
 
 
 # ---------------------------------------------------------------- deadline ---
+def _chip_set1_deadline() -> _dt.datetime:
+    """GW19's live deadline; the CHIP_SET1_DEADLINE constant if it is missing."""
+    for ev in _boot().get("events", []):
+        if ev.get("id") == CHIP_SET1_LAST_GW and ev.get("deadline_time"):
+            return _dt.datetime.fromisoformat(
+                ev["deadline_time"].replace("Z", "+00:00"))
+    return CHIP_SET1_DEADLINE
+
+
 @mcp.tool(description="Current/next gameweek, exact deadline, and chip-window status.")
 def get_deadline() -> str:
     ev = _next_event()
@@ -1450,10 +1463,11 @@ def get_deadline() -> str:
         f"{ev['name']} (event id {ev['id']})",
         f"Deadline: {dl:%a %d %b %Y %H:%M} UTC  ({when})",
     ]
-    chip_left = CHIP_SET1_DEADLINE - now
+    chip_dl = _chip_set1_deadline()
+    chip_left = chip_dl - now
     if chip_left.total_seconds() > 0:
         out.append(
-            f"Chip set 1 expires {CHIP_SET1_DEADLINE:%a %d %b %Y %H:%M} UTC "
+            f"Chip set 1 expires {chip_dl:%a %d %b %Y %H:%M} UTC "
             f"- {chip_left.days}d left. Wildcard/Free Hit/Bench Boost/Triple "
             f"Captain in set 1 do NOT carry over."
         )

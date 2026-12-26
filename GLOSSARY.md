@@ -349,7 +349,7 @@ gameweek shows more fixtures than gameweeks; a blank shows fewer.
 ## 9. Chips
 
 Two full sets per season. **Set 1 must be used before the GW19 deadline
-(Sat 2 Jan 2027, 13:30 GMT) and does not carry over.**
+(Fri 1 Jan 2027, 18:30 GMT) and does not carry over.**
 
 **Wildcard** — unlimited permanent transfers in one gameweek, no points hit.
 **Free Hit** — unlimited transfers for one week only; squad reverts afterwards.
