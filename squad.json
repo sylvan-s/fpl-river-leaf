@@ -1,12 +1,12 @@
 {
  "_comment": "SINGLE SOURCE OF TRUTH for live squad state. Read by squad_state.py. TEAM_CHANGE_LOG.md is the human narrative. Update BOTH after every actioned transfer. LEDGER NOTE, 7 Sep 2026 (GW4 transfer): O.Dango was recorded here at £6.5m but sold LIVE at £6.4m - a real price fall, so the £0.1m is a genuine loss of team value, not a bookkeeping error. squad_value+bank therefore moves 100.1 -> 100.0. THREE unrealised drifts remain and are deliberately NOT reconciled into this ledger (per the weekly-brief runbook: flag drift, never silently absorb it): VERIFIED AGAINST THE LIVE SITE 7 Sep 2026 - Mbeumo £8.0m->£7.9m, Thiago £8.0m->£7.9m, Shaw £4.5m->£4.4m. The live site reports Squad value £98.4m against this file's £98.7m, and those three account for the full £0.3m. DO NOT treat that £0.3m as spendable, and do not reconcile it into squad_value here - the ledger is bought_for-based by design. The live BANK matched this file exactly at £1.3m, so nothing in the GW4 transfer was mispriced. Root cause is roadmap B1 (price forecasting), gate GW3, still not built - now overdue. Previous correction 2 Sep 2026 (Sarr/João Pedro) preserved in TEAM_CHANGE_LOG.md.",
- "updated_utc": "2026-12-04T19:00:00Z",
- "as_at_note": "ACTIONED LIVE 4 Dec 2026 via Claude-in-Chrome at Sylvan's request (GW14 pre-deadline, deadline Sat 5 Dec 11:00 UTC). WILDCARD (set 1) played: 'Confirm Transfers' showed 5 transfers, total cost 0 pts, Wildcard Active; site budget £0.3m after. Out B.Fernandes £11.6m, Evanilson £6.6m, Calafiori £5.7m, Virgil £6.5m, Sadiki £4.8m (site selling prices); in Haaland £15.7m, Barnes £6.2m, Hill £5.8m, O.Dango £6.2m, Mitchell £4.3m. Lineup 3-4-3 saved ('Team Saved'), C Tavernier, V Calvert-Lewin, bench Leno, Gabriel, Groß, Mitchell - all verified after a fresh reload.",
- "gameweek": 14,
+ "updated_utc": "2026-12-26T09:20:00Z",
+ "as_at_note": "LINEUP ACTIONED LIVE 26 Dec 2026 via Claude-in-Chrome at Sylvan's request (GW17 pre-deadline, deadline Sat 26 Dec 11:00 UTC). No transfers, no chip, bank £0.3m. Same fifteen as the GW14 wildcard. Calvert-Lewin in for Tavernier in the XI; C Haaland, V Calvert-Lewin (was De Cuyper); 3-4-3; bench Leno, Tavernier, Justin, Mitchell. 'Your Team has been Saved', verified after a fresh reload. GW15-16 back-filled from the public FPL API: 0 transfers in either; TRIPLE CAPTAIN (Haaland) played GW16.",
+ "gameweek": 17,
  "formation": "3-4-3",
  "bank": 0.3,
  "squad_value": 98.3,
- "captain": "Tavernier",
+ "captain": "Haaland",
  "vice": "Calvert-Lewin",
  "squad": [
   {
@@ -35,8 +35,8 @@
    "team": "ARS",
    "price": 8.0,
    "bought_for": 8.0,
-   "role": "BENCH",
-   "bench_order": 1,
+   "role": "XI",
+   "bench_order": null,
    "selected_on": "xGC 0.72, 18 clean sheets, 23.7 bps/90, xbonus90 0.82 (3rd-highest DEF in the pool). Unchanged since 9 Aug. Was CAPTAIN 28 Aug-3 Sep (GW2); armband moved to B.Fernandes 4 Sep 2026 (GW3, Sylvan's own call) - Arsenal host Chelsea GW3, a tougher clean-sheet fixture than the Villa one Gabriel was captained into."
   },
   {
@@ -45,8 +45,8 @@
    "team": "LEE",
    "price": 4.5,
    "bought_for": 4.5,
-   "role": "XI",
-   "bench_order": null,
+   "role": "BENCH",
+   "bench_order": 2,
    "selected_on": "First substitute. 100% starts, xP_adj 3.64 - the most valuable autosub in the squad. Unchanged since 9 Aug."
   },
   {
@@ -65,8 +65,8 @@
    "team": "BHA",
    "price": 6.3,
    "bought_for": 6.3,
-   "role": "BENCH",
-   "bench_order": 2,
+   "role": "XI",
+   "bench_order": null,
    "selected_on": "IN for E.Le Fée, Fri 27 Nov 2026 (GW12), free transfer, 0 pts. VM optimiser (HEAD eed605f, shrunk estimator and start rate, start-weighted xP/GW, intel ON, quarantine ON with 1 ticked item, fixtures GW12-15 weighted 40/30/20/10, no Haaland, max 2 attackers/club): best single move +0.39 xP/GW, 5-GW net +1.9, breakeven 0 GW. captaincy_odds GW12: Groß NEW(H) E[pts] 4.49 vs Le Fée TOT(H) 4.15.",
    "selected_on_caveat": "On 4 yellow cards at purchase: ~30% chance of a fifth in GW12, which would ban him for GW13. Margin is small (+0.39 xP/GW)."
   },
@@ -76,8 +76,8 @@
    "team": "BOU",
    "price": 6.1,
    "bought_for": 6.1,
-   "role": "XI",
-   "bench_order": null,
+   "role": "BENCH",
+   "bench_order": 1,
    "selected_on": "IN for Schade, 16 Oct 2026 (GW7), free transfer, 0 pts. Schade sold live at £6.1m (bought £6.0m, half of a £0.2m rise). CAPTAIN GW7. The GW5 brief had already priced Schade -> Tavernier as the second leg of a -4 line (+1.88 xP/GW with Calafiori). Sylvan's own move, made on the FPL site; back-filled 18 Oct 2026 from the FPL API transfer history."
   },
   {
@@ -164,12 +164,12 @@
  "bought_for_note": "Pre-season, purchase price equals current price. Keep bought_for accurate from GW1 - FPL pays purchase price plus half any rise on sale.",
  "chips": {
   "set1": {
-   "expires_utc": "2027-01-02T13:30:00Z",
+   "expires_utc": "2027-01-01T18:30:00Z",
    "expires_note": "GW19 deadline. Chips in set 1 do NOT carry over.",
    "wildcard": "played GW14",
    "freehit": "available",
    "benchboost": "played GW8",
-   "triplecaptain": "available"
+   "triplecaptain": "played GW16"
   },
   "set2": {
    "expires_utc": null,

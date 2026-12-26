@@ -15,7 +15,50 @@ one-line record. What remains is what actually governs a decision today.
 
 ---
 
-## CURRENT STATE — as at Fri 4 Dec 2026 (GW14 pre-deadline, WILDCARD played)
+## CURRENT STATE — as at Sat 26 Dec 2026 (GW17 pre-deadline)
+
+**Deadline:** Sat 26 Dec 2026, 11:00 UTC · **Formation:** 3-4-3
+
+**Last change: lineup + vice-captain, Sat 26 Dec 2026 (GW17). No transfers, no chip.**
+Bank **£0.3m (unchanged)**. **Captain Haaland · Vice Calvert-Lewin** (was De Cuyper).
+Calvert-Lewin into the XI for Tavernier. **ACTIONED LIVE, confirmed 26 Dec 2026, via
+Claude-in-Chrome** at Sylvan's request: 'Your Team has been Saved', XI, bench order and C/V
+verified after a fresh reload. The fifteen are unchanged since the GW14 wildcard.
+
+**XI:** Raya · Gabriel, De Cuyper, Hill · O.Dango, Barnes, Groß, Wirtz ·
+Calvert-Lewin (V), Haaland (C), Barry. **Bench:** Leno, Tavernier, Justin, Mitchell.
+
+**Back-filled from the public FPL API (Sylvan's own changes, not logged at the time):**
+
+| GW | Points | Transfers | Captain / vice | Bench (after Leno) | Chip |
+|---|---|---|---|---|---|
+| 14 | 48 | wildcard, cost 0 | Tavernier / Calvert-Lewin (as logged below) | as logged below | Wildcard |
+| 15 | 50 | 0 | Haaland / Barnes | Tavernier, Hill, Mitchell | none |
+| 16 | 107 | 0 | Haaland / De Cuyper | Calvert-Lewin, Justin, Mitchell | **Triple Captain** |
+
+Total after GW16: 961 points.
+
+**Why no transfer.** VM optimiser, 26 Dec (HEAD 9efc299; shrunk, start-weighted xP/GW, intel ON,
+fixtures GW17-20 weighted 40/30/20/10, 3 free transfers assumed, not read off the site). With
+Mbeumo and B.Fernandes excluded (Sylvan's standing view) 1, 2 and 3 transfers are all HOLD.
+With Mbeumo allowed the best is +0.18 xP/GW.
+
+**Why this XI.** captaincy_odds GW17: Haaland NEW(A) 5.79 top. Hill over Justin: that tool omits
+defensive-contribution points (Hill 10+ CBIT in 10 of 16 games, Justin 4 of 16); with them they
+are level this week, and the optimiser prefers Hill (4.30 v 3.59 xP/GW). Groß over Tavernier:
+near coin-flip, Sylvan wanted Groß starting; Tavernier has the worse fixture (TOT(A)), 1, 2, 2, 3
+in his last four and a predicted 80% start.
+
+**Risks accepted.** Maresca says Haaland 'cannot play every game' (predicted 90% to start).
+De Cuyper, Groß and Tavernier one yellow from a one-match ban in GW18. Mitchell 50% (knee).
+
+**Chips left:** set 1 **Free Hit** only, expiring at the GW19 deadline, **Fri 1 Jan 2027,
+18:30 UTC** (corrected 26 Dec from the FPL API; earlier entries say 2 Jan). Pencilled in for GW19
+on fixtures alone, no Free Hit squad modelled yet. Set 2: all four, from GW20.
+
+---
+
+## CURRENT STATE — as at Fri 4 Dec 2026 (GW14 pre-deadline, WILDCARD played; superseded above)
 
 **Deadline:** Sat 5 Dec 2026, 11:00 UTC · **Formation:** 3-4-3
 
