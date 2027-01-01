@@ -301,6 +301,25 @@ def _apply_doubt(r, spec):
     r["stp"] *= doubt_factor(r["chance"], spec[1], spec[2])
 
 
+def _apply_news(r, news, spec):
+    """Lower one player's start rate for the next gameweek only, per auto_news.py.
+    Returns why not, or None when applied. Replaces the doubtful cut for that
+    gameweek, if there is one, and leaves the later gameweeks alone."""
+    if any(e["field"] == "stp" for e in r.get("intel_applied", [])):
+        return "start rate set by hand"
+    if r["status"] == "s":
+        return "suspension already counted"
+    full = r.get("stp_pre_doubt", r["stp"])
+    now = full * (doubt_cut(r["chance"])[0] if "stp_pre_doubt" in r else 1)
+    if news["value"] >= now:
+        return "start rate already lower"
+    w = spec[2] if spec[2] and len(spec[2]) == spec[1] else [1] * spec[1]
+    r["stp_pre_news"] = r["stp"]
+    r["stp"] -= (now - news["value"]) * w[0] / float(sum(w))
+    r["news"] = {k: news[k] for k in ("kind", "gw", "source", "url")}
+    return None
+
+
 # gate 3, SUSPENSIONS - ADDED 8 Nov 2026 (see the 's' entry above).
 _SUSP_RE = re.compile(r"suspended\s+until\s+(\d{1,2})\s+([A-Za-z]{3,})", re.I)
 _MONTHS = {m: i for i, m in enumerate(
@@ -1128,7 +1147,12 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
     # Suspension gate inputs, resolved once and only when a flagged row needs
     # them (the /fixtures/ fetch is a network call). See _apply_suspension().
     susp_inputs = None
-    window = _window_spec() if USE_DOUBT_RULE else None
+    window = _window_spec()
+    news, news_lines = {}, []
+    if use_intel:
+        news, warned = ia.active_news(rows, window[0])
+        for w in warned:
+            print(f"  {w}", file=sys.stderr)
     for r in rows:
         if use_intel:
             for e in ia.apply(r):
@@ -1137,12 +1161,23 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
             if susp_inputs is None:
                 susp_inputs = (_window_spec(), _club_kickoffs(), _gw_deadlines())
             _apply_suspension(r, live_news.get(id(r), ""), *susp_inputs)
-        if window and r["status"] == "d" and not _doubtful_out(r):
+        if USE_DOUBT_RULE and r["status"] == "d" and not _doubtful_out(r):
             _apply_doubt(r, window)
+        item = news.get((r["name"], r["team"]))
+        if item:
+            why_not = _apply_news(r, item, window)
+            news_lines.append(
+                f"{r['name']} ({r['team']}, {item['kind']} GW{item['gw']}, "
+                + (f"not applied: {why_not}" if why_not else
+                   f"start rate {r['stp_pre_news']:.0%}->{r['stp']:.0%}")
+                + f") [{item['source']}: {item['url']}]")
         r["p_cs"] = math.exp(-max(r["xgc90"], 0.05)) if CS[r["pos"]] else 0.0
         r["ok"] = is_available(r)
         r["score"] = scoring.expected_points(r, empirical=use_empirical_dc)
         out.append(r)
+    if news_lines:
+        print(f"  NEWS - {len(news_lines)} automatic row(s), tick one on Trello to veto "
+              f"it: " + ", ".join(news_lines) + ".", file=sys.stderr)
     if needs_live and not current:
         print(f"  {use_estimator.upper()}: enabled but no live current-season data "
               f"was available this run (see the fetch warning above, if any) — "

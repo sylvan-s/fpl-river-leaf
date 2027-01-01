@@ -10,6 +10,9 @@
 # SETUP (once, by the owner): repo secret FPL_VM_TOKEN = the VM's bearer token.
 # Until it exists this job fails loudly rather than skipping.
 #
+# It also stores changes to the automatic news rows on Trello (auto_news.py) in
+# news_log.jsonl. Only this job writes that file; the VM just reports the rows.
+#
 # SAFETY. vm_log_merge.py allow-lists three file names, requires every row to be
 # a one-line JSON object and never writes a row twice. On a rejected push the
 # job resets to origin/main and re-applies the (idempotent) merge instead of
@@ -55,7 +58,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             python3 vm_log_merge.py delta.json | tee merge.txt
-            git add fpl_calibration_log.jsonl docs/data/intel_sweep_log.jsonl price_history.jsonl 2>/dev/null || true
+            python3 auto_news.py --merge delta.json | grep -v ' 0$' | tee -a merge.txt \
+              || echo "no automatic news changes stored"
+            git add news_log.jsonl fpl_calibration_log.jsonl docs/data/intel_sweep_log.jsonl price_history.jsonl 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "Nothing new from the VM."
               exit 0

@@ -337,6 +337,13 @@ res = opt.optimise_transfers(OWNED + [dict(BANNED, ok=True)], OWNED_NAMES, 5.0, 
 check("...and the same player with ok=True WOULD be (the 8 Nov 2026 Thiago failure)",
       res is not None and "BannedFwd" in _swapped_in(res), _swapped_in(res) if res else res)
 
+print("\n== a sale that rests on a short absence ==")
+_sold = lambda **kw: opt._short_absence([dict(name="X", stp=0.6, **kw)])
+check("doubtful or news: says so, from his normal start rate",
+      "X (98%->60%)" in _sold(stp_pre_doubt=0.98) and "X (95%->60%)" in _sold(stp_pre_news=0.95)
+      and "X (98%->60%)" in _sold(stp_pre_doubt=0.98, stp_pre_news=0.7))
+check("anyone else: no warning", _sold() is None)
+
 print("\n" + ("ALL TESTS PASSED" if not FAILS else f"{len(FAILS)} FAILURE(S): {FAILS}"))
 import sys
 sys.exit(1 if FAILS else 0)

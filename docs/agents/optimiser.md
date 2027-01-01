@@ -159,6 +159,26 @@ restates the flag is now a duplicate. A `set stp` row still wins over the cut.
 Tuesday (`docs/data/intel_rule_scores.json`). When stating the defaults before a
 run, include "doubtful players marked down".
 
+## Automatic team news — on wherever the Trello overlay is, since 1 Jan 2027
+
+Rows on a checklist named `Auto news — tick to veto` (on a card in **Live in
+model** or **Quarantined decisions**) apply **without a tick**. Ticking one
+vetoes it, the opposite of a `Decisions` checklist. Format and limits are in
+`auto_news.py`: `Saka | ARS | out | GW 19 | Arsenal.com | https://...`.
+
+It only lowers the start rate, only for the next gameweek, for at most five
+players, and a hand-set start rate wins. A touched player is marked
+`(NEWS: out GW19)`. The optimiser scores a four-week window, so he can still
+appear in the XI or as implied captain: **never start or captain him in that
+gameweek.** `captaincy_odds` does not read these rows.
+
+A suggested sale of anyone marked down by this or by a doubtful flag carries a
+`CHECK` line: part of the gain may be a short absence. Always pass that on.
+
+`score_intel_rules.py` scores them every Tuesday and switches them off if they do
+no better than the model over 20 cases. A run then prints `AUTO NEWS IS SWITCHED
+OFF`; pass that on to Sylvan.
+
 ## Captain term — ON by default since 22 Oct 2026
 
 The objective adds the XI's top scorer a second time (`c_i <= x_i`,

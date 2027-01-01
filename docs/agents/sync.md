@@ -69,7 +69,8 @@ overwritten origin's GW1–3 prediction record with a local GW1–2 copy.
    written by `price_history.py`) must never shrink. If the local copy has
    fewer lines than origin's, local is stale and committing it would delete
    history nothing downstream can reconstruct: a missing entry is
-   indistinguishable from one that was never written.
+   indistinguishable from one that was never written. `news_log.jsonl` (1 Jan
+   2027) is the same, and only the vm-log-sync workflow writes it.
    `price_history.jsonl` carries the same last-writer-wins risk this
    section already warns about, which is exactly why `price_history.py`
    must never be wired into a Cowork/cloud scheduled SKILL (that path goes
