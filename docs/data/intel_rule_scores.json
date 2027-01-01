@@ -1,28 +1,40 @@
 {
- "rule": "doubtful start-rate cut",
- "factor_next_gw": {
-  "75%": 0.6,
-  "50% or unstated": 0.5
- },
- "fitted_on": {
-  "n": 148,
-  "model_start_rate": 0.777,
-  "actual_start_rate": 0.378,
-  "brier_model": 0.3839,
-  "brier_rule": 0.2253
- },
- "tested_on": {
-  "n": 0
- },
- "verdict": "too early (0 of 20 cases)",
- "by_band": {
-  "not logged": {
+ "through_gw": 18,
+ "doubt": {
+  "rule": "doubtful start-rate cut",
+  "factor_next_gw": {
+   "75%": 0.6,
+   "50% or unstated": 0.5
+  },
+  "fitted_on": {
    "n": 148,
    "model_start_rate": 0.777,
    "actual_start_rate": 0.378,
    "brier_model": 0.3839,
    "brier_rule": 0.2253
+  },
+  "tested_on": {
+   "n": 0
+  },
+  "verdict": "too early (0 of 20 cases)",
+  "by_band": {
+   "not logged": {
+    "n": 148,
+    "model_start_rate": 0.777,
+    "actual_start_rate": 0.378,
+    "brier_model": 0.3839,
+    "brier_rule": 0.2253
+   }
   }
  },
- "through_gw": 18
+ "news": {
+  "rule": "automatic team news",
+  "trial_from_gw": 19,
+  "tested_on": {
+   "n": 0
+  },
+  "verdict": "too early (0 of 20 cases)",
+  "switched_off": false,
+  "by_kind": {}
+ }
 }

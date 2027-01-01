@@ -108,6 +108,7 @@ def main():
         for w in warnings:
             print(f"  {w}", file=sys.stderr)
         bs.ia.set_overlay(entries, resolver=tq.resolve)
+        header.append(_load_module("auto_news", "auto_news.py").install(bs.ia, board))
         header.append(f"QUARANTINE OVERLAY ACTIVE - {len(entries)} ticked Trello decision(s) "
                       f"on the intel-ON columns, this run only")
 
@@ -162,6 +163,7 @@ def main():
                 cell["xp_adj"] = round(r["xp_adj"], 4)
             cell["quarantine"] = sorted({a["field"] for a in r.get("intel_applied", [])
                                          if a.get("source") == "quarantine"})
+            cell["news"] = r.get("news")
             est.setdefault(e, {})["intel_on" if intel else "intel_off"] = cell
         players.append({"name": key[0], "team": key[1], "pos": ref["pos"],
                         "price": ref["price"], "status": ref["status"],
@@ -191,7 +193,8 @@ def main():
               f"| {_pct(p['stp_prior'])}>{_pct(p['stp_raw'])}>{_pct(p['stp_shrunk'])} "
               f"({_pct(s.get('stp'))}) | {s.get('xg90', 0):.2f} {s.get('xa90', 0):.2f} "
               f"{s.get('cbit90', 0):5.2f}" + (f"  (quarantine: {', '.join(s['quarantine'])})"
-                                              if s.get("quarantine") else ""))
+                                              if s.get("quarantine") else "")
+              + (f"  (NEWS: {s['news']['kind']} GW{s['news']['gw']})" if s.get("news") else ""))
     for u in unmatched:
         print(f"  UNMATCHED: {u}")
     for m in missing_owned:

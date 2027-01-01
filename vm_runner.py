@@ -90,7 +90,7 @@ SERVER_FILES = ("fpl_research_mcp.py", "vm_runner.py", "scoring.py", "constants.
 # stderr lines worth lifting to the top of a response. The full stderr is
 # always returned as well, verbatim.
 ALARM_PREFIXES = ("LIVE FETCH", "PRICE", "CLUB", "STATUS", "CONTAMINATED",
-                  "INTEL WARNING", "FIXTURE WINDOW", "QUARANTINE", "SHRUNK PRIORS",
+                  "INTEL WARNING", "FIXTURE WINDOW", "QUARANTINE", "NEWS", "SHRUNK PRIORS",
                   "RAW:", "SHRUNK:", "PRIOR:", "STP")
 
 UNAVAILABLE_STATUSES = ("u", "n", "i")
@@ -170,6 +170,17 @@ def append_only_delta(repo=None, fetch=True):
             if rows:
                 out[p] = rows
         return out
+
+
+def current_news():
+    """The board's automatic news rows now (auto_news.py), or None if unreadable.
+    Never raises: it rides on the log sync, which must work without Trello."""
+    try:
+        r = subprocess.run([sys.executable, "auto_news.py", "--current"], cwd=HERE,
+                           capture_output=True, text=True, timeout=30)
+        return json.loads(r.stdout) if r.returncode == 0 else None
+    except (subprocess.SubprocessError, OSError, ValueError):
+        return None
 
 
 def repo_sync(fetch=True, repo=None):
@@ -493,7 +504,11 @@ def vet_players(players):
         elif p.get("status") in ("d", "s"):
             warnings.append(f"{tag} has live status '{p['status']}' (chance "
                             f"{p.get('chance')}) - selectable, check before acting.")
-        elif p.get("status") is None:
+        if p.get("news"):
+            n = p["news"]
+            warnings.append(f"{tag} is reported {n['kind']} for GW{n['gw']} ({n['source']}) - "
+                            f"do not start or captain him that week.")
+        if p.get("status") is None:
             warnings.append(f"{tag} has no live status (bootstrap fetch failed?).")
     return errors, warnings
 
@@ -513,6 +528,8 @@ def assess(result):
                 rec["errors"] = e
             errors += [f"{rec['k']} transfer(s): {x}" for x in e]
             warnings += [f"{rec['k']} transfer(s): {x}" for x in w]
+            if rec.get("note"):
+                warnings.append(f"{rec['k']} transfer(s): {rec['note']}")
     elif result.get("mode") == "rebuild":
         e, w = vet_players(result.get("xi", []) + result.get("bench", []))
         errors += e
@@ -903,7 +920,8 @@ def register(mcp, live_gw, fixture_table):
     async def _append_only_delta_route(request):
         from starlette.responses import JSONResponse
         try:
-            return JSONResponse({"ok": True, "delta": await _thread(append_only_delta)})
+            return JSONResponse({"ok": True, "delta": await _thread(append_only_delta),
+                                 "news": await _thread(current_news)})
         except Exception as e:
             return JSONResponse({"ok": False, "error": str(e)[:300]}, status_code=500)
 

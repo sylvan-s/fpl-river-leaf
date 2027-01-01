@@ -317,7 +317,7 @@ def report(ia, bs):
     """--quarantine-report: fetch, parse, resolve, print. Never optimises."""
     board = fetch_board()
     entries, warnings = parse_board(board, ia.MULT_FIELDS, ia.SET_FIELDS)
-    rows = bs.load(intel=False)
+    rows = bs.load(intel=False, estimator="shrunk")     # the pool with newcomers in it
     warnings += resolve(entries, rows)
     fence, gw = ia.load_adjustments(), ia._current_gw()
     print(f"QUARANTINE OVERLAY — board {BOARD}, lists {LIST_NAMES}, ticked "

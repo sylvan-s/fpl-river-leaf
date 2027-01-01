@@ -321,7 +321,7 @@ def _pj(r, sell=None):
     """One pool row as plain JSON - the fields a caller needs to vet a name."""
     out = {k: r.get(k) for k in ("name", "team", "pos", "price", "stp", "stp_prior",
                                  "stp_raw", "stp_n", "score", "status", "chance", "ok",
-                                 "contaminated", "newcomer", "stp_pre_doubt")}
+                                 "contaminated", "newcomer", "stp_pre_doubt", "news")}
     out["quarantine"] = sorted({e["field"] for e in r.get("intel_applied", [])
                                 if e.get("source") == "quarantine"})
     if sell is not None:
@@ -669,12 +669,24 @@ def show(xi, bench, obj):
               f"{r['stp']*100:>4.0f}%   xP {r['score']:>5.2f}{_q_mark(r)}")
 
 
+def _short_absence(sold):
+    """A warning when a suggested sale is of someone marked down by a doubtful
+    flag or automatic news: the gain then partly measures a short absence, and
+    benching him may be the better answer. None when no one sold is."""
+    hit = [f"{r['name']} ({r.get('stp_pre_doubt', r.get('stp_pre_news')):.0%}->{r['stp']:.0%})"
+           for r in sold if "stp_pre_doubt" in r or "stp_pre_news" in r]
+    return (f"start rate marked down for now: {', '.join(hit)}. Part of this gain may be a "
+            f"short absence, so compare it with benching him first.") if hit else None
+
+
 def _q_mark(r):
     """' (quarantine: stp)' when a Trello-overlay entry touched this row - so a
     scenario result never differs from Friday's fence without saying why."""
     fields = sorted({e["field"] for e in r.get("intel_applied", [])
                      if e.get("source") == "quarantine"})
-    return f"   (quarantine: {', '.join(fields)})" if fields else ""
+    news = r.get("news")
+    return ((f"   (quarantine: {', '.join(fields)})" if fields else "")
+            + (f"   (NEWS: {news['kind']} GW{news['gw']})" if news else ""))
 
 
 def transfer_mode(pool, n, allow_haaland, max_att_per_club=MAX_ATT_PER_CLUB_DEFAULT,
@@ -791,6 +803,9 @@ def transfer_mode(pool, n, allow_haaland, max_att_per_club=MAX_ATT_PER_CLUB_DEFA
               + (f"  (hit −{hits})" if hits else "  (free)"))
         print(f"      OUT {out}  ->  IN {inn}"
               + (f"   captain (implied) {rec['captain']}" if rec["captain"] else ""))
+        rec["note"] = _short_absence([owned_rows[n] for n in out])
+        if rec["note"]:
+            print(f"      CHECK: {rec['note']}")
         rec.update(verdict="MOVE", net_5gw=round(gain * 5 - hits, 2),
                    breakeven_gws=round(hits / gain, 2) if hits else 0.0)
         if hits:
@@ -1122,10 +1137,13 @@ def _install_quarantine(allow_fallback):
     for w in warnings:
         print(f"  {w}", file=sys.stderr)
     bs.ia.set_overlay(entries, resolver=tq.resolve)
+    import auto_news
+    news_line = auto_news.install(bs.ia, board)
     print("=" * 70)
     print(f"QUARANTINE OVERLAY ACTIVE (--quarantine) - {len(entries)} ticked Trello "
           f"decision(s) read live, layered on ROLE_INTEL.md for THIS RUN ONLY.")
     print("Nothing is written anywhere. Rows it touches are marked (quarantine).")
+    print(news_line)
     print("=" * 70 + "\n")
 
 
@@ -1134,7 +1152,8 @@ def _print_quarantine_status():
     fence, gw = bs.ia.load_adjustments(), bs.ia._current_gw()
     entries = bs.ia.overlay_entries()
     if not entries:
-        print("QUARANTINE: nothing ticked - this run is identical to fence-only.\n")
+        print("QUARANTINE: nothing ticked - apart from any automatic news above, this "
+              "run is identical to fence-only.\n")
         return
     print(f"QUARANTINE vs fence, target GW{gw}:")
     for e in entries:

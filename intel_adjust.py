@@ -182,7 +182,24 @@ _OVERLAY_SUPPRESSED = set()   # (player, team, field) fence rows displaced this 
 
 
 _RESOLVER = None
-_RESOLVED = False
+_OVERLAY_WARNED = set()
+
+# Team news that applies without a tick - see auto_news.py. Empty means off.
+_NEWS, _NEWS_SELECT = [], None
+
+
+def set_news(rows, select):
+    global _NEWS, _NEWS_SELECT
+    _NEWS, _NEWS_SELECT = list(rows), select
+
+
+def active_news(pool, gw):
+    """({(name, team): row}, warnings) for the next gameweek."""
+    if not _NEWS:
+        return {}, []
+    if gw is None:
+        return {}, ["NEWS: next gameweek unknown, so no automatic news was applied"]
+    return _NEWS_SELECT(_NEWS, pool, gw)
 
 
 def set_overlay(entries, resolver=None):
@@ -190,25 +207,29 @@ def set_overlay(entries, resolver=None):
 
     `resolver(entries, rows) -> warnings` maps Trello full names onto pool
     names (trello_quarantine.resolve). It needs the real pool rows, so it runs
-    lazily from build_squad.load() via resolve_overlay(), once per process.
+    from build_squad.load() via resolve_overlay(), on every load: the pool
+    differs between estimators (newcomers are missing from "prior").
     """
-    global _OVERLAY, _RESOLVER, _RESOLVED
+    global _OVERLAY, _RESOLVER
     _OVERLAY = list(entries)
-    _RESOLVER, _RESOLVED = resolver, False
+    _RESOLVER = resolver
+    _OVERLAY_WARNED.clear()
     _OVERLAY_SUPPRESSED.clear()
 
 
 def resolve_overlay(rows):
-    """Resolve overlay names against pool rows. Returns warnings the first time, [] after."""
-    global _RESOLVED
-    if _OVERLAY is None or _RESOLVED:
+    """Resolve overlay names against pool rows. Each warning is returned once."""
+    if _OVERLAY is None:
         return []
-    _RESOLVED = True
     if _RESOLVER is None:
         for e in _OVERLAY:
             e.setdefault("resolved", True)
         return []
-    return _RESOLVER(_OVERLAY, rows)
+    for e in _OVERLAY:
+        e.pop("duplicate", None)
+    new = [w for w in _RESOLVER(_OVERLAY, rows) if w not in _OVERLAY_WARNED]
+    _OVERLAY_WARNED.update(new)
+    return new
 
 
 def overlay_active():

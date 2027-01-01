@@ -393,6 +393,20 @@ t = vr.matrix_table(job)
 check("matrix table shows the move and queued cells",
       "Virgil" in t and "Botman" in t and "queued" in t, t)
 
+print("\n== automatic team news ==")
+e, w = vr.vet_players([{"name": "Saka", "team": "ARS", "status": "a", "ok": True,
+                        "news": {"kind": "out", "gw": 19, "source": "Arsenal.com"}}])
+check("a player reported out is a warning not to start or captain him",
+      not e and len(w) == 1 and "do not start or captain" in w[0], (e, w))
+_, w = vr.assess({"mode": "transfers", "transfers": [
+    {"k": 1, "verdict": "MOVE", "in": [], "out": [], "note": "marked down for now: X"}]})
+check("a sale resting on a short absence reaches the warnings", w == ["1 transfer(s): marked down for now: X"], w)
+_run, vr.subprocess.run = vr.subprocess.run, lambda *a, **k: (_ for _ in ()).throw(OSError("x"))
+try:
+    check("news that cannot be read is None, never an error", vr.current_news() is None)
+finally:
+    vr.subprocess.run = _run
+
 print("\n== register() with a stub server ==")
 
 
