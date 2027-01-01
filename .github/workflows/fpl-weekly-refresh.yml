@@ -163,6 +163,11 @@ jobs:
         run: |
           python3 score_picks.py || echo "::warning::score_picks.py failed - last week's scores stand"
 
+      # Which expected starters did not start, and did our news catch them?
+      - name: List the missed starters (best-effort)
+        run: |
+          python3 score_misses.py || echo "::warning::score_misses.py failed - last week's list stands"
+
       # .cache_merged_gw.csv is gitignored by design (fetch_gw_history.py:
       # "FETCH, DO NOT VENDOR") - a fresh Actions checkout never has it, so
       # without this step build_dashboard.py's load_cbit_hitrates() silently

@@ -195,6 +195,16 @@ Only gameweeks from 19 are a fair test, and there is no verdict before ten of
 them. It replays rather than logs because the VM refuses every tool while it
 holds unsynced log rows.
 
+## Who did not start, and did we know? — `score_misses.py`, every Tuesday
+
+Lists every player the model gave a 70%+ start rate who did not start, sorted by
+what FPL showed afterwards (`docs/data/start_misses.json`). Over GW5-18 the start
+rates were right on average, so a miss is not a reason to change them: only news
+about that player could have helped.
+
+Do not script a log of predicted line-ups from Fantasy Football Scout, RotoWire,
+Sports Gambler or Sports Mole: their terms forbid it (checked 1 Jan 2027).
+
 ## squad.json corrects itself after each deadline
 
 `squad_sync.py` (hourly GitHub workflow) reads the public picks, transfers and
