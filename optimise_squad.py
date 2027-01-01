@@ -321,7 +321,7 @@ def _pj(r, sell=None):
     """One pool row as plain JSON - the fields a caller needs to vet a name."""
     out = {k: r.get(k) for k in ("name", "team", "pos", "price", "stp", "stp_prior",
                                  "stp_raw", "stp_n", "score", "status", "chance", "ok",
-                                 "contaminated")}
+                                 "contaminated", "newcomer")}
     out["quarantine"] = sorted({e["field"] for e in r.get("intel_applied", [])
                                 if e.get("source") == "quarantine"})
     if sell is not None:
@@ -1289,6 +1289,8 @@ def _main():
     # Tier-1 override, so it is parsed here rather than left to build_squad's
     # ambient USE_CONTAM_FILTER - same reasoning as use_intel above.
     exclude_contam = "--allow-contaminated" not in sys.argv
+    if "--no-newcomers" in sys.argv:          # see build_squad.USE_NEWCOMERS
+        bs.USE_NEWCOMERS = False
     # --estimator {prior,raw,shrunk} is the primary interface; --shrunk-priors
     # kept as a legacy alias for --estimator shrunk (see the module docstring).
     if "--estimator" in sys.argv:
@@ -1400,7 +1402,10 @@ def _main():
     RESULT["meta"]["gate_xi"] = bs.GATE_XI
     att_note = ("" if max_att_per_club is None
                 else f" · max {max_att_per_club} attackers/club")
-    print(f"pool {len(pool)} players · gates: {bs.MIN_MINUTES}+ mins · "
+    n_new = sum(bool(r.get("newcomer")) for r in pool)
+    RESULT["meta"]["newcomers"] = n_new
+    print(f"pool {len(pool)} players · gates: {bs.MIN_MINUTES}+ mins last season"
+          + (f", or {bs.NEWCOMER_MIN_MINUTES}+ this season ({n_new} newcomers)" if n_new else "") + " · "
           f"starts >={bs.GATE_XI:.0%} XI / {bs.GATE_BENCH:.0%} bench"
           + ("" if allow_haaland else " · no Haaland") + att_note + "\n")
 

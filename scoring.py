@@ -126,6 +126,10 @@ def dc_key(r):
     `team_prior` (build_dashboard.py's pool, tests) fall back to r["team"],
     which for a non-mover is the same string anyway.
     """
+    if r.get("newcomer"):
+        # Old record discarded (build_squad.USE_NEWCOMERS). Some movers are in
+        # that file under the NEW club, as they had signed before 8 Aug.
+        return None
     return f'{r["name"]}|{r.get("team_prior") or r["team"]}'
 
 
@@ -284,6 +288,8 @@ def blend_live_bonus(rows, mode="shrunk"):
     (k, {pos: rescale}) or (None, {}) when there is no live data at all.
     """
     live = [r for r in rows if (r.get("_cur") or {}).get("n90", 0) > 0]
+    # Fitted on players with a real prior only (build_squad.USE_NEWCOMERS).
+    fit = [r for r in live if not r.get("newcomer")]
     for r in rows:
         r["xbonus90_prior"] = r.get("xbonus90", 0.0)
         r["xbonus90_live"] = (r.get("_cur") or {}).get("bonus90")
@@ -296,13 +302,13 @@ def blend_live_bonus(rows, mode="shrunk"):
         return None, {}
     rescale = {}
     for pos in ("GKP", "DEF", "MID", "FWD"):
-        sel = [r for r in live if r["pos"] == pos and r["_cur"]["n90"] >= BONUS_RESCALE_MIN_N90
+        sel = [r for r in fit if r["pos"] == pos and r["_cur"]["n90"] >= BONUS_RESCALE_MIN_N90
                and r["xbonus90_prior"] > 0]
         live_b = sum(r["_cur"]["bonus90"] * r["_cur"]["n90"] for r in sel)
         prior_b = sum(r["xbonus90_prior"] * r["_cur"]["n90"] for r in sel)
         ratio = (live_b / prior_b) if (len(sel) >= 10 and prior_b > 0) else 1.0
         rescale[pos] = max(BONUS_RESCALE_MIN, min(BONUS_RESCALE_MAX, ratio))
-    k = estimate_k_priors([(r["_cur"]["bonus90"], r["_cur"]["n90"]) for r in live],
+    k = estimate_k_priors([(r["_cur"]["bonus90"], r["_cur"]["n90"]) for r in fit],
                           dispersion=BONUS_POINT_DISPERSION)
     for r in rows:
         base = r["xbonus90_prior"] * rescale.get(r["pos"], 1.0)

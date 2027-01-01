@@ -474,6 +474,30 @@ STP_ESTIMATOR_DEFAULT = "shrunk"
 # the implementation lives in scoring.py, this is not a second copy of it.
 GOAL, ASSIST, CS = scoring.GOAL, scoring.ASSIST, scoring.CS
 DC_PTS, DC_THRESH_POS = scoring.DC_PTS, scoring.DC_THRESH_POS
+# ---- newcomers: regulars with no usable 2025/26 record (1 Jan 2027) ---------
+# Gate 1 reads LAST season's minutes, so a new signing, a promoted-club player
+# or anyone who sat out 2025/26 could never be picked however much he played
+# this season: on 1 Jan 2027, 83 of the 192 players with 900+ minutes in
+# 2026/27, 38 of the top 100 scorers among them. A `contaminated` mover was in
+# the same position - his record describes the club he left.
+#
+# Each now enters on his POSITION's average 2025/26 rates as the prior, blended
+# with his own live rates by the SAME k every other player gets. His old record,
+# if he has one, is discarded, never averaged in (SELECTION_FRAMEWORK.md Tier 1).
+# Needs live data, so by default only for the raw / shrunk / positional
+# estimators; load(newcomers=True) forces them in under "prior" too, for a
+# caller that must find an OWNED newcomer (build_squad_page.py).
+#
+# A newcomer who shares a surname with another pool row is renamed
+# "Henderson (CHE)" once intel has run: the optimiser and squad.json identify
+# players by name, and two rows called Henderson would both read as owned.
+#
+# Newcomers never feed a fitted quantity (k, bonus rescale, position means), so
+# admitting them leaves every other row's numbers exactly as they were.
+USE_NEWCOMERS = True          # Pass --no-newcomers for the last-season-only pool.
+NEWCOMER_MIN_MINUTES = 450    # THIS season. See backtest_player_pool.py.
+NEWCOMER_RATES = ("xg90", "xa90", "xgi90", "xgc90", "cbit90", "cbirt90", "sv90")
+
 APPEARANCE = scoring.APPEARANCE
 SAVES_PER_POINT, GC_PER_MINUS = scoring.SAVES_PER_POINT, scoring.GC_PER_MINUS
 p_threshold = scoring.p_threshold
@@ -672,7 +696,8 @@ def _shrink_start_rates(rows, games, season_starts):
     ks = {}
     for pos in ("GKP", "DEF", "MID", "FWD"):
         samples = [(min(1.0, r["_starts"] / games[r["team"]]), games[r["team"]], r["stp"])
-                   for r in rows if r["pos"] == pos and r.get("_starts") is not None
+                   for r in rows if r["pos"] == pos and not r.get("newcomer")
+                   and r.get("_starts") is not None
                    and games.get(r["team"])]
         ks[pos] = scoring.estimate_k_start(samples)
     for r in rows:
@@ -741,7 +766,7 @@ def _team_pos_baselines(rows, metrics):
         by_tp, by_p = {}, {}
         for r in rows:
             cur = r.get("_cur") or {}
-            if cur.get("n90", 0) < POSITIONAL_BASELINE_N90:
+            if r.get("newcomer") or cur.get("n90", 0) < POSITIONAL_BASELINE_N90:
                 continue
             by_tp.setdefault((r["team"], r["pos"]), []).append(cur[metric])
             by_p.setdefault(r["pos"], []).append(cur[metric])
@@ -788,8 +813,43 @@ def _apply_positional(rows, ks):
     return counts
 
 
+def _newcomer_rows(current, clubs, rows, rebase):
+    """Rows for live regulars who have no usable 2025/26 record - see
+    USE_NEWCOMERS. `rows` is the finished PASS A pool, whose per-position means
+    are the prior; `rebase` is the ids of contaminated movers to start afresh."""
+    have = {r["pid"] for r in rows}
+    means = {}
+    for pos in POS.values():
+        sel = [r for r in rows if r["pos"] == pos]
+        if sel:
+            means[pos] = {m: sum(r[m] for r in sel) / len(sel)
+                          for m in NEWCOMER_RATES + ("stp", "xbonus90", "bonus90", "bps90")}
+    out = []
+    for pid, el in current.items():
+        m = el.get("minutes", 0) or 0
+        pos = POS.get(el.get("element_type"))
+        if (pid in have or m < NEWCOMER_MIN_MINUTES or pos not in means
+                or pid not in clubs or el.get("status") in ("u", "n")):
+            continue
+        xgi = f(el.get("expected_goal_involvements"))
+        ga = (el.get("goals_scored", 0) or 0) + (el.get("assists", 0) or 0)
+        mean = means[pos]
+        out.append(dict(
+            {k: mean[k] for k in NEWCOMER_RATES + ("stp", "xbonus90", "bonus90", "bps90")},
+            pid=pid, name=el["web_name"], pos=pos, team=clubs[pid],
+            team_prior=clubs[pid],
+            price=(el.get("now_cost") or 0) / 10, status=el.get("status"),
+            chance=el.get("chance_of_playing_next_round"), contaminated=False,
+            newcomer="moved club" if pid in rebase else "no 2025/26 record",
+            starts=el.get("starts", 0) or 0, stp_season=mean["stp"],
+            stp_src="position_mean", delta=ga - xgi,
+            cs=el.get("clean_sheets", 0) or 0, own=f(el.get("selected_by_percent")),
+            bonus_k=rows[0]["bonus_k"]))
+    return out
+
+
 def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
-         empirical=None, estimator=None, stp_estimator=None):
+         empirical=None, estimator=None, stp_estimator=None, newcomers=None):
     use_stp = STP_ESTIMATOR_DEFAULT if stp_estimator is None else stp_estimator
     if use_stp not in STP_ESTIMATOR_CHOICES:
         raise ValueError(f"stp_estimator must be one of {STP_ESTIMATOR_CHOICES}, got {use_stp!r}")
@@ -847,10 +907,12 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
     # by it (below), and fetch_gw_history.py tie-breaks archive name matches
     # on it.
     live_clubs = _live_clubs_cache or {}
+    use_newcomers = (USE_NEWCOMERS and needs_live) if newcomers is None else newcomers
     stale_price_n = 0
     club_fixed = []
     live_news = {}   # {id(row): FPL `news` text} for flagged rows, for the STATUS report
     excluded = []
+    rebase = set()   # contaminated movers with enough 2026/27 minutes to start afresh
     matched = set()
     # PASS A - baseline rows (prior-season / last16 / bonus), no intel yet.
     # Shrinkage needs every row's current-season sample BEFORE it can derive
@@ -876,6 +938,10 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
             # fence line couldn't be parsed — exclude on surname alone rather
             # than silently admit an unverifiable case.
             is_contam = hit_dest != "MISS" and (hit_dest is None or hit_dest == team)
+            if (is_contam and use_newcomers
+                    and (current.get(pid, {}).get("minutes") or 0) >= NEWCOMER_MIN_MINUTES):
+                rebase.add(pid)
+                continue
             if is_contam and use_contam_filter:
                 excluded.append(f"{name} ({team})")
                 continue
@@ -899,7 +965,7 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
         if live_cost is None:
             stale_price_n += 1
         price = (live_cost if live_cost is not None else (p.get("now_cost") or 0)) / 10
-        r = dict(name=name, pos=POS[p["element_type"]],
+        r = dict(pid=pid, name=name, pos=POS[p["element_type"]],
                  team=team, team_prior=team_prior, price=price,
                  # Live FPL status flag, None if the fetch failed - see
                  # LIVE_STATUS_EXCLUDE / is_available().
@@ -930,6 +996,15 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
         if r["status"] not in (None, "a"):
             live_news[id(r)] = (current[pid].get("news") or "").strip()
         rows.append(r)
+    fresh = _newcomer_rows(current, live_clubs, rows, rebase) if use_newcomers else []
+    for r in fresh:
+        if needs_live:
+            r["_cur"] = _current_rates(current[r["pid"]])
+        if use_stp == "shrunk":
+            r["_starts"] = current[r["pid"]].get("starts")
+        if r["status"] not in (None, "a"):
+            live_news[id(r)] = (current[r["pid"]].get("news") or "").strip()
+    rows += fresh
 
     # Between passes: derive one k per metric from the WHOLE population's
     # current-season samples, then blend every row toward it. Pool-wide, not
@@ -952,7 +1027,7 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
     if use_estimator in ("shrunk", "positional"):
         ks = {}
         for metric, disp in scoring.PRIORS_DISPERSION.items():
-            samples = [(r["_cur"][metric], r["_cur"]["n90"]) for r in rows]
+            samples = [(r["_cur"][metric], r["_cur"]["n90"]) for r in rows if not r.get("newcomer")]
             ks[metric] = scoring.estimate_k_priors(samples, dispersion=disp)
         degenerate = sorted(m for m, k in ks.items() if k in (10.0, 40.0, 60.0))
         if degenerate:
@@ -1133,11 +1208,23 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
                       f"({e['field']}) matched no player in the pool - check "
                       f"spelling/team code, or he may be below the {MIN_MINUTES}"
                       f"-minute gate", file=sys.stderr)
+    if fresh:
+        moved = sorted(f"{r['name']} ({r['team']})" for r in fresh if r["pid"] in rebase)
+        print(f"  NEWCOMERS — {len(fresh)} player(s) with {NEWCOMER_MIN_MINUTES}+ minutes this "
+              f"season but no usable 2025/26 record added, on a position-average prior "
+              f"blended with their live rates"
+              + (f"; {len(moved)} changed club and had the old record discarded: "
+                 + ", ".join(moved) if moved else "")
+              + ". Pass --no-newcomers to leave them out.", file=sys.stderr)
     if excluded:
         print(f"  CONTAMINATED PRIOR — {len(excluded)} player(s) excluded "
               f"(Tier 1, ROLE_INTEL.md): {', '.join(sorted(excluded))}. "
               f"Pass --allow-contaminated to include them anyway.",
               file=sys.stderr)
+    names = [r["name"] for r in rows]
+    for r in fresh:                       # after intel, which matches on name
+        if names.count(r["name"]) > 1:
+            r["name"] = f"{r['name']} ({r['team']})"
     return out
 
 
@@ -1190,6 +1277,7 @@ def main():
     use_bonus = "--no-bonus" not in sys.argv
     use_contam_filter = "--allow-contaminated" not in sys.argv
     use_empirical_dc = "--legacy-dc" not in sys.argv
+    use_newcomers = False if "--no-newcomers" in sys.argv else None
     if "--estimator" in sys.argv:
         estimator = sys.argv[sys.argv.index("--estimator") + 1]
     elif "--shrunk-priors" in sys.argv:       # legacy alias, kept working
@@ -1203,7 +1291,7 @@ def main():
         gate = float(sys.argv[sys.argv.index("--gate") + 1])
     pool = load(season_starts=season_starts, intel=use_intel, bonus=use_bonus,
                 exclude_contaminated=use_contam_filter, empirical=use_empirical_dc,
-                estimator=estimator)
+                estimator=estimator, newcomers=use_newcomers)
     best = None
     for form in ((3,4,3),(3,5,2),(4,4,2),(4,3,3),(5,3,2),(4,5,1),(5,4,1)):
         ok, xi, sq, xs, tot = build(pool, form, allow_haaland, gate)

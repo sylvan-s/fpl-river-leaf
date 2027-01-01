@@ -133,6 +133,20 @@ the old objective; `--compare-start-weighted` shows both. Its 5-GW net and
 breakeven lines are the unit-consistent ones for judging a −4 hit. When stating
 the defaults before a run, include "objective start-weighted xP/GW".
 
+## Newcomers — in the pool by default since 1 Jan 2027
+
+Gate 1 used to read last season's minutes only, so new signings, promoted-club
+players and fenced club movers could never be picked. Anyone with 450+ minutes
+this season and no usable 2025/26 record now enters on his position's average,
+blended with his own 2026/27 rates; a mover's old-club record is discarded, not
+averaged in. Every other player's numbers are unchanged. `--no-newcomers` gives
+the old pool. `backtest_player_pool.py` replays the season both ways.
+
+Not under `--estimator prior`, which has no live rates to score them on. A
+newcomer sharing a surname with someone else in the pool is listed as
+"Henderson (CHE)": use that form in `--force-in` and in `squad.json`. When
+stating the defaults before a run, include "newcomers on".
+
 ## Captain term — ON by default since 22 Oct 2026
 
 The objective adds the XI's top scorer a second time (`c_i <= x_i`,

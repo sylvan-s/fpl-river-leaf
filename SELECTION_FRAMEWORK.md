@@ -20,7 +20,7 @@ Applied in order. A player failing any gate is out — no scoring, no argument.
 
 | # | Gate | Rule | Why |
 |---|---|---|---|
-| 1 | **Sample** | 900+ minutes last season | Below that a per-90 rate is noise |
+| 1 | **Sample** | 900+ minutes last season, **or** 450+ this season (since 1 Jan 2027) | Below that a per-90 rate is noise. The second route scores a player on his position's average, blended with this season's rates |
 | 2 | **Starts** | **≥75%** over the last 16 GWs of 2025/26 · ≥60% bench | Minutes dominate blanks — see below |
 | 3 | **Availability** | No current injury or suspension | Verified per player, every run |
 | 4 | **Expected points** | FPL's scoring table, below | One scale, so positions compete for budget |
