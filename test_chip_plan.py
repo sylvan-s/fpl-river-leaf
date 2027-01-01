@@ -19,7 +19,7 @@ def check(label, cond, detail=""):
 def wk(**special):
     """GW20-38, all alike except the gameweeks given as g30={...}."""
     base = lambda g: dict(bench=10.0, captain=["Cap", "CAP"], captain_points=6.0, captain_mine=True, captain_twice=False,
-                          double=[], blank=[], missing=[], maybe_double=False, maybe_blank=False)
+                          double=[], blank=[], missing=[], maybe_double=False, maybe_small=False, maybe_blank=False)
     return {g: {**base(g), **special.get(f"g{g}", {})} for g in range(20, 39)}
 
 
@@ -83,6 +83,13 @@ check("a double counts twice, for a captain he does not own too",
 check("the bench is the four outside the best eleven", w[20]["bench"] == 12.0, w[20]["bench"])
 check("an expected double still two gameweeks off is dropped, one further off stays",
       not w[21]["maybe_double"] and w[23]["maybe_double"])
+sized = cp.weeks(pool, mine, {**fx, 25: one, 26: fx[22]}, 20, dict(expected=[
+    dict(gw=23, kind="double", clubs=cp.BIG - 1, why="w"), dict(gw=24, kind="double", clubs=cp.BIG, why="w"),
+    dict(gw=25, kind="blank", clubs=4, why="w"), dict(gw=26, kind="double", clubs=4, why="w")]))
+check("an expected double under six clubs is small, six is big",
+      [(sized[g]["maybe_small"], sized[g]["maybe_double"]) for g in (23, 24)] == [(True, False), (False, True)], sized)
+check("a small blank is still a blank, and a double FPL shows is no longer an expected one",
+      sized[25]["maybe_blank"] and not sized[25]["maybe_small"] and sized[26]["double"] and not sized[26]["maybe_small"])
 check("the shared pool is not changed", "score" not in pool[0])
 
 print("\n== in words ==")
@@ -93,6 +100,15 @@ check("says what is not confirmed and why", "not confirmed (semi-finals)" in out
 check("a Wildcard below its bar waits", "Wait: free transfers can" in out and "DUE" not in out)
 check("one above it says so", "WORTH PLAYING EARLY" in "\n".join(cp.lines({**res, "rebuild": dict(gain=3.5, changed=7, extra=6, early=True)})))
 check("a chip due now is said first", cp.lines({**res, "gw": 31})[0].startswith("DUE THIS GAMEWEEK: Wildcard"))
+two = [dict(gw=g, kind="double", clubs=4, why="cup final") for g in (25, 26)]
+tiny = {**res, "weeks": wk(**CUPS, g25=dict(maybe_small=True), g26=dict(maybe_small=True)), "calendar": dict(expected=two)}
+said = cp.small(tiny)
+check("two dates for one small double make one line, after the chips",
+      len(said) == 1 and "GW25 or GW26, not confirmed (cup final): 4 clubs" in said[0] and cp.lines(tiny)[-1] == said[0], said)
+check("and no chip moves to it", target(cp.plan(ALL, tiny["weeks"], 20)) == target(p))
+check("no line once it is dropped", cp.small({**tiny, "weeks": wk()}) == [])
+check("confirmed on one date, the other date goes too",
+      cp.small({**tiny, "weeks": wk(g25=dict(maybe_small=True), g26=dict(double=["A", "B"]))}) == [])
 chips = [dict(chip="freehit", from_gw=2, last_gw=19, usable_now=True)] + [
     dict(chip=c, from_gw=20, last_gw=38, usable_now=False) for c in cp.ORDER]
 cp.rebuild = lambda *a: 1 / 0
@@ -103,7 +119,8 @@ check("the first set's chips are not planned, and no rebuild is priced before th
 print("\n== the calendar file ==")
 c = json.load(open(cp.CALENDAR, encoding="utf-8"))
 check("every entry has a gameweek, a kind and a reason",
-      c["checked"] and all(20 <= e["gw"] <= 38 and e["kind"] in ("blank", "double") and e["why"] for e in c["expected"]))
+      c["checked"] and all(20 <= e["gw"] <= 38 and e["kind"] in ("blank", "double") and e["why"]
+                            and e.get("clubs", 2) in range(2, 21) for e in c["expected"]))
 
 print(f"\n{len(FAILS)} failure(s)" if FAILS else "\nall passed")
 sys.exit(1 if FAILS else 0)
