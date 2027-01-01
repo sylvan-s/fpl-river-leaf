@@ -321,7 +321,7 @@ def _pj(r, sell=None):
     """One pool row as plain JSON - the fields a caller needs to vet a name."""
     out = {k: r.get(k) for k in ("name", "team", "pos", "price", "stp", "stp_prior",
                                  "stp_raw", "stp_n", "score", "status", "chance", "ok",
-                                 "contaminated", "newcomer")}
+                                 "contaminated", "newcomer", "stp_pre_doubt")}
     out["quarantine"] = sorted({e["field"] for e in r.get("intel_applied", [])
                                 if e.get("source") == "quarantine"})
     if sell is not None:
@@ -1291,6 +1291,8 @@ def _main():
     exclude_contam = "--allow-contaminated" not in sys.argv
     if "--no-newcomers" in sys.argv:          # see build_squad.USE_NEWCOMERS
         bs.USE_NEWCOMERS = False
+    if "--no-doubt-rule" in sys.argv:         # see build_squad.USE_DOUBT_RULE
+        bs.USE_DOUBT_RULE = False
     # --estimator {prior,raw,shrunk} is the primary interface; --shrunk-priors
     # kept as a legacy alias for --estimator shrunk (see the module docstring).
     if "--estimator" in sys.argv:
@@ -1404,6 +1406,7 @@ def _main():
                 else f" · max {max_att_per_club} attackers/club")
     n_new = sum(bool(r.get("newcomer")) for r in pool)
     RESULT["meta"]["newcomers"] = n_new
+    RESULT["meta"]["doubt_rule"] = bs.USE_DOUBT_RULE
     print(f"pool {len(pool)} players · gates: {bs.MIN_MINUTES}+ mins last season"
           + (f", or {bs.NEWCOMER_MIN_MINUTES}+ this season ({n_new} newcomers)" if n_new else "") + " · "
           f"starts >={bs.GATE_XI:.0%} XI / {bs.GATE_BENCH:.0%} bench"

@@ -150,7 +150,7 @@ check("STATUS EXCLUDED names the injured player",
 check("STATUS EXCLUDED (doubtful) names the 25% player",
       "STATUS EXCLUDED (doubtful)" in err and "Saka (ARS, 25%)" in err, err[-600:])
 check("STATUS DOUBTFUL reports the selectable 75% player",
-      "STATUS DOUBTFUL" in err and "Rice (ARS, 75%)" in err, err[-600:])
+      "STATUS DOUBTFUL" in err and "Rice (ARS, 75%, start rate " in err, err[-600:])
 
 print("\n== load(): bootstrap-static unreachable degrades to the hand list ==")
 by_name, err = run_load({}, {})

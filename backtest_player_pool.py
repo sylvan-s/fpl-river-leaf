@@ -3,8 +3,8 @@
 
 Replays build_squad.load() - the real one, not a copy - as it would have run
 before each finished 2026/27 gameweek: live totals rebuilt from the per-gameweek
-API, and the price, club and status logged in price_history.jsonl on the last
-day before the deadline. That log starts 13 Sep 2026, so the first replay is GW5.
+API, and the price, club and status in price_history.jsonl's last snapshot
+before the deadline. That log starts 13 Sep 2026, so the first replay is GW5.
 
   1. ESTIMATES  next-gameweek points against start rate x xP, newcomers beside
                 everyone else, and against a plain season-average guess.
@@ -63,9 +63,10 @@ def daily_log():
 
 def as_of(gw, boot, fixtures, live, days):
     """(elements, clubs, team_games) as known just before gw's deadline, or
-    None when the log has no day before it."""
-    deadline = next(e["deadline_time"] for e in boot["events"] if e["id"] == gw)[:10]
-    day = max((d for d in days if d < deadline), default=None)
+    None when the log has no snapshot before it."""
+    deadline = next(e["deadline_time"] for e in boot["events"] if e["id"] == gw)[:19]
+    day = max((d for d, rows in days.items()
+               if max(r["logged_utc"] for r in rows.values())[:19] < deadline), default=None)
     if day is None:
         return None
     codes = {t["id"]: t["short_name"] for t in boot["teams"]}
@@ -79,7 +80,8 @@ def as_of(gw, boot, fixtures, live, days):
         el.update({k: sum(float(p.get(k) or 0) for p in past) for k in SUMF})
         el.update(id=e["id"], web_name=e["web_name"], element_type=e["element_type"],
                   now_cost=round(logged["price"] * 10), status=logged["status"],
-                  selected_by_percent=logged["own_pct"], news="", chance_of_playing_next_round=None,
+                  selected_by_percent=logged["own_pct"], news="",
+                  chance_of_playing_next_round=logged.get("chance"),
                   past_points=sum(p["total_points"] for p in past))
         elements[pid], clubs[pid] = el, logged["team"]
     games = {}
@@ -90,11 +92,14 @@ def as_of(gw, boot, fixtures, live, days):
     return elements, clubs, games
 
 
-def replay(state, newcomers):
-    """build_squad.load() on a past state, start-weighted like the weekly run."""
+def replay(state, newcomers, doubt=False):
+    """build_squad.load() on a past state, start-weighted like the weekly run.
+    doubt=True applies build_squad.USE_DOUBT_RULE, off here so that the pool
+    comparison measures the pool alone."""
     elements, clubs, games = state
     keep = (bs._fetch_current_season, bs._fetch_team_games, bs._current_cache, bs._live_clubs_cache,
-            bs._apply_suspension)
+            bs._apply_suspension, bs.USE_DOUBT_RULE)
+    bs.USE_DOUBT_RULE = doubt
     bs._fetch_current_season, bs._fetch_team_games = (lambda: elements), (lambda: games)
     bs._current_cache, bs._live_clubs_cache = elements, clubs
 
@@ -106,10 +111,11 @@ def replay(state, newcomers):
             pool = bs.load(intel=False, estimator="shrunk", newcomers=newcomers)
     finally:
         (bs._fetch_current_season, bs._fetch_team_games, bs._current_cache, bs._live_clubs_cache,
-         bs._apply_suspension) = keep
+         bs._apply_suspension, bs.USE_DOUBT_RULE) = keep
     # UNAVAILABLE is TODAY's hand list; using it on past weeks would be hindsight.
     for r in pool:
-        r["ok"] = r["status"] not in bs.LIVE_STATUS_EXCLUDE and r["stp"] > 0
+        r["ok"] = (r["status"] not in bs.LIVE_STATUS_EXCLUDE and r["stp"] > 0
+                   and not bs._doubtful_out(r))
     opt.start_weight(pool)
     return pool
 

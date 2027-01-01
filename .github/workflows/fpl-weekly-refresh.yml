@@ -152,6 +152,12 @@ jobs:
           print(m.captaincy_snapshot_refresh())
           PY
 
+      # Did the automatic availability rules beat the model they adjust?
+      # Report-only, so a failure here must not stop the dashboard refresh.
+      - name: Score the automatic intel rules (best-effort)
+        run: |
+          python3 score_intel_rules.py || echo "::warning::score_intel_rules.py failed - last week's scores stand"
+
       # .cache_merged_gw.csv is gitignored by design (fetch_gw_history.py:
       # "FETCH, DO NOT VENDOR") - a fresh Actions checkout never has it, so
       # without this step build_dashboard.py's load_cbit_hitrates() silently

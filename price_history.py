@@ -119,6 +119,10 @@ def build_rows(boot: dict, date: str, logged_utc: str) -> list[dict]:
             "cost_change_start": el.get("cost_change_start", 0),
             "status": el.get("status", "a"),
         })
+        # Only when FPL gives one: the band behind a 'd' flag, needed to fit
+        # build_squad.DOUBT_NEXT per band. Absent before 1 Jan 2027.
+        if el.get("chance_of_playing_next_round") is not None:
+            rows[-1]["chance"] = el["chance_of_playing_next_round"]
     return rows
 
 

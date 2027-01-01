@@ -235,8 +235,25 @@ UNAVAILABLE = {
 #                      50/75% he stays selectable and load() reports him as
 #                      STATUS DOUBTFUL, like 's' above. A missing chance on a
 #                      'd' is treated as selectable-but-reported, never guessed.
+#                      SINCE 1 JAN 2027 a selectable 'd' also has his start
+#                      rate cut - see DOUBT_NEXT below.
 LIVE_STATUS_EXCLUDE = {"u": "unavailable", "n": "not available", "i": "injured"}
 DOUBTFUL_MIN_CHANCE = 50
+
+# A DOUBTFUL PLAYER STARTS LESS OFTEN (1 Jan 2027). He used to keep his full
+# start rate. Over GW5-18, 148 flagged players the model had at 50%+ to start
+# were given 78% on average and started 38%: 0.49 of the modelled rate in the
+# next gameweek, then 0.68 / 0.70 / 0.75 in the three after it.
+#
+# FPL's own percentage is NOT used as the multiplier: it is the chance of
+# PLAYING, not starting. The log those numbers come from did not record it
+# either, so they include some 0/25% players this model already excludes, and
+# the true cut for 50/75% is probably milder. price_history.py records it from
+# today; score_intel_rules.py reports each band so these can be re-fitted.
+#
+# A start rate set by hand in ROLE_INTEL.md or on Trello wins: not cut twice.
+USE_DOUBT_RULE = True         # Pass --no-doubt-rule for the old behaviour.
+DOUBT_NEXT, DOUBT_LATER = 0.5, 0.7
 
 
 def is_available(r):
@@ -256,6 +273,22 @@ def _doubtful_out(r):
     """'d' with a live chance below DOUBTFUL_MIN_CHANCE - see LIVE_STATUS_EXCLUDE."""
     chance = r.get("chance")
     return r.get("status") == "d" and chance is not None and chance < DOUBTFUL_MIN_CHANCE
+
+
+def doubt_factor(horizon, weights=None):
+    """Start-rate multiplier for a doubtful player, averaged over the window."""
+    f = [DOUBT_NEXT] + [DOUBT_LATER] * (horizon - 1)
+    w = weights if weights and len(weights) == horizon else [1] * horizon
+    return sum(a * b for a, b in zip(f, w)) / float(sum(w))
+
+
+def _apply_doubt(r, spec):
+    """Cut a selectable 'd' row's start rate, keeping the old one in
+    stp_pre_doubt. Leaves a start rate set by intel alone."""
+    if any(e["field"] == "stp" for e in r.get("intel_applied", [])):
+        return
+    r["stp_pre_doubt"] = r["stp"]
+    r["stp"] *= doubt_factor(spec[1], spec[2])
 
 
 # gate 3, SUSPENSIONS - ADDED 8 Nov 2026 (see the 's' entry above).
@@ -1085,6 +1118,7 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
     # Suspension gate inputs, resolved once and only when a flagged row needs
     # them (the /fixtures/ fetch is a network call). See _apply_suspension().
     susp_inputs = None
+    window = _window_spec() if USE_DOUBT_RULE else None
     for r in rows:
         if use_intel:
             for e in ia.apply(r):
@@ -1093,6 +1127,8 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
             if susp_inputs is None:
                 susp_inputs = (_window_spec(), _club_kickoffs(), _gw_deadlines())
             _apply_suspension(r, live_news.get(id(r), ""), *susp_inputs)
+        if window and r["status"] == "d" and not _doubtful_out(r):
+            _apply_doubt(r, window)
         r["p_cs"] = math.exp(-max(r["xgc90"], 0.05)) if CS[r["pos"]] else 0.0
         r["ok"] = is_available(r)
         r["score"] = scoring.expected_points(r, empirical=use_empirical_dc)
@@ -1149,8 +1185,10 @@ def load(season_starts=False, intel=None, bonus=None, exclude_contaminated=None,
         if d_in:
             print(f"  STATUS DOUBTFUL — {len(d_in)} player(s) flagged 'd' at "
                   f"{DOUBTFUL_MIN_CHANCE}%+ (or no chance given), still SELECTABLE: "
-                  + ", ".join(f"{r['name']} ({r['team']}, {r['chance']}%){_news(r)}"
-                              for r in d_in)
+                  + ", ".join(f"{r['name']} ({r['team']}, {r['chance']}%"
+                              + (f", start rate {r['stp_pre_doubt']:.0%}->{r['stp']:.0%}"
+                                 if "stp_pre_doubt" in r else "")
+                              + f"){_news(r)}" for r in d_in)
                   + ". Check each before acting on a recommendation that names him.",
                   file=sys.stderr)
         if suspended:
@@ -1278,6 +1316,9 @@ def main():
     use_contam_filter = "--allow-contaminated" not in sys.argv
     use_empirical_dc = "--legacy-dc" not in sys.argv
     use_newcomers = False if "--no-newcomers" in sys.argv else None
+    if "--no-doubt-rule" in sys.argv:
+        global USE_DOUBT_RULE
+        USE_DOUBT_RULE = False
     if "--estimator" in sys.argv:
         estimator = sys.argv[sys.argv.index("--estimator") + 1]
     elif "--shrunk-priors" in sys.argv:       # legacy alias, kept working
