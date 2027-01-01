@@ -17,7 +17,8 @@ replay re-scores the whole season whenever the model changes.
 READ WITH CARE. This scores TODAY's model on the past. Its settings were chosen
 on gameweeks before TEST_FROM, so only later ones are a fair test. Not replayed:
 fixture adjustment, ROLE_INTEL, ticked Trello rows and automatic news. Players
-sell at their current price. Chips are ignored on both sides. Each move is
+sell at their current price. Chips are ignored on both sides, except that a Free
+Hit squad is never carried into the next gameweek. Each move is
 judged over the next 1 and the next HORIZON gameweeks with the lineup fixed;
 those longer spans overlap, so their weeks are not independent.
 
@@ -105,6 +106,13 @@ def squad_pool(pool, owned, state):
     return rows
 
 
+def squad_before(gw, picks):
+    """His picks entry for the squad he owned going into gw, or None. A Free Hit
+    squad lasts one gameweek, so after one it is the gameweek before's."""
+    last = picks.get(gw - 1)
+    return picks.get(gw - 2) if last and last.get("active_chip") == "freehit" else last
+
+
 def solve(rows, owned, bank, n):
     names = {r["name"] for r in rows if r["pid"] in owned}
     with contextlib.redirect_stdout(io.StringIO()):
@@ -162,9 +170,10 @@ def week(gw, data, picks):
                    captain_his=pts(his[2][0]), captain_haaland=pts(haaland) if haaland else None)
 
     # The squad before that week's transfers: the best single move, or hold?
-    if gw - 1 in picks:
-        before = {str(p["element"]) for p in picks[gw - 1]["picks"]}
-        bank = picks[gw - 1]["entry_history"]["bank"] / 10
+    last = squad_before(gw, picks)
+    if last:
+        before = {str(p["element"]) for p in last["picks"]}
+        bank = last["entry_history"]["bank"] / 10
         rows = squad_pool(pool, before, state)
         hold = rows and solve(rows, before, bank, 0)
         move = hold and solve(rows, before, bank, 1)

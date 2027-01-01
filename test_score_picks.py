@@ -54,6 +54,13 @@ check("someone the pool leaves out is added at zero", got[-1]["score"] == 0 and 
 check("the pool itself is not changed", pool[0]["name"] == "Silva")
 check("an owned player no longer in the game: that week is skipped", sp.squad_pool(pool, {"99"}, state) is None)
 
+print("\n== the squad going into a gameweek ==")
+wk = {18: dict(active_chip=None, n=18), 19: dict(active_chip="freehit", n=19), 20: dict(active_chip="wildcard", n=20)}
+check("normally last gameweek's", sp.squad_before(19, wk)["n"] == 18)
+check("after a Free Hit, the one before it", sp.squad_before(20, wk)["n"] == 18)
+check("a wildcard squad is kept", sp.squad_before(21, wk)["n"] == 20)
+check("no earlier gameweek", sp.squad_before(1, wk) is None and sp.squad_before(2, {1: dict(active_chip="freehit")}) is None)
+
 print("\n== summary ==")
 near = lambda a, b: abs(a - b) < 1e-9
 check("rank correlation: same, reversed, all tied", near(sp.spearman([(1, 2), (2, 5), (3, 9)]), 1)

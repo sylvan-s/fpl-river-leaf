@@ -982,6 +982,27 @@ try:
 finally:
     m._boot = _boot0
 
+print("\n== Free Hit: the squad he owns is the gameweek before's ==")
+_saved = (m._get, m._maps, m._next_event)
+try:
+    _pk = lambda ids, chip, bank: {"active_chip": chip, "entry_history": {"bank": bank, "value": 1000}, "picks": [
+        {"element": i, "position": n, "is_captain": n == 1, "is_vice_captain": False} for n, i in enumerate(ids, 1)]}
+    _by_gw = {18: _pk([1, 2], None, 3), 19: _pk([1, 3], "freehit", 0), 20: _pk([1, 2], "wildcard", 5)}
+    m._get = lambda path, ttl=900: _by_gw[int(path.split("/event/")[1].split("/")[0])]
+    m._maps = lambda: ({1: {"short_name": "ARS"}}, {i: {"web_name": w, "team": 1, "element_type": 3, "now_cost": 50}
+                                                    for i, w in ((1, "Keep"), (2, "Owned"), (3, "Loan"))})
+    m._next_event = lambda: {"id": 20}
+    _out = m.get_squad()
+    _top, _, _own = _out.partition("SQUAD HE OWNS")
+    check("get_squad shows both squads and says which is his",
+          "Loan" in _top and "GW18" in _own and "Owned" in _own and "Loan" not in _own and "£0.3m" in _own, _out)
+    check("an ordinary or wildcard gameweek is unchanged",
+          "SQUAD HE OWNS" not in m.get_squad(gameweek=18) + m.get_squad(gameweek=20))
+    check("the squad used for alerts steps back past a Free Hit only",
+          [m._real_squad(9, g)[0] for g in (18, 19, 20)] == [18, 18, 20])
+finally:
+    m._get, m._maps, m._next_event = _saved
+
 print("\n== read-only guarantee ==")
 src = open(m.__file__).read()
 check("no HTTP writes in source", not any(f"httpx.{v}(" in src for v in ("post", "put", "patch", "delete")))
