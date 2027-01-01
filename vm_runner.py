@@ -207,12 +207,9 @@ def log_lineups():
 
 
 def lineup_scores():
-    """Our accuracy counts for the line-up sites. Never the line-ups themselves."""
-    try:
-        import lineup_log
-        return lineup_log.published()
-    except Exception:
-        return None
+    """Our accuracy counts for the line-up sites and how the last read went. Never
+    the line-ups themselves."""
+    return _current("lineup_log.py")
 
 
 def repo_sync(fetch=True, repo=None):

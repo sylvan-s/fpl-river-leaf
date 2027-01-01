@@ -211,6 +211,7 @@ verdict before 30 such players per site.
 
 The line-ups stay in `~/.fpl-mcp` on the VM: the sites' terms restrict automated
 use and this repo is public. Only the counts reach `docs/data/lineup_scores.json`.
+Its `last_read` shows whether each site answered; `refused` means it blocked us.
 Never commit or print a line-up, read more often, or work around a block.
 
 ## squad.json corrects itself after each deadline
