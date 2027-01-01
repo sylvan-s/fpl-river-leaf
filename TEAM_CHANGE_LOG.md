@@ -15,7 +15,21 @@ one-line record. What remains is what actually governs a decision today.
 
 ---
 
-## CURRENT STATE — as at Fri 1 Jan 2027 (GW18 locked, logged automatically from FPL)
+## CURRENT STATE — as at Fri 1 Jan 2027 (GW19 locked, logged automatically from FPL)
+
+**Formation:** 3-4-3 · **Bank:** £0.3m · **Captain Haaland · Vice Tavernier**
+
+Free Hit played in GW19. Its squad lasted that gameweek only; this is the one that came back.
+
+- Free Hit played GW19
+
+**XI:** Raya · Hill · Gabriel · Haaland (C) · Tavernier (V) · Wirtz · Calvert-Lewin · Barnes · Barry · O.Dango · De Cuyper. **Bench:** Leno, Justin, Groß, Mitchell.
+
+Written by `squad_sync.py`. It records what changed, not why.
+
+---
+
+## CURRENT STATE — as at Fri 1 Jan 2027 (GW18 locked, logged automatically from FPL; superseded above)
 
 **Formation:** 3-4-3 · **Bank:** £0.3m · **Captain Haaland · Vice Tavernier**
 

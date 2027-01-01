@@ -1,8 +1,8 @@
 {
  "_comment": "SINGLE SOURCE OF TRUTH for live squad state. Read by squad_state.py. TEAM_CHANGE_LOG.md is the human narrative. Update BOTH after every actioned transfer. LEDGER NOTE, 7 Sep 2026 (GW4 transfer): O.Dango was recorded here at £6.5m but sold LIVE at £6.4m - a real price fall, so the £0.1m is a genuine loss of team value, not a bookkeeping error. squad_value+bank therefore moves 100.1 -> 100.0. THREE unrealised drifts remain and are deliberately NOT reconciled into this ledger (per the weekly-brief runbook: flag drift, never silently absorb it): VERIFIED AGAINST THE LIVE SITE 7 Sep 2026 - Mbeumo £8.0m->£7.9m, Thiago £8.0m->£7.9m, Shaw £4.5m->£4.4m. The live site reports Squad value £98.4m against this file's £98.7m, and those three account for the full £0.3m. DO NOT treat that £0.3m as spendable, and do not reconcile it into squad_value here - the ledger is bought_for-based by design. The live BANK matched this file exactly at £1.3m, so nothing in the GW4 transfer was mispriced. Root cause is roadmap B1 (price forecasting), gate GW3, still not built - now overdue. Previous correction 2 Sep 2026 (Sarr/João Pedro) preserved in TEAM_CHANGE_LOG.md.",
- "updated_utc": "2027-01-01T13:01:20Z",
- "as_at_note": "Synced automatically from FPL after the GW18 deadline: Vice Calvert-Lewin -> Tavernier; Line-up 3-4-3: Tavernier in, Groß to the bench.",
- "gameweek": 18,
+ "updated_utc": "2027-01-01T20:50:11Z",
+ "as_at_note": "Synced automatically from FPL after the GW19 deadline: Free Hit played GW19.",
+ "gameweek": 19,
  "formation": "3-4-3",
  "bank": 0.3,
  "squad_value": 98.3,
@@ -167,7 +167,7 @@
    "expires_utc": "2027-01-01T18:30:00Z",
    "expires_note": "GW19 deadline. Chips in set 1 do NOT carry over.",
    "wildcard": "played GW14",
-   "freehit": "available",
+   "freehit": "played GW19",
    "benchboost": "played GW8",
    "triplecaptain": "played GW16"
   },
@@ -181,5 +181,5 @@
   }
  },
  "selected_on_note": "One line per player explaining WHY he is in the squad, mirroring TEAM_CHANGE_LOG.md. Update alongside the log.",
- "synced_gw": 18
+ "synced_gw": 19
 }
