@@ -193,6 +193,28 @@ def current_decisions():
     return _current("trello_quarantine.py")
 
 
+def log_lineups():
+    """lineup_log.py, every cron tick; it decides whether anything is due. Never
+    raises and never prints to stdout: the sync's own result must not depend on it."""
+    try:
+        r = subprocess.run([sys.executable, "lineup_log.py"], cwd=HERE,
+                           capture_output=True, text=True, timeout=120)
+        said = (r.stdout if r.returncode == 0 else r.stderr).strip().splitlines()[-1:]
+    except (subprocess.SubprocessError, OSError) as e:
+        said = [str(e)[:200]]
+    if said:
+        print(f"lineup_log: {said[0]}", file=sys.stderr)
+
+
+def lineup_scores():
+    """Our accuracy counts for the line-up sites. Never the line-ups themselves."""
+    try:
+        import lineup_log
+        return lineup_log.published()
+    except Exception:
+        return None
+
+
 def repo_sync(fetch=True, repo=None):
     """Fetch, then fast-forward only. Returns a dict; `ok` False means refuse.
 
@@ -932,7 +954,8 @@ def register(mcp, live_gw, fixture_table):
         try:
             return JSONResponse({"ok": True, "delta": await _thread(append_only_delta),
                                  "news": await _thread(current_news),
-                                 "decisions": await _thread(current_decisions)})
+                                 "decisions": await _thread(current_decisions),
+                                 "lineup_scores": await _thread(lineup_scores)})
         except Exception as e:
             return JSONResponse({"ok": False, "error": str(e)[:300]}, status_code=500)
 
@@ -1402,6 +1425,7 @@ def _f(v, sign=""):
 if __name__ == "__main__":
     if "--sync" in sys.argv:
         s = repo_sync()
-        print(json.dumps(s, indent=1))
+        print(json.dumps(s, indent=1), flush=True)
+        log_lineups()
         sys.exit(0 if s["ok"] else 1)
     print(__doc__)

@@ -195,6 +195,24 @@ Only gameweeks from 19 are a fair test, and there is no verdict before ten of
 them. It replays rather than logs because the VM refuses every tool while it
 holds unsynced log rows.
 
+## Who did not start, and did we know? — `score_misses.py`, every Tuesday
+
+Lists every player the model gave a 70%+ start rate who did not start, sorted by
+what FPL showed afterwards (`docs/data/start_misses.json`). Over GW5-18 the start
+rates were right on average, so a miss is not a reason to change them: only news
+about that player could have helped.
+
+## Do predicted line-ups beat the model? — `lineup_log.py`, on the VM
+
+Before each deadline the VM reads two predicted line-up pages and keeps them with
+the model's start rates at that moment; after the gameweek it scores how often a
+site was right to leave out an expected starter. It changes no picks. There is no
+verdict before 30 such players per site.
+
+The line-ups stay in `~/.fpl-mcp` on the VM: the sites' terms restrict automated
+use and this repo is public. Only the counts reach `docs/data/lineup_scores.json`.
+Never commit or print a line-up, read more often, or work around a block.
+
 ## squad.json corrects itself after each deadline
 
 `squad_sync.py` (hourly GitHub workflow) reads the public picks, transfers and

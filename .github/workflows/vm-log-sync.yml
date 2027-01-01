@@ -75,6 +75,9 @@ jobs:
               python3 build_intel_page.py && node verify_pages.js \
                 || { echo "::warning::the news page failed its checks, so the old one stays"; git checkout -- docs/news.html; }
             fi
+            python3 lineup_log.py --store delta.json | tee -a merge.txt \
+              || echo "::warning::line-up scores were not stored"
+            git add docs/data/lineup_scores.json 2>/dev/null || true
             git add ROLE_INTEL.md docs/news.html
             git add news_log.jsonl fpl_calibration_log.jsonl docs/data/intel_sweep_log.jsonl price_history.jsonl 2>/dev/null || true
             if git diff --cached --quiet; then

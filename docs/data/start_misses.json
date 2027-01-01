@@ -1,0 +1,1966 @@
+{
+ "gameweeks": [
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "everyone": {
+  "sure_starters": 1894,
+  "missed": 210,
+  "predicted_misses": 211.3,
+  "by_reason": {
+   "flagged later": 38,
+   "came on": 116,
+   "did not play": 56
+  },
+  "news_checked": 0,
+  "news_caught": 0
+ },
+ "mine": {
+  "sure_starters": 195,
+  "missed": 14,
+  "predicted_misses": 7.1,
+  "by_reason": {
+   "flagged later": 3,
+   "came on": 7,
+   "did not play": 4
+  },
+  "news_checked": 0,
+  "news_caught": 0
+ },
+ "calibration": [
+  {
+   "from": 0.5,
+   "n": 323,
+   "predicted": 0.55,
+   "started": 0.601
+  },
+  {
+   "from": 0.6,
+   "n": 331,
+   "predicted": 0.652,
+   "started": 0.692
+  },
+  {
+   "from": 0.7,
+   "n": 375,
+   "predicted": 0.75,
+   "started": 0.757
+  },
+  {
+   "from": 0.8,
+   "n": 499,
+   "predicted": 0.85,
+   "started": 0.876
+  },
+  {
+   "from": 0.9,
+   "n": 1020,
+   "predicted": 0.958,
+   "started": 0.944
+  }
+ ],
+ "misses": [
+  {
+   "gw": 5,
+   "name": "Cash",
+   "team": "AVL",
+   "stp": 0.767,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Kluivert",
+   "team": "BOU",
+   "stp": 0.8,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Dunk",
+   "team": "BHA",
+   "stp": 0.914,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Gusto",
+   "team": "CHE",
+   "stp": 0.767,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Hato",
+   "team": "CHE",
+   "stp": 0.896,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Khusanov",
+   "team": "MCI",
+   "stp": 0.715,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Aina",
+   "team": "NFO",
+   "stp": 0.931,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 5,
+   "name": "Gray",
+   "team": "TOT",
+   "stp": 0.713,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Dunk",
+   "team": "BHA",
+   "stp": 0.774,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Fofana",
+   "team": "CHE",
+   "stp": 0.774,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Hato",
+   "team": "CHE",
+   "stp": 0.759,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Castagne",
+   "team": "FUL",
+   "stp": 0.927,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Szoboszlai",
+   "team": "LIV",
+   "stp": 0.99,
+   "reason": "flagged later",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Gvardiol",
+   "team": "MCI",
+   "stp": 0.782,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Dalot",
+   "team": "MUN",
+   "stp": 0.788,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Van de Ven",
+   "team": "TOT",
+   "stp": 0.817,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 6,
+   "name": "Bentancur",
+   "team": "TOT",
+   "stp": 0.729,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "McGinn",
+   "team": "AVL",
+   "stp": 0.92,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Cherki",
+   "team": "MCI",
+   "stp": 0.795,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Cunha",
+   "team": "MUN",
+   "stp": 0.973,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Aina",
+   "team": "NFO",
+   "stp": 0.816,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Brobbey",
+   "team": "SUN",
+   "stp": 0.842,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Giles",
+   "team": "HUL",
+   "stp": 0.918,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Lukić",
+   "team": "IPS",
+   "stp": 0.939,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Semenyo",
+   "team": "MCI",
+   "stp": 0.939,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 7,
+   "name": "Anderson",
+   "team": "MCI",
+   "stp": 0.939,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Calafiori",
+   "team": "ARS",
+   "stp": 0.883,
+   "reason": "flagged later",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Buendía",
+   "team": "AVL",
+   "stp": 0.961,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "João Pedro",
+   "team": "CHE",
+   "stp": 0.839,
+   "reason": "flagged later",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Berge",
+   "team": "FUL",
+   "stp": 0.852,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Stach",
+   "team": "LEE",
+   "stp": 0.953,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Okafor",
+   "team": "LEE",
+   "stp": 0.789,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "B.Fernandes",
+   "team": "MUN",
+   "stp": 1.0,
+   "reason": "did not play",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Cunha",
+   "team": "MUN",
+   "stp": 0.852,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Thiaw",
+   "team": "NEW",
+   "stp": 0.988,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Botman",
+   "team": "NEW",
+   "stp": 0.953,
+   "reason": "did not play",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "L.Miley",
+   "team": "NEW",
+   "stp": 0.914,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Aina",
+   "team": "NFO",
+   "stp": 0.721,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Havertz",
+   "team": "ARS",
+   "stp": 0.925,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Branthwaite",
+   "team": "EVE",
+   "stp": 0.927,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 8,
+   "name": "Wissa",
+   "team": "NEW",
+   "stp": 0.925,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Buendía",
+   "team": "AVL",
+   "stp": 0.853,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Okafor",
+   "team": "LEE",
+   "stp": 0.7,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Cherki",
+   "team": "MCI",
+   "stp": 0.728,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Thiaw",
+   "team": "NEW",
+   "stp": 0.886,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Botman",
+   "team": "NEW",
+   "stp": 0.854,
+   "reason": "did not play",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "White",
+   "team": "ARS",
+   "stp": 0.831,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Grimes",
+   "team": "COV",
+   "stp": 0.951,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Benitez",
+   "team": "CRY",
+   "stp": 0.721,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Khalaili",
+   "team": "CRY",
+   "stp": 0.831,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Guéhi",
+   "team": "MCI",
+   "stp": 0.935,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Tielemans",
+   "team": "MUN",
+   "stp": 0.951,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Wissa",
+   "team": "NEW",
+   "stp": 0.827,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 9,
+   "name": "Muñoz",
+   "team": "NFO",
+   "stp": 0.727,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Buendía",
+   "team": "AVL",
+   "stp": 0.768,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Canvot",
+   "team": "CRY",
+   "stp": 0.868,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Botman",
+   "team": "NEW",
+   "stp": 0.774,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Willock",
+   "team": "NEW",
+   "stp": 0.749,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Ndoye",
+   "team": "NFO",
+   "stp": 0.896,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "White",
+   "team": "ARS",
+   "stp": 0.753,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Grimes",
+   "team": "COV",
+   "stp": 0.856,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Khalaili",
+   "team": "CRY",
+   "stp": 0.753,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Giles",
+   "team": "HUL",
+   "stp": 0.847,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Belloumi",
+   "team": "HUL",
+   "stp": 0.856,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "Fatawu",
+   "team": "IPS",
+   "stp": 0.757,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 10,
+   "name": "N.Angulo",
+   "team": "SUN",
+   "stp": 0.856,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Lindelöf",
+   "team": "AVL",
+   "stp": 0.908,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "McGinn",
+   "team": "AVL",
+   "stp": 0.856,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Schade",
+   "team": "BRE",
+   "stp": 0.886,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "F.Kadıoğlu",
+   "team": "BHA",
+   "stp": 0.74,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Neto",
+   "team": "CHE",
+   "stp": 0.874,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Canvot",
+   "team": "CRY",
+   "stp": 0.793,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Robinson",
+   "team": "FUL",
+   "stp": 0.863,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Castagne",
+   "team": "FUL",
+   "stp": 0.872,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Gakpo",
+   "team": "LIV",
+   "stp": 0.728,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Botman",
+   "team": "NEW",
+   "stp": 0.707,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Van de Ven",
+   "team": "TOT",
+   "stp": 0.81,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Gray",
+   "team": "TOT",
+   "stp": 0.778,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Kostoulas",
+   "team": "BHA",
+   "stp": 0.86,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Dasilva",
+   "team": "COV",
+   "stp": 0.948,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Gonzalo",
+   "team": "FUL",
+   "stp": 0.948,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Egan",
+   "team": "HUL",
+   "stp": 0.948,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Giles",
+   "team": "HUL",
+   "stp": 0.775,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Emersonn",
+   "team": "IPS",
+   "stp": 0.948,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "N.Gonzalez",
+   "team": "NEW",
+   "stp": 0.779,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Wissa",
+   "team": "NEW",
+   "stp": 0.772,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Marmoush",
+   "team": "TOT",
+   "stp": 0.772,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Tonali",
+   "team": "TOT",
+   "stp": 0.96,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "Robertson",
+   "team": "TOT",
+   "stp": 0.775,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 11,
+   "name": "N.Angulo",
+   "team": "SUN",
+   "stp": 0.779,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Rice",
+   "team": "ARS",
+   "stp": 0.995,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Buendía",
+   "team": "AVL",
+   "stp": 0.724,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Schade",
+   "team": "BRE",
+   "stp": 0.812,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Dunk",
+   "team": "BHA",
+   "stp": 0.802,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Canvot",
+   "team": "CRY",
+   "stp": 0.73,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Robinson",
+   "team": "FUL",
+   "stp": 0.794,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Castagne",
+   "team": "FUL",
+   "stp": 0.802,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Bobb",
+   "team": "FUL",
+   "stp": 0.946,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Rúben",
+   "team": "MCI",
+   "stp": 0.915,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "stp": 0.989,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Cunha",
+   "team": "MUN",
+   "stp": 0.818,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Ndoye",
+   "team": "NFO",
+   "stp": 0.831,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Kostoulas",
+   "team": "BHA",
+   "stp": 0.791,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Colwill",
+   "team": "CHE",
+   "stp": 0.872,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Grimes",
+   "team": "COV",
+   "stp": 0.797,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Khalaili",
+   "team": "CRY",
+   "stp": 0.713,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "George",
+   "team": "EVE",
+   "stp": 0.714,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Armstrong",
+   "team": "EVE",
+   "stp": 0.963,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Röhl",
+   "team": "EVE",
+   "stp": 0.714,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Coyle",
+   "team": "HUL",
+   "stp": 0.952,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Giles",
+   "team": "HUL",
+   "stp": 0.713,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Araujo",
+   "team": "LIV",
+   "stp": 0.792,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "N.Gonzalez",
+   "team": "NEW",
+   "stp": 0.714,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Wissa",
+   "team": "NEW",
+   "stp": 0.71,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "Dedić",
+   "team": "NEW",
+   "stp": 0.713,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 12,
+   "name": "N.Angulo",
+   "team": "SUN",
+   "stp": 0.714,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Calafiori",
+   "team": "ARS",
+   "stp": 0.854,
+   "reason": "did not play",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Tavernier",
+   "team": "BOU",
+   "stp": 0.975,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Ayari",
+   "team": "BHA",
+   "stp": 0.863,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Castagne",
+   "team": "FUL",
+   "stp": 0.743,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Gudmundsson",
+   "team": "LEE",
+   "stp": 0.809,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Kerkez",
+   "team": "LIV",
+   "stp": 0.876,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Mac Allister",
+   "team": "LIV",
+   "stp": 0.837,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Rúben",
+   "team": "MCI",
+   "stp": 0.847,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Dalot",
+   "team": "MUN",
+   "stp": 0.824,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Mbeumo",
+   "team": "MUN",
+   "stp": 0.913,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Cunha",
+   "team": "MUN",
+   "stp": 0.755,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Ndoye",
+   "team": "NFO",
+   "stp": 0.766,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Havertz",
+   "team": "ARS",
+   "stp": 0.881,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Konsa",
+   "team": "ARS",
+   "stp": 0.808,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Dasilva",
+   "team": "COV",
+   "stp": 0.882,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Armstrong",
+   "team": "EVE",
+   "stp": 0.889,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Gonzalo",
+   "team": "FUL",
+   "stp": 0.881,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Egan",
+   "team": "HUL",
+   "stp": 0.882,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Barcola",
+   "team": "LIV",
+   "stp": 0.736,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "McAtee",
+   "team": "NFO",
+   "stp": 0.966,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 13,
+   "name": "Robertson",
+   "team": "TOT",
+   "stp": 0.734,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Kamara",
+   "team": "AVL",
+   "stp": 0.923,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Schade",
+   "team": "BRE",
+   "stp": 0.768,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Iwobi",
+   "team": "FUL",
+   "stp": 0.986,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "King",
+   "team": "FUL",
+   "stp": 0.942,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Martinez",
+   "team": "MUN",
+   "stp": 0.739,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Mainoo",
+   "team": "MUN",
+   "stp": 0.711,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Gray",
+   "team": "TOT",
+   "stp": 0.753,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Boscagli",
+   "team": "BHA",
+   "stp": 0.888,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Kostoulas",
+   "team": "BHA",
+   "stp": 0.75,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Dasilva",
+   "team": "COV",
+   "stp": 0.82,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Armstrong",
+   "team": "EVE",
+   "stp": 0.825,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Gonzalo",
+   "team": "FUL",
+   "stp": 0.82,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Coyle",
+   "team": "HUL",
+   "stp": 0.888,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Belloumi",
+   "team": "HUL",
+   "stp": 0.825,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Palacios",
+   "team": "IPS",
+   "stp": 0.754,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 14,
+   "name": "Marmoush",
+   "team": "TOT",
+   "stp": 0.75,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Ajer",
+   "team": "BRE",
+   "stp": 0.948,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Schade",
+   "team": "BRE",
+   "stp": 0.717,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Ayari",
+   "team": "BHA",
+   "stp": 0.814,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Castagne",
+   "team": "FUL",
+   "stp": 0.712,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Cunha",
+   "team": "MUN",
+   "stp": 0.721,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Willock",
+   "team": "NEW",
+   "stp": 0.765,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Konsa",
+   "team": "ARS",
+   "stp": 0.768,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Grimes",
+   "team": "COV",
+   "stp": 0.771,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Armstrong",
+   "team": "EVE",
+   "stp": 0.771,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Gonzalo",
+   "team": "FUL",
+   "stp": 0.767,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Belloumi",
+   "team": "HUL",
+   "stp": 0.771,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Ndiaye",
+   "team": "MCI",
+   "stp": 0.903,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Van Hecke",
+   "team": "TOT",
+   "stp": 0.96,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Marmoush",
+   "team": "TOT",
+   "stp": 0.701,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 15,
+   "name": "Tonali",
+   "team": "TOT",
+   "stp": 0.903,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Calafiori",
+   "team": "ARS",
+   "stp": 0.819,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Rayan",
+   "team": "BOU",
+   "stp": 0.991,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Ayari",
+   "team": "BHA",
+   "stp": 0.763,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Palmer",
+   "team": "CHE",
+   "stp": 0.992,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Canvot",
+   "team": "CRY",
+   "stp": 0.735,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "N.Williams",
+   "team": "NFO",
+   "stp": 0.988,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Gray",
+   "team": "TOT",
+   "stp": 0.722,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Dasilva",
+   "team": "COV",
+   "stp": 0.782,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Grimes",
+   "team": "COV",
+   "stp": 0.723,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Armstrong",
+   "team": "EVE",
+   "stp": 0.723,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Gonzalo",
+   "team": "FUL",
+   "stp": 0.72,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Lukić",
+   "team": "IPS",
+   "stp": 0.723,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Fatawu",
+   "team": "IPS",
+   "stp": 0.723,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Emersonn",
+   "team": "IPS",
+   "stp": 0.905,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 16,
+   "name": "Tielemans",
+   "team": "MUN",
+   "stp": 0.909,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Evanilson",
+   "team": "BOU",
+   "stp": 0.996,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Ayari",
+   "team": "BHA",
+   "stp": 0.718,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Wirtz",
+   "team": "LIV",
+   "stp": 0.976,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Dalot",
+   "team": "MUN",
+   "stp": 0.807,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "N.Williams",
+   "team": "NFO",
+   "stp": 0.932,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Konsa",
+   "team": "ARS",
+   "stp": 0.737,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "M.Sangaré",
+   "team": "BRE",
+   "stp": 0.739,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Lavia",
+   "team": "CHE",
+   "stp": 0.739,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Dasilva",
+   "team": "COV",
+   "stp": 0.737,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Emersonn",
+   "team": "IPS",
+   "stp": 0.853,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Enciso",
+   "team": "IPS",
+   "stp": 0.973,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Ndiaye",
+   "team": "MCI",
+   "stp": 0.856,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 17,
+   "name": "Robertson",
+   "team": "TOT",
+   "stp": 0.737,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Calafiori",
+   "team": "ARS",
+   "stp": 0.785,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Smith",
+   "team": "BOU",
+   "stp": 0.946,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Tavernier",
+   "team": "BOU",
+   "stp": 0.926,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "O.Dango",
+   "team": "BRE",
+   "stp": 0.768,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Mitchell",
+   "team": "CRY",
+   "stp": 0.828,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Barry",
+   "team": "EVE",
+   "stp": 0.962,
+   "reason": "came on",
+   "mine": true,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Donnarumma",
+   "team": "MCI",
+   "stp": 0.98,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Gvardiol",
+   "team": "MCI",
+   "stp": 0.704,
+   "reason": "did not play",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Dalot",
+   "team": "MUN",
+   "stp": 0.763,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Boscagli",
+   "team": "BHA",
+   "stp": 0.859,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Röhl",
+   "team": "EVE",
+   "stp": 0.753,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Enzo",
+   "team": "MCI",
+   "stp": 0.753,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Ndiaye",
+   "team": "MCI",
+   "stp": 0.808,
+   "reason": "came on",
+   "mine": false,
+   "known": null
+  },
+  {
+   "gw": 18,
+   "name": "Tonali",
+   "team": "TOT",
+   "stp": 0.864,
+   "reason": "flagged later",
+   "mine": false,
+   "known": null
+  }
+ ]
+}
