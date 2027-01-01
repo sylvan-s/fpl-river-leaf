@@ -49,8 +49,9 @@ mv = ts.moves(P, STATE, 1)
 check("a clear gain is recommended", mv["in"] == [K["Star"]] and len(mv["out"]) == 1 and mv["gain"] > 0.5, mv)
 check("never more moves than are free", len(ts.moves(P, STATE, 5)["options"]) == ts.MAX_MOVES
       and ts.moves(P, STATE, 0)["in"] == [])
-weak = [dict(r, score=3.3 if r["name"] == "Star" else r["score"]) for r in P]
-check("a gain inside the model's error is a hold", ts.moves(weak, STATE, 1)["in"] == [], ts.moves(weak, STATE, 1))
+weak = ts.moves([dict(r, score=3.8 if r["name"] == "Star" else r["score"]) for r in P], STATE, 1)
+check("a real gain inside the model's error is priced but still a hold",
+      weak["in"] == [] and weak["options"][0]["gain"] == 0.3, weak)
 two = ts.moves(P, STATE, 2)
 check("a second move must earn its own half point", len(two["in"]) == 1, two["in"])
 
