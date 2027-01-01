@@ -195,6 +195,16 @@ Only gameweeks from 19 are a fair test, and there is no verdict before ten of
 them. It replays rather than logs because the VM refuses every tool while it
 holds unsynced log rows.
 
+## Why did the week go well or badly? — `scorecard.py`, daily check
+
+Once FPL has made a gameweek's points final, compares Sylvan with about 100
+randomly drawn managers who were ranked near him five gameweeks earlier, and
+writes `docs/scorecard.md` and `docs/data/scorecard.json`: points type, luck
+against selection, players, and his line-up against the model's. It changes no
+picks. Quote its `give or take` with any gap, and call nothing a cause when it
+says the gap is inside the usual spread. Only averages are stored: never commit
+another manager's ID or team.
+
 ## Who did not start, and did we know? — `score_misses.py`, every Tuesday
 
 Lists every player the model gave a 70%+ start rate who did not start, sorted by

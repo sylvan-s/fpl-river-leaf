@@ -1,0 +1,58 @@
+# After each gameweek, explains the score against similar managers. See scorecard.py.
+# Report only: nothing it writes feeds the picks.
+#
+# Daily because gameweeks end on any day. Until FPL has made a new gameweek's points
+# final, the run stops after one request. A missed run catches up the next day. On a
+# rejected push the result is kept and put on top of the new main: only this job
+# writes these two files.
+name: Scorecard
+
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scorecard
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the solver
+        run: pip install pulp
+
+      - name: Score the last gameweek
+        run: python3 scorecard.py
+
+      - name: Commit and push if there is a new scorecard
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/scorecard.md docs/data/scorecard.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -q -m "$(head -n 1 docs/scorecard.md | sed 's/^# //')"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          echo "::error::could not push after 3 attempts"
+          exit 1
