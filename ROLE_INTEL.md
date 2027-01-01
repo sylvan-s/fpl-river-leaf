@@ -1199,6 +1199,10 @@ narrative entries above (1, 2, 4, 7, and the Dubravka competition-fence
 note) for the underlying theses — those still stand as intel, they just no
 longer move a number until re-approved.
 
+**Written automatically since 1 Jan 2027.** `fence_sync.py` adds a row when it is ticked and
+its first gameweek is next, and removes it when it is unticked or its last gameweek has
+passed. Rows typed here by hand are left alone.
+
 ```adjustments
 ```
 

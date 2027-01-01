@@ -55,6 +55,9 @@ REPLACES every fence entry for the same (player, team, field); an in-window
 Remove suppresses them. Re-applying an already-promoted decision is therefore
 a no-op, which is what makes it safe to leave old ticks on the board.
 
+FENCE. Since 1 Jan 2027 fence_sync.py also writes ticked rows into ROLE_INTEL.md
+automatically, within a few hours. This overlay is what makes a tick count at once.
+
 WINDOWS. An item's `GWs a-b` gates it against the run's target gameweek (the
 window stamp in fixture_window.json). Outside it, the fence value stands. No
 window means open-ended. Note this is STRICTER than the fence itself, whose
@@ -344,9 +347,27 @@ def _load(name, filename):
     return mod
 
 
+def current(ia, bs):
+    """Ticked rows with the optimiser's name for each player, for fence_sync.py.
+    Raises if the lists are missing: unread must not look like nothing ticked."""
+    board = fetch_board()
+    names = {l["name"].strip().lower() for l in board["lists"]}
+    if not set(LIST_NAMES) <= names:
+        raise QuarantineUnavailable(f"the board lacks one of the lists {LIST_NAMES}")
+    entries, warnings = parse_board(board, ia.MULT_FIELDS, ia.SET_FIELDS)
+    if entries:
+        warnings += resolve(entries, bs.load(intel=False, estimator="shrunk"))
+    return {"rows": [{k: e[k] for k in ("raw", "player", "card_url")}
+                     for e in entries if e.get("resolved") and e["action"] == "set"],
+            "warnings": warnings}
+
+
 if __name__ == "__main__":
     bs = _load("bs", "build_squad.py")
     try:
-        report(bs.ia, bs)
+        if "--current" in sys.argv:             # the VM route; the JSON is the last line
+            print(json.dumps(current(bs.ia, bs), ensure_ascii=False))
+        else:
+            report(bs.ia, bs)
     except QuarantineUnavailable as e:
         sys.exit(f"QUARANTINE UNAVAILABLE: {e}")

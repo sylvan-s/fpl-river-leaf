@@ -1,0 +1,66 @@
+# Before each deadline: refresh the fixture window and log the squad's predictions.
+# Both used to happen in the Friday brief on the Mac. deadline_upkeep.py decides
+# whether anything is missing, so most runs stop after one small request.
+name: Deadline upkeep
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deadline-upkeep
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Is anything due?
+        id: check
+        shell: bash
+        run: |
+          python3 deadline_upkeep.py --due | tee due.txt
+          if grep -q '^due ' due.txt; then echo "due=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Set up Python
+        if: steps.check.outputs.due == 'yes'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        if: steps.check.outputs.due == 'yes'
+        run: pip install "mcp<2" httpx pulp
+
+      - name: Do it, commit and push (resets and retries on a race)
+        if: steps.check.outputs.due == 'yes'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            python3 deadline_upkeep.py | tee done.txt
+            git add fixture_window.json fpl_calibration_log.jsonl
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+              exit 0
+            fi
+            git commit -q -m "Deadline upkeep: $(grep -m 1 '^due ' done.txt)"
+            if git push; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}/3) - resetting to origin/main and trying again."
+            git fetch origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::could not push after 3 attempts"
+          exit 1

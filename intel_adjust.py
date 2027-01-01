@@ -74,6 +74,7 @@ SET_FIELDS = {"stp"}
 MULT_LO, MULT_HI = 0.5, 1.5
 
 _CACHE = None
+_CACHE_STAMP = None      # ROLE_INTEL.md's modified time when it was read
 _WARNED_STALE = set()
 
 
@@ -110,14 +111,24 @@ def load_adjustments():
     exists — a silently-dropped adjustment is worse than a loud crash, because
     nothing else would ever show the researcher their entry never fired.
     """
-    global _CACHE
-    if _CACHE is not None:
+    global _CACHE, _CACHE_STAMP
+    # The MCP server runs for weeks while fence_sync.py changes the file under it.
+    try:
+        stamp = os.stat(ROLE_INTEL).st_mtime_ns
+    except OSError:
+        stamp = None
+    if _CACHE is not None and _CACHE_STAMP in (None, stamp):
         return _CACHE
     try:
         text = open(ROLE_INTEL, encoding="utf-8").read()
     except Exception:
-        _CACHE = []
-        return _CACHE
+        text = ""
+    _CACHE, _CACHE_STAMP = parse_fence(text), stamp
+    return _CACHE
+
+
+def parse_fence(text):
+    """The fence's rows from ROLE_INTEL.md's text. Exits on a malformed one."""
     block = _extract_fence(text, FENCE)
     out = []
     for lineno, line in enumerate(block.splitlines(), 1):
@@ -156,7 +167,6 @@ def load_adjustments():
                               f"unknown field '{field}' — must be one of "
                               f"{sorted(MULT_FIELDS | SET_FIELDS)}")
         out.append(entry)
-    _CACHE = out
     return out
 
 

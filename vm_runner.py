@@ -172,15 +172,25 @@ def append_only_delta(repo=None, fetch=True):
         return out
 
 
-def current_news():
-    """The board's automatic news rows now (auto_news.py), or None if unreadable.
+def _current(script):
+    """The last line `script --current` prints, as JSON, or None if unreadable.
     Never raises: it rides on the log sync, which must work without Trello."""
     try:
-        r = subprocess.run([sys.executable, "auto_news.py", "--current"], cwd=HERE,
-                           capture_output=True, text=True, timeout=30)
-        return json.loads(r.stdout) if r.returncode == 0 else None
-    except (subprocess.SubprocessError, OSError, ValueError):
+        r = subprocess.run([sys.executable, script, "--current"], cwd=HERE,
+                           capture_output=True, text=True, timeout=45)
+        return json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else None
+    except (subprocess.SubprocessError, OSError, ValueError, IndexError):
         return None
+
+
+def current_news():
+    """The board's automatic news rows now (auto_news.py)."""
+    return _current("auto_news.py")
+
+
+def current_decisions():
+    """The rows he has ticked on the board now, for fence_sync.py."""
+    return _current("trello_quarantine.py")
 
 
 def repo_sync(fetch=True, repo=None):
@@ -921,7 +931,8 @@ def register(mcp, live_gw, fixture_table):
         from starlette.responses import JSONResponse
         try:
             return JSONResponse({"ok": True, "delta": await _thread(append_only_delta),
-                                 "news": await _thread(current_news)})
+                                 "news": await _thread(current_news),
+                                 "decisions": await _thread(current_decisions)})
         except Exception as e:
             return JSONResponse({"ok": False, "error": str(e)[:300]}, status_code=500)
 

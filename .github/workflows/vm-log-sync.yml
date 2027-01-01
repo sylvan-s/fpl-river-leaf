@@ -13,6 +13,9 @@
 # It also stores changes to the automatic news rows on Trello (auto_news.py) in
 # news_log.jsonl. Only this job writes that file; the VM just reports the rows.
 #
+# Since 1 Jan 2027 it also writes the rows Sylvan has ticked on Trello into
+# ROLE_INTEL.md (fence_sync.py), which the Friday review on the Mac used to do.
+#
 # SAFETY. vm_log_merge.py allow-lists three file names, requires every row to be
 # a one-line JSON object and never writes a row twice. On a rejected push the
 # job resets to origin/main and re-applies the (idempotent) merge instead of
@@ -47,7 +50,7 @@ jobs:
             echo "::error::secret FPL_VM_TOKEN is not set - see the header of this workflow"
             exit 1
           fi
-          curl --fail --silent --show-error --max-time 90 \
+          curl --fail --silent --show-error --max-time 150 \
             -H "Authorization: Bearer ${FPL_VM_TOKEN}" \
             -o delta.json https://141-147-98-166.nip.io/append-only-delta
 
@@ -60,6 +63,19 @@ jobs:
             python3 vm_log_merge.py delta.json | tee merge.txt
             python3 auto_news.py --merge delta.json | grep -v ' 0$' | tee -a merge.txt \
               || echo "no automatic news changes stored"
+            # Rows he ticked on Trello, into ROLE_INTEL.md. A refusal must not
+            # stop the logs above from being stored.
+            if python3 fence_sync.py delta.json | tee fence.txt; then
+              grep -E '^fence (added|changed|removed)' fence.txt >> merge.txt || true
+            else
+              echo "::warning::ticked Trello rows were not written - see the log above"
+              git checkout -- ROLE_INTEL.md
+            fi
+            if ! git diff --quiet -- ROLE_INTEL.md; then
+              python3 build_intel_page.py && node verify_pages.js \
+                || { echo "::warning::the news page failed its checks, so the old one stays"; git checkout -- docs/news.html; }
+            fi
+            git add ROLE_INTEL.md docs/news.html
             git add news_log.jsonl fpl_calibration_log.jsonl docs/data/intel_sweep_log.jsonl price_history.jsonl 2>/dev/null || true
             if git diff --cached --quiet; then
               echo "Nothing new from the VM."
