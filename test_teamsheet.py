@@ -135,6 +135,31 @@ out = ts.text(res, P)
 check("says hold, that nothing waits on him, and keeps warnings",
       "hold" in out and "Nothing here waits on Trello" in out and "WARNING: x" in out and "No predicted line-ups" in out)
 bad = vr.teamsheet_reply("H", dict(returncode=1, stdout="DO THIS", stderr="NO TEAMSHEET: why"))
+print("\n== what good managers do ==")
+pid = lambda n: str(next(r["pid"] for r in P if r["name"] == n))
+own = {str(r["pid"]): 40.0 for r in MINE}
+own.update({pid("Star"): 80.0, pid("Spare"): 49.0, pid("Afwd0"): 4.0, "999": 60.0})
+panel = dict(top=100000, verdict="unproven: 0 of 10 gameweeks scored",
+             weeks={"19": dict(managers=300, owned=own, names={"999": ["Ghost", "GHO"]})})
+hold = ts.recommend((P, P), STATE, 0)
+m = ts.manager_notes(panel, 19, hold, P)
+low = min(r["score"] for r in P if ts.key(r) in hold["xi"] and r["pos"] == "MID")
+check("a player most of them own and he does not, beside his weakest starter there",
+      m["lines"][0].startswith("80% own Star (STA), you do not. The model gives him 7.0") and f", {low:.1f}." in m["lines"][0], m["lines"])
+check("under half of them is not worth a line", not any("Spare" in x for x in m["lines"]))
+check("one the model does not know is still named", any("Ghost (GHO)" in x and "too little data" in x for x in m["lines"]))
+check("his starters few of them own", m["lines"][-1] == "Starting for you, but few of them own: Afwd0 4%", m["lines"])
+buy = ts.recommend((P, P), STATE, 1)
+m2 = ts.manager_notes(panel, 19, buy, P)
+check("a suggested signing is measured, not listed as missing", "in Star 80%" in m2["lines"][0] and not any("80% own" in x for x in m2["lines"]), m2["lines"])
+hurt2 = [dict(r, ok=r["name"] != "Star") for r in P]
+check("one the model counts as out says so", "counts him as out" in ts.manager_notes(panel, 19, hold, hurt2)["lines"][0])
+check("another gameweek's sample is never used", ts.manager_notes(panel, 20, hold, P) is None and ts.manager_notes({}, 19, hold, P) is None)
+check("a missing file never stops a teamsheet", ts.read_panel("/nonexistent/x.json") == {})
+page = ts.text(dict(res, managers=m), P)
+check("the page says it changes nothing and gives the verdict", "changes nothing above" in page and "unproven: 0 of 10" in page)
+check("the page says when there is no sample", "No sample stored" in ts.text(dict(res, managers=None), P))
+
 check("a failed run gives the reason and no advice", "why" in bad and "DO THIS" not in bad)
 check("stale live data is an error at the top",
       "Do not act" in vr.teamsheet_reply("H", dict(returncode=0, stdout="DO THIS", stderr="  LIVE FETCH: x")).split("DO THIS")[0])
