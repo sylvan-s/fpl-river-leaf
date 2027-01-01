@@ -1,0 +1,52 @@
+# After each deadline, corrects squad.json to the team FPL really has, and adds an
+# entry to TEAM_CHANGE_LOG.md when something was not logged. See squad_sync.py for
+# the rules, including when it leaves a hand-made edit alone.
+#
+# Hourly because deadlines fall on any day and GitHub runs schedules late. Once a
+# gameweek is synced the run stops after one request. On a rejected push it resets to
+# origin/main and syncs again, as vm-log-sync.yml does, so it cannot conflict.
+name: Squad sync
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: squad-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Sync, commit and push (resets and retries on a race)
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            python3 squad_sync.py | tee sync.txt
+            git add squad.json TEAM_CHANGE_LOG.md
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            python3 squad_state.py
+            git commit -q -m "Squad sync: $(head -n 1 sync.txt)" -m "$(tail -n +2 sync.txt)"
+            if git push; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}/3) - resetting to origin/main and syncing again."
+            git fetch origin main
+            git reset -q --hard origin/main
+          done
+          echo "::error::could not push after 3 attempts"
+          exit 1
