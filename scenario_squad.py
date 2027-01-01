@@ -212,6 +212,8 @@ def main():
     # build_squad's exclusion notice names this flag, so it has to work where
     # the notice is printed.
     exclude_contam = "--allow-contaminated" not in sys.argv
+    if "--no-newcomers" in sys.argv:          # see build_squad.USE_NEWCOMERS
+        bs.USE_NEWCOMERS = False
     # Haaland allowed by default since 16 Sep 2026 - see optimise_squad.py.
     allow_haaland = "--no-haaland" not in sys.argv
     # A0.5 - same switch as optimise_squad.py: stp x xP per gameweek, XI gate a floor.

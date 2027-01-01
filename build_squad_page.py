@@ -499,7 +499,15 @@ def build():
     # describing. Bug found 11 Aug 2026: bs.load() with no args left this page
     # reading Mosquera's UN-adjusted 31% start rate and recommending selling
     # him for it, while his intel-adjusted 85% clearly beats the alternative.
-    pool = bs.load(intel=True)
+    def _load(**kw):
+        # An owned newcomer has no 2025/26 row, so the "prior" pool lacks him
+        # unless asked (build_squad.USE_NEWCOMERS).
+        p = bs.load(intel=True, **kw)
+        if state.name_set - {r["name"] for r in p}:
+            p = bs.load(intel=True, newcomers=True, **kw)
+        return p
+
+    pool = _load()
     fa.adjust(pool)
     for r in pool:
         r["score"] = r["xp_adj"]
@@ -632,7 +640,7 @@ def build():
     TRANSFER_ESTIMATORS = [("raw", "actual"), ("prior", "prior"), ("shrunk", "shrunken")]
 
     def _transfer_row(estimator, n_transfers):
-        p = bs.load(intel=True, estimator=estimator)
+        p = _load(estimator=estimator)
         fa.adjust(p)
         for r in p:
             r["score"] = r["xp_adj"]
