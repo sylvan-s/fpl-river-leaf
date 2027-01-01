@@ -15,7 +15,20 @@ one-line record. What remains is what actually governs a decision today.
 
 ---
 
-## CURRENT STATE — as at Sat 26 Dec 2026 (GW17 pre-deadline)
+## CURRENT STATE — as at Fri 1 Jan 2027 (GW18 locked, logged automatically from FPL)
+
+**Formation:** 3-4-3 · **Bank:** £0.3m · **Captain Haaland · Vice Tavernier**
+
+- Vice Calvert-Lewin -> Tavernier
+- Line-up 3-4-3: Tavernier in, Groß to the bench
+
+**XI:** Raya · Hill · Gabriel · Haaland (C) · Tavernier (V) · Wirtz · Calvert-Lewin · Barnes · Barry · O.Dango · De Cuyper. **Bench:** Leno, Justin, Groß, Mitchell.
+
+Written by `squad_sync.py`. It records what changed, not why.
+
+---
+
+## CURRENT STATE — as at Sat 26 Dec 2026 (GW17 pre-deadline; superseded above)
 
 **Deadline:** Sat 26 Dec 2026, 11:00 UTC · **Formation:** 3-4-3
 
