@@ -1260,6 +1260,36 @@ def register(mcp, live_gw, fixture_table):
             return "\n".join(parts)
         return await _thread(go)
 
+    @mcp.tool(name="chip_check", description=(
+        "VM runner: which chips are left and when each expires (read from FPL, not "
+        "squad.json), and, if a Free Hit can be played this gameweek, a one-gameweek "
+        "comparison of holding, using the free transfers, and a Free Hit squad "
+        "(chip_check.py). Doubles and blanks are counted, unlike the weekly optimiser. "
+        "free_transfers is worked out from FPL's history unless given. quarantine=True applies ticked Trello rows and automatic "
+        "news, and fails loudly without Trello. Writes nothing and plays nothing."))
+    async def chip_check(free_transfers: int | None = None, quarantine: bool = True) -> str:
+        def go():
+            sync, stamp, live, refused = _pre("chip_check", need_window=False)
+            if refused:
+                return refused
+            if free_transfers is not None and not 0 <= int(free_transfers) <= 5:
+                return refusal("chip_check", sync, stamp, live, ["free_transfers must be 0 to 5."])
+            args = ["chip_check.py", "--table-stdin"]
+            if free_transfers is not None:
+                args += ["--free-transfers", str(int(free_transfers))]
+            if quarantine:
+                args.append("--quarantine")
+            run = run_script(args, stdin=fixture_table(1), timeout=180)
+            parts = [header("chip_check", sync, stamp, live,
+                            f"quarantine {'ON' if quarantine else 'OFF'} · one gameweek, own fixture table")]
+            if run["returncode"] != 0:
+                parts.append(f"ERROR: chip_check.py exit {run['returncode']} - no Free Hit advice.")
+            if "LIVE FETCH:" in run["stderr"]:
+                parts.append("ERROR: LIVE FETCH FAILED - estimates fell back to the frozen snapshot.")
+            return "\n".join(parts + ["", run["stdout"].rstrip(), "", "--- stderr (verbatim) ---",
+                                      run["stderr"].rstrip() or "(empty)"])
+        return await _thread(go)
+
     @mcp.tool(name="squad_state", description=(
         "VM runner: squad.json from the repo clone, validated by squad_state.py - the "
         "fifteen, roles, bench order, captain/vice, bank, chips, selected_on - plus a live "

@@ -90,6 +90,9 @@ STATUS / CONTAMINATED stderr lines verbatim (never swallowed), and repo HEAD.
     `docs/data/*.json`). No globbing outside the allow-list.
 11. **`bench_value()`** (optional) — `size_bench_value.py`, with its unit-trap
     note carried in the response so nobody adds it to XI xP/90.
+12. **`chip_check(free_transfers=None, quarantine=True)`** — `chip_check.py`:
+    chips left and when they expire, from FPL itself, plus a one-gameweek Free
+    Hit comparison when one can be played.
 
 Minimal set to make "run a scenario optimisation" cloud-only: A1–A4 + tools 1, 2,
 3, 4, 6, 8, 9, 10. Tools 5, 7, 11 are convenience.

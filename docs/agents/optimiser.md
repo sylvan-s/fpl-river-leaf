@@ -195,6 +195,15 @@ Only gameweeks from 19 are a fair test, and there is no verdict before ten of
 them. It replays rather than logs because the VM refuses every tool while it
 holds unsynced log rows.
 
+## Chips left, and is a Free Hit worth it?
+
+`chip_check.py` (VM tool `chip_check`) lists unused chips and their expiry from
+FPL, not `squad.json`. If a Free Hit can be played it compares holding, the free
+transfers and a Free Hit squad for the next gameweek only. It has its own
+one-gameweek fixture table and counts matches, so doubles and blanks are priced;
+bans and doubtful flags are read for that gameweek alone. Never use the weekly
+optimiser for this, and never compare the two sets of figures.
+
 ## After a Free Hit
 
 FPL's public picks show the one-week squad. The squad he owns is the gameweek

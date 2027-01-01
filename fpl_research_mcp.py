@@ -3924,8 +3924,10 @@ if _os.environ.get("FPL_RUNNER") == "1":
     import constants as _constants
 
     _vm_runner.register(mcp, live_gw=_runner_live_gw,
+                        # The optimiser's weights fit its own window length only.
                         fixture_table=lambda n: fixture_difficulty(
-                            next_n=n, gw_weights=_constants.gw_weights_arg()))
+                            next_n=n, gw_weights=_constants.gw_weights_arg()
+                            if n == len(_constants.FIXTURE_GW_WEIGHTS) else ""))
 
 
 if __name__ == "__main__":
