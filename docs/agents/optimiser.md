@@ -195,6 +195,14 @@ Only gameweeks from 19 are a fair test, and there is no verdict before ten of
 them. It replays rather than logs because the VM refuses every tool while it
 holds unsynced log rows.
 
+## squad.json corrects itself after each deadline
+
+`squad_sync.py` (hourly GitHub workflow) reads the public picks, transfers and
+chips once a deadline passes, fixes `squad.json` and logs what was missing. It
+records what changed, never why. A move for the coming gameweek is invisible until
+its deadline, so still log those by hand: set `gameweek` to the coming gameweek and
+the sync leaves the file alone until then.
+
 ## Chips left, and is a Free Hit worth it?
 
 `chip_check.py` (VM tool `chip_check`) lists unused chips and their expiry from
