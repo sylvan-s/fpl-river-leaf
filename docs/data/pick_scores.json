@@ -1,0 +1,285 @@
+{
+ "through_gw": 18,
+ "test_from_gw": 19,
+ "verdict": "too early (0 of 10 fair-test weeks with a move)",
+ "fair_test": {
+  "transfer_vs_hold_next_gw": {
+   "weeks": 0
+  },
+  "transfer_vs_hold_per_gw_over_4": {
+   "weeks": 0
+  },
+  "transfer_predicted_per_gw": {
+   "weeks": 0
+  },
+  "captain_vs_haaland": {
+   "weeks": 0
+  },
+  "captain_vs_his": {
+   "weeks": 0
+  },
+  "lineup_vs_his": {
+   "weeks": 0
+  },
+  "rank_model": {
+   "weeks": 0
+  },
+  "rank_vs_season_average": {
+   "weeks": 0
+  }
+ },
+ "replayed_before_test": {
+  "transfer_vs_hold_next_gw": {
+   "weeks": 14,
+   "mean": 0.43,
+   "standard_error": 1.12
+  },
+  "transfer_vs_hold_per_gw_over_4": {
+   "weeks": 14,
+   "mean": 0.48,
+   "standard_error": 1.01
+  },
+  "transfer_predicted_per_gw": {
+   "weeks": 14,
+   "mean": 0.95,
+   "standard_error": 0.18
+  },
+  "captain_vs_haaland": {
+   "weeks": 5,
+   "mean": 0,
+   "standard_error": 0.0
+  },
+  "captain_vs_his": {
+   "weeks": 14,
+   "mean": -0.79,
+   "standard_error": 1.21
+  },
+  "lineup_vs_his": {
+   "weeks": 14,
+   "mean": -0.71,
+   "standard_error": 1.82
+  },
+  "rank_model": {
+   "weeks": 14,
+   "mean": 0.23,
+   "standard_error": 0.02
+  },
+  "rank_vs_season_average": {
+   "weeks": 14,
+   "mean": 0.06,
+   "standard_error": 0.02
+  }
+ },
+ "weeks": [
+  {
+   "gw": 5,
+   "rank_model": 0.256,
+   "rank_season_average": 0.175,
+   "lineup_model": 43,
+   "lineup_his": 43,
+   "captain": "B.Fernandes",
+   "captain_points": 2,
+   "captain_his": 2,
+   "captain_haaland": null,
+   "move": "Sadiki -> Tavernier",
+   "predicted": 2.32,
+   "gain_next": 1,
+   "gain_per_gw": 1.25
+  },
+  {
+   "gw": 6,
+   "rank_model": 0.223,
+   "rank_season_average": 0.209,
+   "lineup_model": 40,
+   "lineup_his": 56,
+   "captain": "B.Fernandes",
+   "captain_points": 1,
+   "captain_his": 8,
+   "captain_haaland": null,
+   "move": "Shaw -> Bogle",
+   "predicted": 0.84,
+   "gain_next": -2,
+   "gain_per_gw": 0.5
+  },
+  {
+   "gw": 7,
+   "rank_model": 0.213,
+   "rank_season_average": -0.031,
+   "lineup_model": 66,
+   "lineup_his": 73,
+   "captain": "B.Fernandes",
+   "captain_points": 1,
+   "captain_his": 10,
+   "captain_haaland": null,
+   "move": "Szoboszlai -> Tavernier",
+   "predicted": 2.21,
+   "gain_next": 10,
+   "gain_per_gw": 4.75
+  },
+  {
+   "gw": 8,
+   "rank_model": 0.035,
+   "rank_season_average": -0.072,
+   "lineup_model": 67,
+   "lineup_his": 66,
+   "captain": "B.Fernandes",
+   "captain_points": 0,
+   "captain_his": 1,
+   "captain_haaland": null,
+   "move": "E.Le Fée -> Groß",
+   "predicted": 0.67,
+   "gain_next": -3,
+   "gain_per_gw": -2.25
+  },
+  {
+   "gw": 9,
+   "rank_model": 0.234,
+   "rank_season_average": 0.22,
+   "lineup_model": 51,
+   "lineup_his": 55,
+   "captain": "Tavernier",
+   "captain_points": 3,
+   "captain_his": 3,
+   "captain_haaland": null,
+   "move": "João Pedro -> Emersonn",
+   "predicted": 1.26,
+   "gain_next": 0,
+   "gain_per_gw": -0.25
+  },
+  {
+   "gw": 10,
+   "rank_model": 0.309,
+   "rank_season_average": 0.328,
+   "lineup_model": 73,
+   "lineup_his": 71,
+   "captain": "Tavernier",
+   "captain_points": 3,
+   "captain_his": 3,
+   "captain_haaland": null,
+   "move": "Sadiki -> Groß",
+   "predicted": 1.13,
+   "gain_next": 1,
+   "gain_per_gw": -2.25
+  },
+  {
+   "gw": 11,
+   "rank_model": 0.174,
+   "rank_season_average": 0.131,
+   "lineup_model": 36,
+   "lineup_his": 43,
+   "captain": "Gabriel",
+   "captain_points": 1,
+   "captain_his": 8,
+   "captain_haaland": null,
+   "move": "Sadiki -> Groß",
+   "predicted": 1.4,
+   "gain_next": 0,
+   "gain_per_gw": -1.5
+  },
+  {
+   "gw": 12,
+   "rank_model": 0.313,
+   "rank_season_average": 0.303,
+   "lineup_model": 48,
+   "lineup_his": 44,
+   "captain": "Tavernier",
+   "captain_points": 10,
+   "captain_his": 1,
+   "captain_haaland": null,
+   "move": "B.Fernandes -> Groß",
+   "predicted": 0.98,
+   "gain_next": -2,
+   "gain_per_gw": 2.25
+  },
+  {
+   "gw": 13,
+   "rank_model": 0.1,
+   "rank_season_average": 0.085,
+   "lineup_model": 36,
+   "lineup_his": 36,
+   "captain": "Tavernier",
+   "captain_points": 1,
+   "captain_his": 1,
+   "captain_haaland": null,
+   "move": "Evanilson -> Isak",
+   "predicted": 0.39,
+   "gain_next": 0,
+   "gain_per_gw": 0.0
+  },
+  {
+   "gw": 14,
+   "rank_model": 0.314,
+   "rank_season_average": 0.279,
+   "lineup_model": 62,
+   "lineup_his": 48,
+   "captain": "Haaland",
+   "captain_points": 6,
+   "captain_his": 2,
+   "captain_haaland": 6,
+   "move": "Evanilson -> Isak",
+   "predicted": 0.47,
+   "gain_next": 0,
+   "gain_per_gw": 0.25
+  },
+  {
+   "gw": 15,
+   "rank_model": 0.336,
+   "rank_season_average": 0.323,
+   "lineup_model": 48,
+   "lineup_his": 50,
+   "captain": "Haaland",
+   "captain_points": 6,
+   "captain_his": 6,
+   "captain_haaland": 6,
+   "move": "Barnes -> Dewsbury-Hall",
+   "predicted": 0.17,
+   "gain_next": -1,
+   "gain_per_gw": -7.25
+  },
+  {
+   "gw": 16,
+   "rank_model": 0.335,
+   "rank_season_average": 0.291,
+   "lineup_model": 94,
+   "lineup_his": 94,
+   "captain": "Haaland",
+   "captain_points": 13,
+   "captain_his": 13,
+   "captain_haaland": 13,
+   "move": "Calvert-Lewin -> Evanilson",
+   "predicted": 0.77,
+   "gain_next": -5,
+   "gain_per_gw": -1.33
+  },
+  {
+   "gw": 17,
+   "rank_model": 0.125,
+   "rank_season_average": 0.072,
+   "lineup_model": 54,
+   "lineup_his": 53,
+   "captain": "Haaland",
+   "captain_points": 12,
+   "captain_his": 12,
+   "captain_haaland": 12,
+   "move": "Hill -> Silva",
+   "predicted": 0.37,
+   "gain_next": -2,
+   "gain_per_gw": 3.5
+  },
+  {
+   "gw": 18,
+   "rank_model": 0.257,
+   "rank_season_average": 0.139,
+   "lineup_model": 54,
+   "lineup_his": 50,
+   "captain": "Haaland",
+   "captain_points": 2,
+   "captain_his": 2,
+   "captain_haaland": 2,
+   "move": "Hill -> Silva",
+   "predicted": 0.35,
+   "gain_next": 9,
+   "gain_per_gw": 9.0
+  }
+ ]
+}

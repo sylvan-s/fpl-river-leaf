@@ -136,7 +136,9 @@ def rmse(pairs):
 def run(data, min_minutes):
     boot, fixtures, live, days = data
     bs.NEWCOMER_MIN_MINUTES = min_minutes
-    bs.GATE_XI = opt.START_WEIGHTED_XI_FLOOR
+    # opt.bs, not bs: optimise_squad loads its own copy of build_squad, and that
+    # copy's gate is the one its solver reads.
+    opt.bs.GATE_XI = opt.START_WEIGHTED_XI_FLOOR
     est = {"newcomers": [], "everyone else": []}
     weeks = []
     for gw in sorted(live):
