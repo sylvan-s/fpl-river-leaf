@@ -556,7 +556,11 @@ def optimise_transfers(pool, owned_names, bank, n_transfers, allow_haaland=True,
     moved, the two are identical, which is why the bug went unnoticed.
     """
     bought_for = BOUGHT_FOR if bought_for is None else bought_for
-    P = [r for r in pool if r["ok"] or r["name"] in owned_names]
+    # An owned player who is out (gate 3) stays ownable but is worth nothing. Until
+    # 1 Jan 2027 he kept his full score, so an injured player was started, could be
+    # captained, and the move suggested was to sell someone else.
+    P = [r if r["ok"] else dict(r, score=0.0)
+         for r in pool if r["ok"] or r["name"] in owned_names]
     if not allow_haaland:
         P = [r for r in P if r["name"] != "Haaland"]
     P = [r for r in P if r["stp"] >= min(bs.GATE_BENCH, bs.GATE_XI) or r["name"] in owned_names]
@@ -672,11 +676,16 @@ def show(xi, bench, obj):
 def _short_absence(sold):
     """A warning when a suggested sale is of someone marked down by a doubtful
     flag or automatic news: the gain then partly measures a short absence, and
-    benching him may be the better answer. None when no one sold is."""
+    benching him may be the better answer. The same for someone ruled out: he is
+    worth nothing for the WHOLE window, even if he is due back inside it."""
+    gone = [r["name"] for r in sold if r.get("ok") is False]
+    out = (f"{', '.join(gone)} counted as out for the whole window. Check the return date: "
+           f"if it is soon, compare this with benching him.") if gone else None
     hit = [f"{r['name']} ({r.get('stp_pre_doubt', r.get('stp_pre_news')):.0%}->{r['stp']:.0%})"
            for r in sold if "stp_pre_doubt" in r or "stp_pre_news" in r]
-    return (f"start rate marked down for now: {', '.join(hit)}. Part of this gain may be a "
-            f"short absence, so compare it with benching him first.") if hit else None
+    cut = (f"start rate marked down for now: {', '.join(hit)}. Part of this gain may be a "
+           f"short absence, so compare it with benching him first.") if hit else None
+    return " ".join(x for x in (out, cut) if x) or None
 
 
 def _q_mark(r):

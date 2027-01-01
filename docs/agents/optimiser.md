@@ -179,6 +179,22 @@ A suggested sale of anyone marked down by this or by a doubtful flag carries a
 no better than the model over 20 cases. A run then prints `AUTO NEWS IS SWITCHED
 OFF`; pass that on to Sylvan.
 
+## An owned player who is out is worth nothing — since 1 Jan 2027
+
+In transfer mode an owned player ruled out (injured, unavailable, doubtful below
+50%) scores 0 for the whole window. He used to keep his full score, so he was
+started, could be captained, and someone else was suggested for sale. He counts
+as out even when due back inside the window, so a sale of him carries a `CHECK`
+line to look at the return date. Always pass that on.
+
+## Is the advice any good? — `score_picks.py`, every Tuesday
+
+Replays each gameweek on the squad Sylvan really had and compares the suggested
+transfer, captain and lineup with what was scored (`docs/data/pick_scores.json`).
+Only gameweeks from 19 are a fair test, and there is no verdict before ten of
+them. It replays rather than logs because the VM refuses every tool while it
+holds unsynced log rows.
+
 ## Captain term — ON by default since 22 Oct 2026
 
 The objective adds the XI's top scorer a second time (`c_i <= x_i`,

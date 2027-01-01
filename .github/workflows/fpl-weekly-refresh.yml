@@ -158,6 +158,11 @@ jobs:
         run: |
           python3 score_intel_rules.py || echo "::warning::score_intel_rules.py failed - last week's scores stand"
 
+      # Is the optimiser's own advice any good? Report-only, same as above.
+      - name: Score the optimiser's picks (best-effort)
+        run: |
+          python3 score_picks.py || echo "::warning::score_picks.py failed - last week's scores stand"
+
       # .cache_merged_gw.csv is gitignored by design (fetch_gw_history.py:
       # "FETCH, DO NOT VENDOR") - a fresh Actions checkout never has it, so
       # without this step build_dashboard.py's load_cbit_hitrates() silently

@@ -343,6 +343,20 @@ check("doubtful or news: says so, from his normal start rate",
       "X (98%->60%)" in _sold(stp_pre_doubt=0.98) and "X (95%->60%)" in _sold(stp_pre_news=0.95)
       and "X (98%->60%)" in _sold(stp_pre_doubt=0.98, stp_pre_news=0.7))
 check("anyone else: no warning", _sold() is None)
+check("ruled out: says to check the return date", "return date" in _sold(ok=False))
+
+print("\n== an owned player who is injured is worth nothing ==")
+_hurt = [dict(r, ok=False) if r["name"] == "M1" else r for r in OWNED]
+_cover = _row("Cover", "MID", "T17", 6.0, 4.0)
+_was = opt.optimise_transfers(OWNED + [_cover], OWNED_NAMES, 0.0, 0, max_att_per_club=None, bought_for={})
+_hold = opt.optimise_transfers(_hurt + [_cover], OWNED_NAMES, 0.0, 0, max_att_per_club=None, bought_for={})
+_move = opt.optimise_transfers(_hurt + [_cover], OWNED_NAMES, 0.0, 1, max_att_per_club=None, bought_for={})
+check("fit, he is the captain", opt.captain_of(_was[0])["name"] == "M1")
+check("injured, he is not, and holding loses his points",
+      opt.captain_of(_hold[0])["name"] != "M1" and opt.xi_xp(_hold[0]) < opt.xi_xp(_was[0]))
+check("the suggested move now sells him, not someone else",
+      OWNED_NAMES - {r["name"] for r in _move[0] + _move[1]} == {"M1"})
+check("the caller's pool is not changed", next(r for r in _hurt if r["name"] == "M1")["score"] == 4.5)
 
 print("\n" + ("ALL TESTS PASSED" if not FAILS else f"{len(FAILS)} FAILURE(S): {FAILS}"))
 import sys
