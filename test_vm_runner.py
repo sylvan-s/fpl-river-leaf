@@ -432,7 +432,8 @@ stub = StubMCP()
 vr.register(stub, live_gw=lambda: 5, fixture_table=lambda n: "")
 want = {"repo_sync", "refresh_fixture_window", "optimise_transfers", "optimise_scenario",
         "optimise_matrix", "optimise_job", "quarantine_report", "intel_report",
-        "player_estimates", "squad_state", "repo_file", "bench_value", "chip_check"}
+        "player_estimates", "squad_state", "repo_file", "bench_value", "chip_check",
+        "weekly_teamsheet"}
 check("all runner tools register under their spec names", set(stub.names) == want,
       sorted(set(stub.names) ^ want))
 check("the read-only delta route is GET only",

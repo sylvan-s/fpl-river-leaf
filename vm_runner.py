@@ -624,6 +624,20 @@ def verdict_lines(result):
     return lines
 
 
+def teamsheet_reply(head, run):
+    """weekly_teamsheet's answer. A failed or stale-data run never looks like advice."""
+    parts = [head]
+    if run["returncode"] != 0:
+        return "\n".join(parts + [f"ERROR: teamsheet.py exit {run['returncode']} - there is no recommendation.",
+                                  "", run["stderr"].rstrip()[-3000:] or "(no message)"])
+    if "LIVE FETCH:" in run["stderr"]:
+        parts.append("ERROR: LIVE FETCH FAILED - prices and flags fell back to the frozen snapshot. "
+                     "Do not act on this.")
+    notes = [l for l in run["stderr"].splitlines()
+             if l.strip().startswith(("QUARANTINE", "NEWS", "LIVE FETCH"))]
+    return "\n".join(parts + ["", run["stdout"].rstrip()] + (["", "Notes from the run:", *notes] if notes else []))
+
+
 def settings_line(meta, quarantine_requested=None):
     if not meta:
         return None
@@ -1289,6 +1303,29 @@ def register(mcp, live_gw, fixture_table):
                               f"the JSON omitted; the flagged list and live-data lines above are "
                               f"complete.)"]
             return "\n".join(parts)
+        return await _thread(go)
+
+    @mcp.tool(name="weekly_teamsheet", description=(
+        "VM runner: the FPL recommendation for the coming gameweek in one answer (teamsheet.py). "
+        "USE THIS FIRST when Sylvan asks for the week's recommendation. Gives the transfer or hold, "
+        "the eleven, bench order, captain, vice and chip; what team news changed, compared with the "
+        "same model without news; and risks or openings NOT in the numbers (undecided Trello rows "
+        "tried one at a time, cards naming his players, predicted line-ups that leave out a "
+        "starter). Needs no Trello decisions from him. free_transfers is worked out from FPL's "
+        "history unless given. Writes nothing and makes no transfer."))
+    async def weekly_teamsheet(free_transfers: int | None = None) -> str:
+        def go():
+            sync, stamp, live, refused = _pre("weekly_teamsheet", need_window=True)
+            if refused:
+                return refused
+            if free_transfers is not None and not 0 <= int(free_transfers) <= 5:
+                return refusal("weekly_teamsheet", sync, stamp, live, ["free_transfers must be 0 to 5."])
+            args = ["teamsheet.py", "--table-stdin"]
+            if free_transfers is not None:
+                args += ["--free-transfers", str(int(free_transfers))]
+            run = run_script(args, stdin=fixture_table(1), timeout=300)
+            return teamsheet_reply(header("weekly_teamsheet", sync, stamp, live,
+                                          "weekly objective for transfers, one gameweek for the line-up"), run)
         return await _thread(go)
 
     @mcp.tool(name="chip_check", description=(

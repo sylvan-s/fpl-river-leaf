@@ -93,6 +93,9 @@ STATUS / CONTAMINATED stderr lines verbatim (never swallowed), and repo HEAD.
 12. **`chip_check(free_transfers=None, quarantine=True)`** — `chip_check.py`:
     chips left and when they expire, from FPL itself, plus a one-gameweek Free
     Hit comparison when one can be played.
+13. **`weekly_teamsheet(free_transfers=None)`** — `teamsheet.py`: the week's whole
+    recommendation, what team news changed, and the risks the numbers leave out.
+    Call this first for a recommendation.
 
 Minimal set to make "run a scenario optimisation" cloud-only: A1–A4 + tools 1, 2,
 3, 4, 6, 8, 9, 10. Tools 5, 7, 11 are convenience.
