@@ -26,6 +26,12 @@ scoring needs: the VM reports its rows, .github/workflows/vm-log-sync.yml stores
 them. The VM must not write that file itself - a log ahead of origin makes
 vm_runner.repo_sync() refuse every tool until it is pushed.
 
+LATE LOGGING. GitHub runs that workflow hours apart, so a row added just before a
+deadline is often logged after it. A Trello item's id holds the time it was made,
+so the first log line for an item carries it as added_utc and latest() goes by
+that. Two cases keep the logged time: an item already in the log (it was edited,
+and its id still shows the old time), and one first seen vetoed.
+
 Run:  python3 auto_news.py                     the rows on the board now
       python3 auto_news.py --current           the same as JSON (the VM route)
       python3 auto_news.py --merge delta.json  store changes (the workflow)
@@ -46,6 +52,7 @@ SCORES = os.path.join(tq.HERE, "docs", "data", "intel_rule_scores.json")
 FIELDS = ("gw", "player", "team", "kind", "source", "url")
 
 _GW = re.compile(r"^GW\s*(\d{1,2})$", re.I)
+_ITEM = re.compile(r"[0-9a-f]{24}")
 _URL = re.compile(r"https://[^\s\])\"|]+")
 
 
@@ -87,7 +94,7 @@ def parse_board(board):
                     if row is None:
                         warnings.append(f"NEWS REFUSED ({why}) on {card['url']}: {it['name'][:120]!r}")
                         continue
-                    row.update(vetoed=bool(it["complete"]), card_url=card["url"])
+                    row.update(vetoed=bool(it["complete"]), card_url=card["url"], item=it.get("id"))
                     rows.append(row)
     return rows, warnings
 
@@ -144,11 +151,18 @@ def _key(r):
     return r["gw"], r["player"], r["team"], r["kind"]
 
 
+def added_utc(item):
+    """When a Trello checklist item was made, from its id, or None."""
+    if not _ITEM.fullmatch(str(item or "")):
+        return None
+    return datetime.fromtimestamp(int(item[:8], 16), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def latest(log, before=None):
-    """{key: last row logged for it}, optionally only rows logged before a time."""
+    """{key: last row logged for it}, optionally only as things stood before a time."""
     out = {}
     for r in log:
-        if before is None or r["logged_utc"] < before:
+        if before is None or r.get("added_utc", r["logged_utc"]) < before:
             out[_key(r)] = r
     return out
 
@@ -157,6 +171,7 @@ def changes(log, current, now):
     """Rows to append so the log's latest state matches `current`. A row that
     left the board is recorded as withdrawn, not forgotten."""
     have, seen, new = latest(log), set(), []
+    known = {r["item"] for r in log if r.get("item")}
     for r in current:
         row = {f: r[f] for f in FIELDS}
         row["state"] = "vetoed" if r["vetoed"] else "active"
@@ -165,10 +180,16 @@ def changes(log, current, now):
         seen.add(_key(row))
         old = have.get(_key(row))
         if old is None or any(old[f] != row[f] for f in (*FIELDS, "state")):
+            item, made = r.get("item"), added_utc(r.get("item"))
+            if made:
+                row["item"] = item
+                if old is None and item not in known and row["state"] == "active" and made <= now:
+                    row["added_utc"] = made
             new.append(dict(row, logged_utc=now))
     for key, old in have.items():
         if key not in seen and old["state"] != "withdrawn":
-            new.append(dict(old, state="withdrawn", logged_utc=now))
+            new.append({**{f: v for f, v in old.items() if f != "added_utc"},
+                        "state": "withdrawn", "logged_utc": now})
     return new
 
 
@@ -184,7 +205,7 @@ def merge(payload, path=LOG, now=None):
                                           f"GW {r['gw']}", str(r["source"]), str(r["url"])]))
         if row is None:
             raise ValueError(f"bad news row: {why}")
-        checked.append(dict(row, vetoed=r.get("vetoed") is True))
+        checked.append(dict(row, vetoed=r.get("vetoed") is True, item=r.get("item")))
     new = changes(_read_log(path), checked,
                   now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     if new:
@@ -196,14 +217,19 @@ def merge(payload, path=LOG, now=None):
 def main():
     if "--merge" in sys.argv:
         with open(sys.argv[sys.argv.index("--merge") + 1], encoding="utf-8") as fh:
-            print(f"merged news_log.jsonl {merge(json.load(fh))}")
+            payload = json.load(fh)
+        sent = payload.get("news")
+        print("auto news: the VM sent none (Trello unread there, or its service predates this)"
+              if sent is None else f"auto news: {len(sent)} row(s) on the board", file=sys.stderr)
+        print(f"merged news_log.jsonl {merge(payload)}")
         return
     try:
         rows, warnings = parse_board(tq.fetch_board())
     except tq.QuarantineUnavailable as e:
         sys.exit(f"NEWS UNAVAILABLE: {e}")
     if "--current" in sys.argv:
-        print(json.dumps([{**{f: r[f] for f in FIELDS}, "vetoed": r["vetoed"]} for r in rows],
+        print(json.dumps([{**{f: r[f] for f in FIELDS}, "vetoed": r["vetoed"], "item": r["item"]}
+                          for r in rows],
                          ensure_ascii=False))
         return
     print(f"AUTO NEWS {'SWITCHED OFF: ' + switched_off() if switched_off() else 'on'}")

@@ -114,7 +114,7 @@ def _get(path, params):
 
 def fetch_board():
     """Return the board in the plain shape parse_board() takes:
-    {"lists": [{"name", "cards": [{"name", "url", "checklists": [{"name", "items": [{"name", "complete"}]}]}]}]}
+    {"lists": [{"name", "cards": [{"name", "url", "checklists": [{"name", "items": [{"id", "name", "complete"}]}]}]}]}
     """
     lists = _get(f"boards/{BOARD}/lists",
                  {"cards": "open", "card_fields": "name,shortUrl", "fields": "name"})
@@ -124,7 +124,8 @@ def fetch_board():
     for cl in checklists:
         by_card.setdefault(cl["idCard"], []).append({
             "name": cl["name"],
-            "items": [{"name": it["name"], "complete": str(it.get("state", "")).lower() == "complete"}
+            "items": [{"id": it.get("id"), "name": it["name"],
+                       "complete": str(it.get("state", "")).lower() == "complete"}
                       for it in cl.get("checkItems", [])]})
     return {"lists": [{"name": lst["name"],
                        "cards": [{"name": c["name"], "url": c.get("shortUrl", ""),

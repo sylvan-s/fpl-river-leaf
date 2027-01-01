@@ -148,6 +148,37 @@ with tempfile.TemporaryDirectory() as d:
         ok = True
     check("a bad row from the network is refused and nothing is written", ok and len(an._read_log(p)) == len(log))
 
+print("\n== added before the deadline, logged after it ==")
+DEADLINE, LATE = "2027-01-01T18:30:00Z", "2027-01-01T20:00:00Z"
+made = lambda t, n=1: f"{int(an.datetime.fromisoformat(t.replace('Z', '+00:00')).timestamp()):08x}{n:016x}"
+EARLY = made("2027-01-01T16:40:00Z")
+check("the time comes from the item's id", an.added_utc(EARLY) == "2027-01-01T16:40:00Z"
+      and an.added_utc(None) is None and an.added_utc("zz") is None)
+check("the board's item id reaches the row",
+      an.parse_board(board({"id": EARLY, "name": text(), "complete": False}))[0][0]["item"] == EARLY)
+with tempfile.TemporaryDirectory() as d:
+    def standing(*steps):
+        """State at the deadline, after logging each (rows, time) in turn."""
+        p = os.path.join(d, "log")
+        if os.path.exists(p):
+            os.remove(p)
+        for rows, now in steps:
+            an.merge({"news": rows}, p, now)
+        return [(r["kind"], r["state"]) for r in an.latest(an._read_log(p), DEADLINE).values()]
+    it = lambda item=EARLY, vetoed=False, **kw: dict(cur(vetoed, **kw), item=item)
+    check("added in time, logged late: counts", standing(([it()], LATE)) == [("out", "active")])
+    check("added late: does not", standing(([it(made(LATE))], "2027-01-01T21:00:00Z")) == [])
+    check("no id, or a bad one: goes by the logged time",
+          standing(([it(None)], LATE)) == [] and standing(([it("x" * 24)], LATE)) == [])
+    check("an id dated after the log line is not believed", standing(([it(made("2027-01-02T00:00:00Z"))], LATE)) == [])
+    check("first seen vetoed: does not count", standing(([it(vetoed=True)], LATE)) == [])
+    check("edited after the deadline: the old wording stands, the new does not count",
+          standing(([it()], "2027-01-01T17:00:00Z"), ([it(kind="rested")], LATE)) == [("out", "active")])
+    check("taken down after the deadline: still counts as it stood",
+          standing(([it()], LATE), ([], "2027-01-01T22:00:00Z")) == [("out", "active")])
+    check("taken down before it: does not",
+          standing(([it()], "2027-01-01T17:00:00Z"), ([], "2027-01-01T17:30:00Z")) == [("out", "withdrawn")])
+
 print("\n== scoring and the switch-off ==")
 case = lambda started: dict(gw=19, band="out", model=0.9, rule=0.05, started=started)
 good, bad = [case(0)] * 20, [case(1)] * 20
