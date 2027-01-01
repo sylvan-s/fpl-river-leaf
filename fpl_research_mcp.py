@@ -1976,11 +1976,26 @@ def injury_report(names: str = "", max_rows: int = 40) -> str:
 
 
 # --------------------------------------------------------------------- squad --
+def _real_squad(entry: int, gameweek: int, picks: dict | None = None) -> tuple[int, dict]:
+    """(gameweek, picks) for the squad he OWNS after `gameweek`.
+
+    A Free Hit squad lasts one gameweek and then the old fifteen and bank come
+    back, so after one the squad he owns is the gameweek before's. Free Hits
+    cannot be played in consecutive gameweeks, so one step back is enough.
+    """
+    if picks is None:
+        picks = _get(f"/entry/{entry}/event/{gameweek}/picks/", ttl=300)
+    if picks.get("active_chip") == "freehit" and gameweek > 1:
+        return gameweek - 1, _get(f"/entry/{entry}/event/{gameweek - 1}/picks/", ttl=300)
+    return gameweek, picks
+
+
 @mcp.tool(
     description=(
         "Read a squad for a given gameweek. PUBLIC ONLY AFTER THAT GW'S DEADLINE - "
         "before the deadline the live team is private and this returns an error. "
-        "Defaults to Sylvan's entry and the most recent locked gameweek."
+        "Defaults to Sylvan's entry and the most recent locked gameweek. After a Free Hit "
+        "it also lists the squad he really owns, which is the one to compare with squad.json."
     )
 )
 def get_squad(entry: int = ENTRY_ID, gameweek: int = 0) -> str:
@@ -2025,6 +2040,17 @@ def get_squad(entry: int = ENTRY_ID, gameweek: int = 0) -> str:
             f"{teams[el['team']]['short_name']:<5}{POS[el['element_type']]:<5}"
             f"{_price(el):<8}{', '.join(role)}"
         )
+    if data.get("active_chip") == "freehit":
+        lines += ["", "FREE HIT: the fifteen above lasted this gameweek only and is NOT his squad now."]
+        try:
+            gw, real = _real_squad(entry, gameweek, data)
+            names = [f"{els[p['element']]['web_name']} ({teams[els[p['element']]['team']]['short_name']})"
+                     for p in real.get("picks", []) if p["element"] in els]
+            bank = _f(real.get("entry_history", {}).get("bank")) / 10
+            lines += [f"SQUAD HE OWNS (back from GW{gw}), bank £{bank:.1f}m:", ", ".join(names)]
+        except httpx.HTTPError as e:
+            lines.append(f"The squad he owns could not be read ({e}). Call get_squad with "
+                         f"gameweek={gameweek - 1}.")
     return "\n".join(lines)
 
 
@@ -3764,7 +3790,7 @@ def escalation_check(horizon: int = 3, entry: int = ENTRY_ID) -> str:
 
     # Squad availability, from the most recent locked gameweek.
     try:
-        picks = _get(f"/entry/{entry}/event/{max(1, start - 1)}/picks/", ttl=300)
+        _, picks = _real_squad(entry, max(1, start - 1))
         _, els = _maps()
         flagged = [
             els[p["element"]]

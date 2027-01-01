@@ -195,6 +195,13 @@ Only gameweeks from 19 are a fair test, and there is no verdict before ten of
 them. It replays rather than logs because the VM refuses every tool while it
 holds unsynced log rows.
 
+## After a Free Hit
+
+FPL's public picks show the one-week squad. The squad he owns is the gameweek
+before's: `get_squad` prints both, and `score_picks.py` allows for it. Compare
+`squad.json` with the owned squad only, never report a Free Hit as an unlogged
+transfer, and keep the saved free transfers as they were.
+
 ## Captain term — ON by default since 22 Oct 2026
 
 The objective adds the XI's top scorer a second time (`c_i <= x_i`,
