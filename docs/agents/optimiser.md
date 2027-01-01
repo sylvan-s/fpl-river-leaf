@@ -202,8 +202,16 @@ what FPL showed afterwards (`docs/data/start_misses.json`). Over GW5-18 the star
 rates were right on average, so a miss is not a reason to change them: only news
 about that player could have helped.
 
-Do not script a log of predicted line-ups from Fantasy Football Scout, RotoWire,
-Sports Gambler or Sports Mole: their terms forbid it (checked 1 Jan 2027).
+## Do predicted line-ups beat the model? — `lineup_log.py`, on the VM
+
+Before each deadline the VM reads two predicted line-up pages and keeps them with
+the model's start rates at that moment; after the gameweek it scores how often a
+site was right to leave out an expected starter. It changes no picks. There is no
+verdict before 30 such players per site.
+
+The line-ups stay in `~/.fpl-mcp` on the VM: the sites' terms restrict automated
+use and this repo is public. Only the counts reach `docs/data/lineup_scores.json`.
+Never commit or print a line-up, read more often, or work around a block.
 
 ## squad.json corrects itself after each deadline
 
