@@ -1,0 +1,18 @@
+{
+ "sure": 0.7,
+ "last_read": {
+  "Fantasy Football Scout": {
+   "gw": 19,
+   "clubs": 20,
+   "window": "early",
+   "result": "read"
+  },
+  "RotoWire": {
+   "gw": 19,
+   "clubs": 0,
+   "window": "early",
+   "result": "refused"
+  }
+ },
+ "sites": {}
+}
