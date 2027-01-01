@@ -241,7 +241,26 @@ not "intel" in the falsifiable-hypothesis sense this pipeline logs.
 
 ---
 
-## The Friday review — the only path into the model
+## Ticked rows reach the model by themselves (1 Jan 2027)
+
+The Friday review below needed Sylvan's Mac and last ran on 11 December 2026. Its jobs now
+run without it:
+
+| Friday job | Now |
+|---|---|
+| Write ticked rows to the `adjustments` block, remove unticked and expired ones | `fence_sync.py`, in `vm-log-sync.yml`, within hours of a tick |
+| Rebuild the news page | the same job, when the block changes |
+| Refresh fixtures, log the squad's predictions | `deadline_upkeep.py`, in `deadline-upkeep.yml`, in the 30 hours before a deadline |
+| Transfer, captain and chip advice | the 17:00 pick report on deadline days |
+
+`fence_sync.py` only touches rows it wrote. A row enters the block when its window opens and
+leaves when it closes, so a tick for a later gameweek is not missing, it is waiting.
+
+Not replaced: the `decision` records, source scorecard and `INTEL_REVIEW.md` (steps 2 to 4
+below), and rows for the `setpieces` block, which a checklist item cannot express. Those
+still need a manual run.
+
+## The Friday review — the manual version
 
 `fpl-friday-intel-review`, every Friday at 07:30, ahead of the
 `fpl-weekly-deadline-brief` transfer-strategy task.
@@ -508,8 +527,8 @@ mount already keeps his working tree current.
 - `docs/data/intel_review_queue.json` / `INTEL_REVIEW.md` — generated,
   this week's decided-and-still-pending record (retrospective, see above)
 - `ROLE_INTEL.md` — the curated narrative overlay the daily sweep feeds
-  directly; its `setpieces`/`adjustments` fences are written **only** by the
-  Friday review, on Sylvan's explicit accept
+  directly; its `setpieces`/`adjustments` fences are written only on
+  Sylvan's tick, by `fence_sync.py`, or by hand in a manual review
 - `intel_adjust.py` — the vocabulary (`field`/`op`/`value`) bites should use
   when they map to a model input
 - Scheduled tasks: `fpl-daily-intel-sweep` (daily, gather + log + narrative
