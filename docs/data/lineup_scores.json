@@ -4,7 +4,7 @@
   "Fantasy Football Scout": {
    "gw": 19,
    "clubs": 20,
-   "window": "early",
+   "window": "late",
    "result": "read"
   },
   "RotoWire": {
