@@ -226,7 +226,7 @@ the sync leaves the file alone until then.
 
 VM tool `weekly_teamsheet`. Start here when Sylvan asks for the week's
 recommendation. It is complete without any Trello decision; ticking is optional
-steering (his call, 1 Jan 2027). Three parts:
+steering (his call, 1 Jan 2027). Four parts:
 
 - **Do this**: the move or hold, eleven, bench, captain, vice, chip. Transfers use
   the weekly objective, the line-up the coming gameweek alone. Each move must add
@@ -235,6 +235,12 @@ steering (his call, 1 Jan 2027). Three parts:
   ticks or `ROLE_INTEL.md` rows.
 - **Not counted above**: undecided rows tried one at a time, cards naming his
   players, and starters a predicted line-up site leaves out. None changes the team.
+
+- **What good managers do**: about 300 drawn from the top 100,000 by
+  `manager_panel.py` (`docs/data/manager_panel.json`), with last gameweek's squads.
+  It changes no pick. Each gameweek it is scored against the model, and the section
+  ends with the verdict: always quote it, and never call the sample evidence while
+  it says "unproven". Never store or print a manager's ID or team.
 
 Undecided `set stp` rows for a player FPL already flags count as known. Ticking one
 can RAISE him: on 1 Jan "Hill → 75%" stood against a model already at 60%.

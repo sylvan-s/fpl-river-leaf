@@ -1,0 +1,57 @@
+# What well-ranked managers own, for the notes on the weekly teamsheet, and whether it
+# is worth reading. See manager_panel.py. It changes no picks.
+#
+# Twice a day because deadlines fall on any day and can be three days apart. When
+# nothing is due the run stops after one request. On a rejected push the result is put
+# on top of the new main: only this job writes this file.
+name: Manager panel
+
+on:
+  schedule:
+    - cron: "50 6,13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manager-panel
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the solver (imported by the model replay)
+        run: pip install pulp
+
+      - name: Collect and score whatever is due
+        run: python3 manager_panel.py
+
+      - name: Commit and push if anything changed
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/manager_panel.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -q -m "Manager panel: collect and score"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git pull --rebase origin main
+          done
+          echo "::error::could not push after 3 attempts"
+          exit 1

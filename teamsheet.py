@@ -12,6 +12,7 @@ News outside the numbers, shown as notes:
   * undecided Trello rows for this gameweek, each tried one at a time as if it were true
   * cards naming one of his players
   * starters that a predicted line-up site leaves out (lineup_log.py)
+  * what a sample of well-ranked managers owned last gameweek (manager_panel.py)
 A tick on Trello still works, as optional steering. An undecided card never holds this up.
 
 Transfers are judged by the weekly objective (the next four gameweeks); the eleven,
@@ -24,6 +25,7 @@ import contextlib
 import io
 import itertools
 import json
+import os
 import re
 import subprocess
 import sys
@@ -41,6 +43,8 @@ MAX_TRIES = 15                      # undecided rows tried in one run
 SHOW_DROP = 0.3                     # a smaller loss for one of his players is not worth a line
 WINDOW_SPEC = bs._window_spec       # load_one_week() replaces it
 NOTE_LISTS = ("quarantined decisions", "wait for more evidence")
+MOST, FEW, SHOW_MANAGERS = 50, 10, 5  # % of good managers worth a note, and notes per kind
+PANEL = os.path.join(bs.HERE, "docs", "data", "manager_panel.json")
 SITE = {"ffs": "Fantasy Football Scout", "rotowire": "RotoWire"}
 
 
@@ -319,6 +323,49 @@ def lineup_notes(reads, now, week):
     return out
 
 
+def read_panel(path=None):
+    """manager_panel.json, or {} when missing or unreadable: notes never stop a teamsheet."""
+    try:
+        with open(path or PANEL, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def manager_notes(panel, gw, now, week):
+    """Where good managers differ from him, for this gameweek only, or None without a sample."""
+    got = panel.get("weeks", {}).get(str(gw))
+    if not got:
+        return None
+    share = lambda r: got["owned"].get(str(r["pid"]), 0)
+    by = {key(r): r for r in week}
+    pct = lambda ps: ", ".join(f"{p[0]} {share(by[p]):.0f}%" for p in ps)
+    lines, mv, pool = [], now["moves"], {str(r["pid"]): r for r in week}
+    if mv["in"]:
+        lines.append(f"The transfers above: in {pct(mv['in'])}; out {pct(mv['out'])}")
+    squad = set(now["xi"]) | set(now["bench"])
+    most = sorted(((v, p) for p, v in got["owned"].items() if v >= MOST), reverse=True)
+    missing = [(v, p) for v, p in most if p not in pool or key(pool[p]) not in squad]
+    for v, p in missing[:SHOW_MANAGERS]:
+        r = pool.get(p)
+        name, team = key(r) if r else got["names"][p]
+        line = f"{v:.0f}% own {name} ({team}), you do not. "
+        if r is None:
+            line += "The model has too little data to rate him."
+        elif not r["ok"]:
+            line += "The model counts him as out."
+        else:
+            low = min((by[q] for q in now["xi"] if by[q]["pos"] == r["pos"]), key=lambda x: x["score"])
+            line += f"The model gives him {r['score']:.1f} this gameweek; your lowest {r['pos']} starter is {low['name']}, {low['score']:.1f}."
+        lines.append(line)
+    if len(missing) > SHOW_MANAGERS:
+        lines.append(f"{len(missing) - SHOW_MANAGERS} more that most of them own and you do not.")
+    rare = sorted((p for p in now["xi"] if share(by[p]) < FEW), key=lambda p: share(by[p]))
+    if rare:
+        lines.append(f"Starting for you, but few of them own: {pct(rare)}")
+    return {"managers": got["managers"], "top": panel["top"], "verdict": panel["verdict"], "lines": lines}
+
+
 # ---- output --------------------------------------------------------------------
 
 def text(res, week):
@@ -363,6 +410,15 @@ def text(res, week):
         out.append(f"  Undecided and not tried, name not matched to a player: {names(t['unmatched'])}.")
     if t["not_tried"]:
         out.append(f"  Undecided and NOT tried (limit {MAX_TRIES}): {names(t['not_tried'])}.")
+    m = res.get("managers")
+    out += ["", "WHAT GOOD MANAGERS DO (changes nothing above)"]
+    if m:
+        out.append(f"  {m['managers']} drawn at random from the top {m['top']:,}. Squads as of last gameweek: this "
+                   "week's transfers are not public yet.")
+        out += [f"  - {x}" for x in m["lines"]] or ["  - No big difference from your team."]
+        out.append(f"  Worth as a guide: {m['verdict']}.")
+    else:
+        out.append("  - No sample stored for this gameweek yet.")
     out += ["", "Nothing here waits on Trello. Ticking a row there changes the next run."]
     return "\n".join(out + [f"WARNING: {w}" for w in res["warnings"]])
 
@@ -450,6 +506,7 @@ def main():
            "bank": state.bank, "now": now, "before": before, "changed": news_lines(before, now, week, plain[1]),
            "what_if": what_if, "tally": tally, "lineups": lineup_notes(reads, now, week),
            "sites_read": sorted(reads), "cards": card_notes(board, involved(now), gw),
+           "managers": manager_notes(read_panel(), gw, now, week),
            "chip": chip_line(chips, week, state, free, gw),
            "warnings": squad_warning(bt.get(f"entry/{cc.ENTRY}/event/{last}/picks/"), boot, state)}
     print(text(res, week))
