@@ -25,6 +25,7 @@ Standard library only: the cron may not use the server's Python.
 
 Run:  python3 lineup_log.py            read if due, then score if a gameweek ended
       python3 lineup_log.py --check    read now, print counts, store nothing
+      python3 lineup_log.py --current  what the VM sends: counts and read status
       python3 lineup_log.py --store F  put the VM's counts from F in docs/data (GitHub job)
 """
 import contextlib
@@ -273,8 +274,22 @@ def read_log():
         return []
 
 
-def published():
-    """The scores, or None before there are any. For vm_runner's log-sync route."""
+def last_reads(log):
+    """{site: how its latest read went}. Counts only, so a block is seen the same
+    day and not when the scores stay empty."""
+    return {r["site"]: {"gw": r["gw"], "window": r["window"], "clubs": len(r.get("clubs", {})),
+                        "result": "read" if "clubs" in r else "refused" if r.get("refused") else "failed"}
+            for r in log}
+
+
+def current():
+    """What vm_runner's log-sync route sends, or None before the first read."""
+    reads = last_reads(read_log())
+    return {"sites": (scores() or {}).get("sites", {}), "last_read": reads} if reads else None
+
+
+def scores():
+    """The stored scores, or None before there are any."""
     try:
         with open(SCORES, encoding="utf-8") as fh:
             return json.load(fh)
@@ -295,7 +310,14 @@ def store(payload, path=os.path.join(HERE, "docs", "data", "lineup_scores.json")
             c = {k: int(got["sites"][site][k]) for k in keys}
             sites[site] = {**c, "gameweeks": [int(g) for g in got["sites"][site]["gameweeks"]],
                            "verdict": verdict(c)}
-    text = json.dumps({"sure": SURE, "sites": sites}, indent=1) + "\n"
+    reads = {}
+    for site in SITES:
+        r = got.get("last_read", {}).get(site)
+        if r:
+            reads[site] = {"gw": int(r["gw"]), "clubs": int(r["clubs"]),
+                           "window": "late" if r["window"] == "late" else "early",
+                           "result": r["result"] if r["result"] in ("read", "refused") else "failed"}
+    text = json.dumps({"sure": SURE, "last_read": reads, "sites": sites}, indent=1) + "\n"
     try:
         with open(path, encoding="utf-8") as fh:
             if fh.read() == text:
@@ -308,6 +330,9 @@ def store(payload, path=os.path.join(HERE, "docs", "data", "lineup_scores.json")
 
 
 def main():
+    if "--current" in sys.argv:
+        print(json.dumps(current()))
+        return
     if "--store" in sys.argv:
         with open(sys.argv[sys.argv.index("--store") + 1], encoding="utf-8") as fh:
             said = store(json.load(fh))
@@ -339,7 +364,7 @@ def main():
             print(f"GW{gw} {window} {site}: {row.get('error') or str(len(row['clubs'])) + ' clubs'}")
     done = {e["id"] for e in boot["events"] if e["finished"] and e["data_checked"]}
     ready = sorted(done & {r["gw"] for r in log if "clubs" in r})
-    have = published() or {}
+    have = scores() or {}
     if ready and ready != have.get("through"):
         live = {g: {str(e["id"]) for e in _api(f"event/{g}/live/")["elements"]
                     if (e["stats"].get("starts") or 0) > 0} for g in ready}

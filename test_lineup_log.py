@@ -101,6 +101,14 @@ text = open(path, encoding="utf-8").read()
 check("line-ups and stray text never are", "clubs" not in text and "Saka" not in text and "Other" not in text, text)
 check("no change, no rewrite", ll.store(leaky, path) is None)
 check("no scores yet is fine", ll.store({"lineup_scores": None}, path) is None and ll.store({}, path) is None)
+r = ll.last_reads(log + [row("Fantasy Football Scout", error="HTTP 403", refused=True)])
+check("the latest read is reported, as counts", r["RotoWire"] == dict(gw=5, window="late", clubs=0, result="failed"), r)
+check("a block is called refused", r["Fantasy Football Scout"]["result"] == "refused")
+check("status is stored before any scores exist",
+      ll.store({"lineup_scores": {"sites": {}, "last_read": r}}, path) is not None
+      and json.load(open(path))["last_read"]["Fantasy Football Scout"]["result"] == "refused")
+ll.store({"lineup_scores": {"sites": {}, "last_read": {"RotoWire": dict(gw=5, window="Saka", clubs=3, result="Saka")}}}, path)
+check("status cannot carry stray text either", "Saka" not in open(path).read())
 check("the log lives outside the repo", not os.path.abspath(ll.LOG).startswith(ll.HERE + os.sep))
 
 print(f"\n{len(FAILS)} FAILED: {FAILS}" if FAILS else "\nall passed")
