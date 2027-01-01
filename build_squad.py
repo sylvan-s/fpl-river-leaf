@@ -236,7 +236,7 @@ UNAVAILABLE = {
 #                      STATUS DOUBTFUL, like 's' above. A missing chance on a
 #                      'd' is treated as selectable-but-reported, never guessed.
 #                      SINCE 1 JAN 2027 a selectable 'd' also has his start
-#                      rate cut - see DOUBT_NEXT below.
+#                      rate cut - see DOUBT_CUT below.
 LIVE_STATUS_EXCLUDE = {"u": "unavailable", "n": "not available", "i": "injured"}
 DOUBTFUL_MIN_CHANCE = 50
 
@@ -247,13 +247,17 @@ DOUBTFUL_MIN_CHANCE = 50
 #
 # FPL's own percentage is NOT used as the multiplier: it is the chance of
 # PLAYING, not starting. The log those numbers come from did not record it
-# either, so they include some 0/25% players this model already excludes, and
-# the true cut for 50/75% is probably milder. price_history.py records it from
-# today; score_intel_rules.py reports each band so these can be re-fitted.
+# either, so they mix every band, including 0/25% players this model already
+# excludes. The 75% cut is therefore an ESTIMATE, not a fit: with the mix live
+# on 1 Jan 2027 (12 at 75%, 3 at 50%, 2 at 25%) the averages above need 75%
+# flags at about 0.6 next gameweek and 0.8 after. 50% and unstated flags keep
+# the measured average. price_history.py records the band from today and
+# score_intel_rules.py reports each one, so both can be re-fitted.
 #
 # A start rate set by hand in ROLE_INTEL.md or on Trello wins: not cut twice.
 USE_DOUBT_RULE = True         # Pass --no-doubt-rule for the old behaviour.
-DOUBT_NEXT, DOUBT_LATER = 0.5, 0.7
+DOUBT_CUT = {75: (0.6, 0.8)}          # chance: (next gameweek, later ones)
+DOUBT_CUT_DEFAULT = (0.5, 0.7)        # 50%, or FPL gives no percentage
 
 
 def is_available(r):
@@ -275,9 +279,15 @@ def _doubtful_out(r):
     return r.get("status") == "d" and chance is not None and chance < DOUBTFUL_MIN_CHANCE
 
 
-def doubt_factor(horizon, weights=None):
+def doubt_cut(chance):
+    """(next gameweek, later) start-rate multipliers for FPL's percentage."""
+    return DOUBT_CUT.get(chance, DOUBT_CUT_DEFAULT)
+
+
+def doubt_factor(chance, horizon, weights=None):
     """Start-rate multiplier for a doubtful player, averaged over the window."""
-    f = [DOUBT_NEXT] + [DOUBT_LATER] * (horizon - 1)
+    first, later = doubt_cut(chance)
+    f = [first] + [later] * (horizon - 1)
     w = weights if weights and len(weights) == horizon else [1] * horizon
     return sum(a * b for a, b in zip(f, w)) / float(sum(w))
 
@@ -288,7 +298,7 @@ def _apply_doubt(r, spec):
     if any(e["field"] == "stp" for e in r.get("intel_applied", [])):
         return
     r["stp_pre_doubt"] = r["stp"]
-    r["stp"] *= doubt_factor(spec[1], spec[2])
+    r["stp"] *= doubt_factor(r["chance"], spec[1], spec[2])
 
 
 # gate 3, SUSPENSIONS - ADDED 8 Nov 2026 (see the 's' entry above).

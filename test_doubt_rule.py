@@ -27,7 +27,7 @@ teams = {int(k): v for k, v in snap["teams"].items()}
 RICE = next(pid for pid, p in snap["players"].items()
             if p["web_name"] == "Rice" and teams.get(p["team"]) == "ARS")
 WEIGHTS = (0.4, 0.3, 0.2, 0.1)
-CUT = 0.4 * 0.5 + 0.6 * 0.7
+CUT = {50: 0.62, None: 0.62, 75: 0.72}     # over the default window
 
 
 def load(status="a", chance=None, rule=True, intel=()):
@@ -54,11 +54,12 @@ def load(status="a", chance=None, rule=True, intel=()):
 
 
 print("== the factor ==")
-check("default window: half next week, 0.7 after, weighted = 0.62",
-      abs(bs.doubt_factor(4, WEIGHTS) - CUT) < 1e-9 and abs(CUT - 0.62) < 1e-9)
-check("one-week window is the next-week cut alone", bs.doubt_factor(1, (1.0,)) == bs.DOUBT_NEXT)
+check("default window: 0.62 of normal at 50% or unstated, a milder 0.72 at 75%",
+      all(abs(bs.doubt_factor(c, 4, WEIGHTS) - f) < 1e-9 for c, f in CUT.items()))
+check("one-week window is the next-week cut alone",
+      bs.doubt_factor(50, 1, (1.0,)) == 0.5 and bs.doubt_factor(75, 1, (1.0,)) == 0.6)
 check("weights missing or the wrong length fall back to a plain average",
-      abs(bs.doubt_factor(4) - 0.65) < 1e-9 and abs(bs.doubt_factor(4, (1,)) - 0.65) < 1e-9)
+      abs(bs.doubt_factor(50, 4) - 0.65) < 1e-9 and abs(bs.doubt_factor(50, 4, (1,)) - 0.65) < 1e-9)
 
 print("\n== load() ==")
 fit, _ = load()
@@ -66,12 +67,12 @@ full = fit[RICE]["stp"]
 for chance in (50, 75, None):
     row = load("d", chance)[0][RICE]
     check(f"doubtful, chance {chance}: still selectable, start rate cut",
-          row["ok"] and abs(row["stp"] - full * CUT) < 1e-9 and row["stp_pre_doubt"] == full, row["stp"])
+          row["ok"] and abs(row["stp"] - full * CUT[chance]) < 1e-9 and row["stp_pre_doubt"] == full, row["stp"])
 cut, err = load("d", 75)
 check("nobody else changes", all(cut[p] == fit[p] for p in fit if p != RICE))
 check("expected points per 90 do not change", cut[RICE]["score"] == fit[RICE]["score"])
 check("the cut is printed with both numbers",
-      f"Rice (ARS, 75%, start rate {full:.0%}->{full * CUT:.0%})" in err, err[-500:])
+      f"Rice (ARS, 75%, start rate {full:.0%}->{full * CUT[75]:.0%})" in err, err[-500:])
 check("25%: excluded as before, not also cut",
       (lambda r: not r["ok"] and r["stp"] == full)(load("d", 25)[0][RICE]))
 check("fit, injured and suspended players are never cut by this rule",
@@ -84,7 +85,7 @@ check("a start rate set by hand wins and is not cut again",
       load("d", 75, intel=[row])[0][RICE]["stp"] == 0.8)
 mult = dict(row, field="xg90", op="mult", value=1.2)
 check("other intel on him does not switch the cut off",
-      abs(load("d", 75, intel=[mult])[0][RICE]["stp"] - full * CUT) < 1e-9)
+      abs(load("d", 75, intel=[mult])[0][RICE]["stp"] - full * CUT[75]) < 1e-9)
 
 print("\n== logging FPL's percentage ==")
 el = {"id": 1, "web_name": "X", "team": 1, "element_type": 3, "now_cost": 50, "status": "d"}

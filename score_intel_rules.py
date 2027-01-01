@@ -7,7 +7,7 @@ stood before the deadline (backtest_player_pool.as_of), takes each player the
 rule would touch, and compares two forecasts of whether he started:
 
     model   his start rate without the rule
-    rule    the same rate x build_squad.DOUBT_NEXT
+    rule    the same rate x build_squad.doubt_cut()'s next-gameweek factor
 
 Brier score = mean squared miss, lower is better. Recomputed from scratch each
 time, so changing the rule re-scores the whole season. Gameweeks before
@@ -24,7 +24,7 @@ import backtest_player_pool as bt
 import build_squad as bs
 
 OUT = os.path.join(bs.HERE, "docs", "data", "intel_rule_scores.json")
-DOUBT_RULE_FROM = 19      # first gameweek not used to choose DOUBT_NEXT
+DOUBT_RULE_FROM = 19      # first gameweek not used to choose DOUBT_CUT
 MIN_VERDICT = 20
 MIN_MODEL_STP = 0.5       # below the optimiser's XI floor it changes nothing
 
@@ -43,7 +43,7 @@ def doubtful_cases(data):
             played = live[gw].get(r["pid"]) or {}
             out.append(dict(gw=gw, pid=r["pid"], name=r["name"],
                             band="not logged" if r["chance"] is None else f"{r['chance']}%",
-                            model=r["stp"], rule=r["stp"] * bs.DOUBT_NEXT,
+                            model=r["stp"], rule=r["stp"] * bs.doubt_cut(r["chance"])[0],
                             started=int((played.get("starts") or 0) > 0)))
     return out
 
@@ -61,12 +61,13 @@ def verdict(s):
     if s["n"] < MIN_VERDICT:
         return f"too early ({s['n']} of {MIN_VERDICT} cases)"
     return ("helping" if s["brier_rule"] < s["brier_model"] else
-            "NOT HELPING - re-fit build_squad.DOUBT_NEXT or switch the rule off")
+            "NOT HELPING - re-fit build_squad.DOUBT_CUT or switch the rule off")
 
 
 def score(cases):
     test = [c for c in cases if c["gw"] >= DOUBT_RULE_FROM]
-    return {"rule": "doubtful start-rate cut", "factor_next_gw": bs.DOUBT_NEXT,
+    return {"rule": "doubtful start-rate cut", 
+            "factor_next_gw": {"75%": bs.doubt_cut(75)[0], "50% or unstated": bs.doubt_cut(50)[0]},
             "fitted_on": summarise([c for c in cases if c["gw"] < DOUBT_RULE_FROM]),
             "tested_on": summarise(test), "verdict": verdict(summarise(test)),
             "by_band": {b: summarise([c for c in cases if c["band"] == b])

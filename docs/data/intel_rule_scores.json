@@ -1,6 +1,9 @@
 {
  "rule": "doubtful start-rate cut",
- "factor_next_gw": 0.5,
+ "factor_next_gw": {
+  "75%": 0.6,
+  "50% or unstated": 0.5
+ },
  "fitted_on": {
   "n": 148,
   "model_start_rate": 0.777,

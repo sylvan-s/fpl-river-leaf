@@ -150,8 +150,9 @@ stating the defaults before a run, include "newcomers on".
 ## Doubtful players — start rate cut by default since 1 Jan 2027
 
 A player FPL flags 'd' at 50% or 75% stays selectable, but his start rate is cut
-to half for the next gameweek and 0.7 of normal for the later ones (0.62 over the
-default window). He used to keep his full rate; over GW5-18 flagged players
+for the whole window. At 50%, or with no percentage given: 0.5 of normal next
+gameweek, 0.7 after (0.62 over the default window). At 75%: 0.6, then 0.8 (0.72),
+an estimate until per-percentage data builds up. He used to keep his full rate; over GW5-18 flagged players
 started 38% of the time against a modelled 78%. So a Trello row that only
 restates the flag is now a duplicate. A `set stp` row still wins over the cut.
 `--no-doubt-rule` turns it off. `score_intel_rules.py` scores the rule every
