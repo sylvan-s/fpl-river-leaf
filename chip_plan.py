@@ -13,7 +13,8 @@ enough to act on, and teamsheet.py prints it each week. It plays and changes not
 FPL shows a blank or double only once matches are moved, so chip_calendar.json lists the
 ones the cups make likely. What FPL shows always wins, and an expected one that FPL still
 does not show two gameweeks ahead is dropped. With none left, chips go to the best
-ordinary gameweeks.
+ordinary gameweeks. An expected double listed with fewer than BIG `clubs` gets a line but
+no chip: his bench would mostly play once. One with no number is taken as big.
 
 "Use by" is the gameweek to stop waiting: the last likely double or blank, a different one
 for each chip because only one can be played a gameweek.
@@ -49,7 +50,7 @@ def factors():
 def weeks(pool, squad, fx, gw, calendar):
     """{gw: what each chip has to work with}, for every gameweek from `gw`."""
     clubs = {t for x in fx.values() for t in x}
-    expected = {(e["gw"], e["kind"]) for e in calendar.get("expected", []) if e["gw"] > gw + NOTICE}
+    expected = {(e["gw"], e["kind"]): e.get("clubs", BIG) for e in calendar.get("expected", []) if e["gw"] > gw + NOTICE}
     out = {}
     for g in sorted(g for g in fx if g >= gw):
         rows = cc.price([dict(r) for r in pool], fx[g])
@@ -63,7 +64,8 @@ def weeks(pool, squad, fx, gw, calendar):
                   "captain_mine": (top["name"], top["team"]) in squad, "captain_twice": top["team"] in double,
                   "double": double, "blank": blank,
                   "missing": sorted(r["name"] for r in mine if r["team"] in blank),
-                  "maybe_double": (g, "double") in expected and not double,
+                  "maybe_double": expected.get((g, "double"), 0) >= BIG and not double,
+                  "maybe_small": (g, "double") in expected and expected[g, "double"] < BIG and not double,
                   "maybe_blank": (g, "blank") in expected and not blank}
     return out
 
@@ -170,6 +172,20 @@ def line(chip, x, res):
     return f"{cc.NAMES[chip]}: GW{g}, use by GW{x['use_by']}. {say[0].upper() + say[1:]}."
 
 
+def small(res):
+    """A line for each small double expected. Entries with the same reason are one double, date
+    unsettled: when FPL shows it on one date the others go."""
+    groups = {}
+    doubles = [e for e in res["calendar"].get("expected", []) if e["kind"] == "double"]
+    shown = {e["why"] for e in doubles if res["weeks"].get(e["gw"], {}).get("double")}
+    for e in doubles:
+        if e["why"] not in shown and res["weeks"].get(e["gw"], {}).get("maybe_small"):
+            groups.setdefault(e["why"], []).append(e)
+    return [f"Small double possible in {' or '.join('GW%d' % e['gw'] for e in es)}, not confirmed ({why}): "
+            f"{max(e['clubs'] for e in es)} clubs at most, so no chip is aimed at it. If FPL confirms it and the best "
+            f"captain plays twice, the Triple Captain may move there." for why, es in groups.items()]
+
+
 def lines(res):
     """The plan in words, with anything due this gameweek first."""
     out = []
@@ -182,5 +198,4 @@ def lines(res):
                    f"free transfers. " + ("WORTH PLAYING EARLY." if r["early"] else
                                           "Wait: free transfers can make a change that size in a few gameweeks."
                                           if r["extra"] <= AHEAD else "Wait: too little for that many changes."))
-    out += [line(c, x, res) for c, x in res["plan"].items()]
-    return out
+    return out + [line(c, x, res) for c, x in res["plan"].items()] + small(res)

@@ -1,8 +1,10 @@
 {
  "checked": "2027-01-01",
- "about": "Gameweeks expected to have blanks (clubs with no match) or doubles (clubs with two) before FPL shows them. chip_plan.py drops an entry once FPL shows it, or two gameweeks ahead if FPL still does not. Update after each cup round.",
+ "about": "Gameweeks expected to have blanks (clubs with no match) or doubles (clubs with two) before FPL shows them. chip_plan.py drops an entry once FPL shows it, or two gameweeks ahead if FPL still does not. clubs: how many play twice at most, if known; fewer than six is noted but draws no chip. Update after each cup round.",
  "expected": [
-  {"gw": 30, "kind": "blank", "why": "Carabao Cup final, 20 March; four clubs, two from Everton, Man City, Liverpool and Crystal Palace plus their opponents"},
+  {"gw": 25, "kind": "double", "clubs": 4, "why": "matches moved by the Carabao Cup final, if European ties allow"},
+  {"gw": 26, "kind": "double", "clubs": 4, "why": "matches moved by the Carabao Cup final, if European ties allow"},
+  {"gw": 30, "kind": "blank", "why": "Carabao Cup final, 21 March; four clubs, one of Everton or Man City and one of Liverpool or Crystal Palace, plus their opponents"},
   {"gw": 32, "kind": "double", "why": "gap in the calendar for postponed matches"},
   {"gw": 33, "kind": "blank", "why": "FA Cup semi-finals, 24 April"},
   {"gw": 35, "kind": "double", "why": "gap in the calendar for postponed matches"},
@@ -10,6 +12,8 @@
  ],
  "sources": [
   "https://www.thefa.com/competitions/thefacup/round-dates",
+  "https://sports.yahoo.com/articles/efl-confirm-carabao-cup-round-153308276.html",
+  "https://www.fantasyfootballhub.co.uk/articles/fpl-blank-double-gameweek-guide",
   "https://www.fantasyfootballscout.co.uk/2026/12/17/blank-double-gameweeks-what-the-efl-cup-semi-final-draw-means-for-fpl",
   "https://www.fantasyfootballscout.co.uk/2026/11/09/when-are-the-fpl-blank-and-double-gameweeks-in-2026-27"
  ]

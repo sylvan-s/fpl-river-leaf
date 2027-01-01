@@ -266,6 +266,8 @@ playing early. This is judgement: one season has too few chips to test it.
 
 `chip_calendar.json` lists blanks and doubles the cups make likely. Update it, and its
 `checked` date, after each cup round (next: the Carabao Cup finalists, early February).
+Give a double its `clubs`, the most that could play twice, when known: under six gets a
+line in the plan but no chip. Two dates for one double are two entries with the same `why`.
 What FPL shows always wins, so a mistake there only misdates a plan.
 
 ## Chips left, and is a Free Hit worth it?
