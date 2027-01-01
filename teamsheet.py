@@ -23,7 +23,6 @@ Run:  python3 teamsheet.py [--free-transfers N] [--json PATH] [--table-stdin]
 """
 import contextlib
 import io
-import itertools
 import json
 import os
 import re
@@ -32,6 +31,7 @@ import sys
 import unicodedata
 
 import chip_check as cc
+import chip_plan
 import fixture_adjust as fa
 import lineup_log
 import optimise_squad as opt
@@ -82,21 +82,7 @@ def load(gw, fixtures, intel=True):
 
 # ---- the recommendation --------------------------------------------------------
 
-def best_eleven(rows):
-    """(eleven, bench) for one gameweek: the legal formation with the most points."""
-    pts = lambda r: r["score"] if r["ok"] else 0.0
-    by = {p: sorted((r for r in rows if r["pos"] == p), key=pts, reverse=True) for p in cc.POS}
-    best = None
-    for n in itertools.product(*(range(opt.FORMATION[p][0], opt.FORMATION[p][1] + 1) for p in cc.POS)):
-        if sum(n) != opt.XI_SIZE or any(len(by[p]) < k for p, k in zip(cc.POS, n)):
-            continue
-        xi = [r for p, k in zip(cc.POS, n) for r in by[p][:k]]
-        total = sum(map(pts, xi))
-        if best is None or total > best[0]:
-            best = (total, xi)
-    xi = best[1]
-    bench = [r for r in rows if r not in xi]
-    return xi, sorted(bench, key=lambda r: (r["pos"] != "GKP", -pts(r)))
+best_eleven = cc.best_eleven
 
 
 def sheet(week, squad):
@@ -410,6 +396,9 @@ def text(res, week):
         out.append(f"  Undecided and not tried, name not matched to a player: {names(t['unmatched'])}.")
     if t["not_tried"]:
         out.append(f"  Undecided and NOT tried (limit {MAX_TRIES}): {names(t['not_tried'])}.")
+    if res.get("chip_plan"):
+        out += ["", "CHIP PLAN (one chip a gameweek; \"use by\" is when to stop waiting)"]
+        out += [f"  - {x}" for x in res["chip_plan"]]
     m = res.get("managers")
     out += ["", "WHAT GOOD MANAGERS DO (changes nothing above)"]
     if m:
@@ -432,6 +421,19 @@ def chip_line(chips, pool, state, free, gw):
     return (f"Free Hit {f['free_hit']['points']:.1f} against {f['hold']['points']:.1f} holding and "
             f"{f['transfers']['points']:.1f} with {free} transfer(s), this gameweek only. {cc.advice(fh, f, gw)} "
             f"{cc.TRACK} Squad: chip_check.")
+
+
+def plan_lines(chips, plain, run, now, state, gw):
+    """The chip plan, or why there is none: it never stops a teamsheet."""
+    try:
+        with open(chip_plan.CALENDAR, encoding="utf-8") as fh:
+            calendar = json.load(fh)
+        fx = chip_plan.factors()
+        squad = set(now["xi"]) | set(now["bench"])
+        res = chip_plan.build(chips, plain, run, squad, state, now["moves"], MOVE_WORTH, gw, fx, calendar)
+        return chip_plan.lines(res) + [f"Likely blanks and doubles last checked {calendar['checked']}."]
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
+        return [f"No plan this time ({type(e).__name__})."]
 
 
 def squad_warning(picks, boot, state):
@@ -508,6 +510,7 @@ def main():
            "sites_read": sorted(reads), "cards": card_notes(board, involved(now), gw),
            "managers": manager_notes(read_panel(), gw, now, week),
            "chip": chip_line(chips, week, state, free, gw),
+           "chip_plan": plan_lines(chips, plain[0], views[0], now, state, gw),
            "warnings": squad_warning(bt.get(f"entry/{cc.ENTRY}/event/{last}/picks/"), boot, state)}
     print(text(res, week))
     if "--json" in sys.argv:

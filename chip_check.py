@@ -21,6 +21,7 @@ Run:  python3 chip_check.py [--quarantine] [--free-transfers N] [--json PATH]
       (--table-stdin reads a one-gameweek fixture_difficulty table instead of
       running the research server; the VM tool does that)
 """
+import itertools
 import json
 import os
 import re
@@ -104,6 +105,23 @@ def price(pool, fixtures):
         r["games"] = fixtures.get(r["team"], (1.0, 1.0, 0))[2]
         r["score"] = r["stp"] * r["xp_adj"] * r["games"]
     return pool
+
+
+def best_eleven(rows):
+    """(eleven, bench) for one gameweek: the legal formation with the most points."""
+    pts = lambda r: r["score"] if r["ok"] else 0.0
+    by = {p: sorted((r for r in rows if r["pos"] == p), key=pts, reverse=True) for p in POS}
+    best = None
+    for n in itertools.product(*(range(opt.FORMATION[p][0], opt.FORMATION[p][1] + 1) for p in POS)):
+        if sum(n) != opt.XI_SIZE or any(len(by[p]) < k for p, k in zip(POS, n)):
+            continue
+        xi = [r for p, k in zip(POS, n) for r in by[p][:k]]
+        total = sum(map(pts, xi))
+        if best is None or total > best[0]:
+            best = (total, xi)
+    xi = best[1]
+    bench = [r for r in rows if r not in xi]
+    return xi, sorted(bench, key=lambda r: (r["pos"] != "GKP", -pts(r)))
 
 
 def lineup(xi, bench):

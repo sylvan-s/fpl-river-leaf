@@ -18,6 +18,7 @@ The FPL API is undocumented and may change without notice.
 from __future__ import annotations
 
 import datetime as _dt
+import json
 import os as _os
 import sys
 import time
@@ -3971,6 +3972,21 @@ if __name__ == "__main__":
         if "--gw-weights" in sys.argv:
             weights = sys.argv[sys.argv.index("--gw-weights") + 1]
         print(fixture_difficulty(next_n, sort, weights))
+        sys.exit(0)
+    if "--fixture-factors" in sys.argv:
+        # chip_plan.py: every gameweek left on its own, same factors as above.
+        # A club missing from a gameweek has no match in it.
+        teams, _ = _maps()
+        ev = _next_event()
+        weeks = {}
+        for gw in range(ev["id"], 39) if ev else ():
+            weeks[gw] = {}
+            for tid in teams:
+                fxs = _opp_factors(tid, gw, teams)
+                if fxs:
+                    weeks[gw][teams[tid]["short_name"]] = [
+                        round(sum(f[k] for f in fxs) / len(fxs), 3) for k in ("def_factor", "att_factor")] + [len(fxs)]
+        print(json.dumps(weeks))
         sys.exit(0)
     if "--selftest" in sys.argv:
         print(escalation_check(), "\n")

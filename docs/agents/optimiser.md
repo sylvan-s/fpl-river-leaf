@@ -236,7 +236,7 @@ the sync leaves the file alone until then.
 
 VM tool `weekly_teamsheet`. Start here when Sylvan asks for the week's
 recommendation. It is complete without any Trello decision; ticking is optional
-steering (his call, 1 Jan 2027). Four parts:
+steering (his call, 1 Jan 2027). Five parts:
 
 - **Do this**: the move or hold, eleven, bench, captain, vice, chip. Transfers use
   the weekly objective, the line-up the coming gameweek alone. Each move must add
@@ -246,6 +246,7 @@ steering (his call, 1 Jan 2027). Four parts:
 - **Not counted above**: undecided rows tried one at a time, cards naming his
   players, and starters a predicted line-up site leaves out. None changes the team.
 
+- **Chip plan**: see below.
 - **What good managers do**: about 300 drawn from the top 100,000 by
   `manager_panel.py` (`docs/data/manager_panel.json`), with last gameweek's squads.
   It changes no pick. Each gameweek it is scored against the model, and the section
@@ -254,6 +255,18 @@ steering (his call, 1 Jan 2027). Four parts:
 
 Undecided `set stp` rows for a player FPL already flags count as known. Ticking one
 can RAISE him: on 1 Jan "Hill → 75%" stood against a model already at 60%.
+
+## When to play each chip: `chip_plan.py`
+
+Printed in the teamsheet as "Chip plan": a target gameweek and a use-by for each chip
+left. The Free Hit waits for a blank that costs him four or more players, the Bench
+Boost for a double of six or more clubs, the Wildcard goes just before it, and the
+Triple Captain to the best captain with two matches. It says when a Wildcard is worth
+playing early. This is judgement: one season has too few chips to test it.
+
+`chip_calendar.json` lists blanks and doubles the cups make likely. Update it, and its
+`checked` date, after each cup round (next: the Carabao Cup finalists, early February).
+What FPL shows always wins, so a mistake there only misdates a plan.
 
 ## Chips left, and is a Free Hit worth it?
 

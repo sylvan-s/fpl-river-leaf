@@ -160,6 +160,20 @@ page = ts.text(dict(res, managers=m), P)
 check("the page says it changes nothing and gives the verdict", "changes nothing above" in page and "unproven: 0 of 10" in page)
 check("the page says when there is no sample", "No sample stored" in ts.text(dict(res, managers=None), P))
 
+one_buy = ts.moves(P, STATE, 1)
+was = ts.chip_plan.rebuild(P, STATE, dict(gain=0.0, **{"in": []}), .5)
+now_ = ts.chip_plan.rebuild(P, STATE, one_buy, .5)
+check("a Wildcard is measured against his free transfers, and bench swaps do not count",
+      was == dict(gain=round(one_buy["gain"], 1), changed=1, extra=1, early=False) and (now_["gain"], now_["extra"]) == (0, 0), (was, now_))
+many_buys = P + [row(f"New{i}", "MID" if i < 4 else "DEF", 9.0, f"N{i}X") for i in range(8)]
+big = ts.chip_plan.rebuild(many_buys, STATE, dict(gain=0.0, **{"in": []}), .5)
+check("five or more better starters beyond his transfers is worth a Wildcard, unless each adds little",
+      big["early"] and big["extra"] > 4 and not ts.chip_plan.rebuild(many_buys, STATE, dict(gain=0.0, **{"in": []}), 9)["early"], big)
+keep, ts.chip_plan.factors = ts.chip_plan.factors, lambda: {}["x"]
+none = ts.plan_lines([], P, P, hold, STATE, 19)
+ts.chip_plan.factors = keep
+check("a chip plan that fails is one line, never a lost teamsheet", none == ["No plan this time (KeyError)."], none)
+check("the chip plan is printed", "CHIP PLAN" in ts.text(dict(res, chip_plan=["x"]), P) and "CHIP PLAN" not in page)
 check("a failed run gives the reason and no advice", "why" in bad and "DO THIS" not in bad)
 check("stale live data is an error at the top",
       "Do not act" in vr.teamsheet_reply("H", dict(returncode=0, stdout="DO THIS", stderr="  LIVE FETCH: x")).split("DO THIS")[0])
