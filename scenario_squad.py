@@ -214,6 +214,8 @@ def main():
     exclude_contam = "--allow-contaminated" not in sys.argv
     if "--no-newcomers" in sys.argv:          # see build_squad.USE_NEWCOMERS
         bs.USE_NEWCOMERS = False
+    if "--no-doubt-rule" in sys.argv:         # see build_squad.USE_DOUBT_RULE
+        bs.USE_DOUBT_RULE = False
     # Haaland allowed by default since 16 Sep 2026 - see optimise_squad.py.
     allow_haaland = "--no-haaland" not in sys.argv
     # A0.5 - same switch as optimise_squad.py: stp x xP per gameweek, XI gate a floor.

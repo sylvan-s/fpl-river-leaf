@@ -147,6 +147,18 @@ newcomer sharing a surname with someone else in the pool is listed as
 "Henderson (CHE)": use that form in `--force-in` and in `squad.json`. When
 stating the defaults before a run, include "newcomers on".
 
+## Doubtful players — start rate cut by default since 1 Jan 2027
+
+A player FPL flags 'd' at 50% or 75% stays selectable, but his start rate is cut
+for the whole window. At 50%, or with no percentage given: 0.5 of normal next
+gameweek, 0.7 after (0.62 over the default window). At 75%: 0.6, then 0.8 (0.72),
+an estimate until per-percentage data builds up. He used to keep his full rate; over GW5-18 flagged players
+started 38% of the time against a modelled 78%. So a Trello row that only
+restates the flag is now a duplicate. A `set stp` row still wins over the cut.
+`--no-doubt-rule` turns it off. `score_intel_rules.py` scores the rule every
+Tuesday (`docs/data/intel_rule_scores.json`). When stating the defaults before a
+run, include "doubtful players marked down".
+
 ## Captain term — ON by default since 22 Oct 2026
 
 The objective adds the XI's top scorer a second time (`c_i <= x_i`,
