@@ -222,6 +222,23 @@ records what changed, never why. A move for the coming gameweek is invisible unt
 its deadline, so still log those by hand: set `gameweek` to the coming gameweek and
 the sync leaves the file alone until then.
 
+## The weekly recommendation: `teamsheet.py`
+
+VM tool `weekly_teamsheet`. Start here when Sylvan asks for the week's
+recommendation. It is complete without any Trello decision; ticking is optional
+steering (his call, 1 Jan 2027). Three parts:
+
+- **Do this**: the move or hold, eleven, bench, captain, vice, chip. Transfers use
+  the weekly objective, the line-up the coming gameweek alone. Each move must add
+  0.5 points a gameweek; hits are never suggested.
+- **Changed by team news**: against the same model with no flags, automatic news,
+  ticks or `ROLE_INTEL.md` rows.
+- **Not counted above**: undecided rows tried one at a time, cards naming his
+  players, and starters a predicted line-up site leaves out. None changes the team.
+
+Undecided `set stp` rows for a player FPL already flags count as known. Ticking one
+can RAISE him: on 1 Jan "Hill → 75%" stood against a model already at 60%.
+
 ## Chips left, and is a Free Hit worth it?
 
 `chip_check.py` (VM tool `chip_check`) lists unused chips and their expiry from
