@@ -57,14 +57,14 @@ print("\n== the gap ==")
 live = {1: {3: player(10, goals_scored=1, expected_goals="1.0"), 4: player(6), 1: player(3)}}
 rows = {"a": {1: row(16, 4)}, "b": {1: row(6)}}
 sheets = {("a", 1): sheet({3: 1, 4: 1}), ("b", 1): sheet({4: 1})}
-c = sc.compare([1], {1: row(28, 8)}, {1: sheet({3: 2, 4: 0})}, rows, sheets, live, POS)
-check("net of hits, against the average", c["points"] == 20 and c["others"] == 9 and c["gap"] == 11, c)
+c = sc.compare([1], {1: row(20, 8)}, {1: sheet({3: 2, 4: 0})}, rows, sheets, live, POS)
+check("net of hits, against the average", c["points"] == 12 and c["others"] == 9 and c["gap"] == 3, c)
 check("the types add up to the gap", close(sum(c["types"].values()), c["gap"]), c["types"])
 check("so do the players and the hits", close(sum(c["players"].values()) + c["types"]["Transfer hits"], c["gap"]), c["players"])
 check("his hits count against him, theirs in his favour", c["types"]["Transfer hits"] == -8 + 2)
 check("luck and selection add up to the gap", close(c["luck"] + c["selection"], c["gap"]))
 check("a benched player of his does not count as owned", close(c["players"][4], -6), c["players"])
-check("share beaten", c["beat_pct"] == 100)
+check("share beaten: a tie is not a win", c["beat_pct"] == 50)
 
 print("\n== what it says ==")
 v = lambda gap, luck=0, spread=10: sc.verdict(dict(gap=gap, luck=luck, selection=gap - luck, spread=spread, error=1.5))
